@@ -5,15 +5,25 @@ export default defineConfig({
     plugins: [],
     resolve: { tsconfigPaths: true },
     test: {
-        ...configDefaults,
-        coverage: { enabled: true, provider: "v8", reporter: ["html", "lcov"] },
-        environment: "happy-dom",
-        globals: false,
-        globalSetup: [],
-        include: ["./src/**/*.test.ts", "./src/**/*.test.tsx"],
-        name: "reactify",
-        passWithNoTests: true,
-        reporters: ["default", "html"],
-        setupFiles: []
+        projects: [
+            {
+                test: {
+                    ...configDefaults,
+                    coverage: {
+                        enabled: true,
+                        provider: "v8",
+                        reporter: ["html", "lcov"]
+                    },
+                    environment: "happy-dom",
+                    globals: false,
+                    globalSetup: [],
+                    include: ["./src/**/*.test.ts", "./src/**/*.test.tsx"],
+                    name: "reactify-node",
+                    passWithNoTests: true,
+                    reporters: ["default", "html"],
+                    setupFiles: []
+                }
+            }
+        ]
     }
 })
