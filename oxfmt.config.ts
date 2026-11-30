@@ -33,7 +33,6 @@ export default defineConfig({
     singleAttributePerLine: false,
     singleQuote: false,
     sortImports: { newlinesBetween: true },
-    sortPackageJson: { sortScripts: true },
     tabWidth: 4,
     trailingComma: "none",
     useTabs: false
