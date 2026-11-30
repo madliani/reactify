@@ -2,9 +2,8 @@ import CounterHooks from "@react/blocks/Counter/Counter.hooks"
 
 import "@react/blocks/Counter/Counter.tw.css"
 import CounterView from "@react/blocks/Counter/Counter.view"
-import type { JSX } from "react"
 
-function Counter(): JSX.Element {
+const Counter = () => {
     const { count, decrementCount, incrementCount, isCountZero, resetCount } =
         CounterHooks.use()
 
