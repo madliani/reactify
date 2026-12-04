@@ -45,6 +45,7 @@ export default defineConfig({
         "max-statements": ["error", { max: 10 }],
         "prefer-arrow-callback": "error",
         "prefer-const": "error",
+        "prefer-destructuring": "error",
         "sort-imports": "off",
         "sort-keys": "error",
         "sort-vars": "error",
