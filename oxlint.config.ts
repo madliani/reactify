@@ -18,7 +18,7 @@ const ignorePatterns = [
 ]
 
 export default defineConfig({
-    categories: { correctness: "error" },
+    categories: { correctness: "error", perf: "error" },
     env: { astro: true, browser: true, builtin: true },
     ignorePatterns,
     options: { typeAware: true },
