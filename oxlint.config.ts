@@ -39,8 +39,6 @@ export default defineConfig({
         "complexity": ["error", { max: 5, variant: "classic" }],
         "default-case-last": "error",
         "default-param-last": "error",
-        "import/default": "error",
-        "import/export": "error",
         "import/max-dependencies": ["error", { max: 10 }],
         "import/prefer-default-export": "error",
         "max-classes-per-file": ["error", { max: 1 }],
