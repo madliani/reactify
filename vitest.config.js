@@ -4,7 +4,7 @@ import { configDefaults, defineConfig } from "vitest/config"
 const TEST_TIMEOUT = 5000
 
 const tests = ["./tests/**/*.test.ts", "./tests/**/*.test.tsx"]
-const setupFiles = ["./tests/setup.ts"]
+const setupFiles = ["./tests/unit/react/setup.ts"]
 
 export default defineConfig({
     resolve: { tsconfigPaths: true },
