@@ -37,6 +37,7 @@ export default defineConfig({
     ],
     rules: {
         "complexity": ["error", { max: 5, variant: "classic" }],
+        "prefer-const": "error",
         "sort-imports": "off",
         "sort-keys": "error",
         "sort-vars": "error",
