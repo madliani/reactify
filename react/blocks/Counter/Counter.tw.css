@@ -42,13 +42,11 @@
 
     .counter__btn-group--mobile {
         @apply inline-flex;
-
         @apply sm:hidden;
     }
 
     .counter__btn-group--desktop {
         @apply hidden;
-
         @apply sm:inline-flex;
     }
 
