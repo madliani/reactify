@@ -6,12 +6,11 @@ export default {
     extends: [
         "stylelint-config-standard",
         "stylelint-config-html/astro",
-        "stylelint-config-tailwindcss",
-        "stylelint-config-clean-order"
+        "stylelint-config-tailwindcss"
     ],
     fix: true,
     maxWarnings: 0,
-    plugins: ["stylelint-no-unsupported-browser-features"],
+    plugins: ["stylelint-no-unsupported-browser-features", "stylelint-order"],
     rules: {
         "at-rule-prelude-no-invalid": [true, { "ignoreAtRules": ["apply"] }],
         "import-notation": "string",
