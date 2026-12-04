@@ -56,6 +56,7 @@ export default defineConfig({
         "prefer-rest-params": "error",
         "prefer-spread": "error",
         "prefer-template": "error",
+        "react/jsx-max-depth": ["error", { max: 5 }],
         "sort-imports": "off",
         "sort-keys": "error",
         "sort-vars": "error",
@@ -68,6 +69,8 @@ export default defineConfig({
         "typescript/prefer-promise-reject-errors": "error",
         "typescript/prefer-readonly": "error",
         "typescript/prefer-readonly-parameter-types": "error",
-        "typescript/prefer-regexp-exec": "error"
+        "typescript/prefer-regexp-exec": "error",
+        "vitest/max-expects": ["error", { max: 1 }],
+        "vitest/max-nested-describe": ["error", { max: 1 }]
     }
 })
