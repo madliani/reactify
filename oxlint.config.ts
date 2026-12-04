@@ -40,7 +40,7 @@ export default defineConfig({
         "default-case": "error",
         "default-case-last": "error",
         "default-param-last": "error",
-        "max-depth": ["error", { max: 2 }],
+        "max-depth": ["error", { max: 1 }],
         "max-nested-callbacks": ["error", { max: 3 }],
         "max-params": ["error", { max: 3 }],
         "prefer-const": "error",
