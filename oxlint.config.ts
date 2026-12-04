@@ -36,6 +36,7 @@ export default defineConfig({
         "vitest"
     ],
     rules: {
+        "complexity": "error",
         "sort-imports": "off",
         "sort-keys": "error",
         "sort-vars": "error",
