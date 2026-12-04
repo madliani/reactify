@@ -42,6 +42,7 @@ export default defineConfig({
         "default-param-last": "error",
         "max-depth": ["error", { max: 2 }],
         "max-nested-callbacks": ["error", { max: 3 }],
+        "max-params": ["error", { max: 3 }],
         "prefer-const": "error",
         "sort-imports": "off",
         "sort-keys": "error",
