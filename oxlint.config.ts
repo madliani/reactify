@@ -39,6 +39,7 @@ export default defineConfig({
         "complexity": ["error", { max: 5, variant: "classic" }],
         "default-case-last": "error",
         "default-param-last": "error",
+        "max-classes-per-file": ["error", { max: 1 }],
         "max-depth": ["error", { max: 1 }],
         "max-nested-callbacks": ["error", { max: 3 }],
         "max-params": ["error", { max: 3 }],
