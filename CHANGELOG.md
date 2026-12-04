@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [6.3.0] - 2026-12-04
+
+### Fixed
+
+- The `base-template` template
+- The `Counter` component
+- The `README.md` file
+- The configuration files of the project
+
 ## [6.2.0] - 2026-11-20
 
 ### Added
