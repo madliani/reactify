@@ -46,7 +46,10 @@ export default defineConfig({
         "prefer-arrow-callback": "error",
         "prefer-const": "error",
         "prefer-destructuring": "error",
+        "prefer-exponentiation-operator": "error",
+        "prefer-named-capture-group": "error",
         "prefer-numeric-literals": "error",
+        "prefer-promise-reject-errors": "error",
         "prefer-regex-literals": "error",
         "prefer-rest-params": "error",
         "prefer-spread": "error",
@@ -54,7 +57,15 @@ export default defineConfig({
         "sort-imports": "off",
         "sort-keys": "error",
         "sort-vars": "error",
+        "typescript/prefer-as-const": "error",
+        "typescript/prefer-find": "error",
+        "typescript/prefer-for-of": "error",
+        "typescript/prefer-includes": "error",
+        "typescript/prefer-nullish-coalescing": "error",
+        "typescript/prefer-optional-chain": "error",
+        "typescript/prefer-promise-reject-errors": "error",
         "typescript/prefer-readonly": "error",
-        "typescript/prefer-readonly-parameter-types": "error"
+        "typescript/prefer-readonly-parameter-types": "error",
+        "typescript/prefer-regexp-exec": "error"
     }
 })
