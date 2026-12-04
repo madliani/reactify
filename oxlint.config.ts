@@ -40,6 +40,7 @@ export default defineConfig({
         "default-case": "error",
         "default-case-last": "error",
         "default-param-last": "error",
+        "max-depth": ["error", { max: 2 }],
         "prefer-const": "error",
         "sort-imports": "off",
         "sort-keys": "error",
