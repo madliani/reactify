@@ -37,6 +37,7 @@ export default defineConfig({
     ],
     rules: {
         "complexity": ["error", { max: 5, variant: "classic" }],
+        "curly": ["error", "all"],
         "default-case-last": "error",
         "default-param-last": "error",
         "import/max-dependencies": ["error", { max: 10 }],
