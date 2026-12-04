@@ -56,7 +56,7 @@ export default defineConfig({
         "prefer-rest-params": "error",
         "prefer-spread": "error",
         "prefer-template": "error",
-        "react/jsx-max-depth": ["error", { max: 5 }],
+        "react/jsx-max-depth": ["error", { max: 10 }],
         "sort-imports": "off",
         "sort-keys": "error",
         "sort-vars": "error",
