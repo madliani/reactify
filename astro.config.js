@@ -2,15 +2,15 @@ import reactIntegration from "@astrojs/react"
 import sitemapIntegration from "@astrojs/sitemap"
 import vitePluginTW from "@tailwindcss/vite"
 import { defineConfig } from "astro/config"
-import pathe from "pathe"
+import { resolve } from "pathe"
 
 const ASTRO_DIRECTORY = "./astro/"
 const BASE = "/"
 const PORT = 4321
 const SITE = "https://madliani-reactify.vercel.app/"
 
-const viteAliasAstro = pathe.resolve(import.meta.dirname, "./astro/")
-const viteAliasReact = pathe.resolve(import.meta.dirname, "./react/")
+const viteAliasAstro = resolve(import.meta.dirname, "./astro/")
+const viteAliasReact = resolve(import.meta.dirname, "./react/")
 
 export default defineConfig({
     base: BASE,
