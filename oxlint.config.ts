@@ -46,6 +46,7 @@ export default defineConfig({
         "prefer-arrow-callback": "error",
         "prefer-const": "error",
         "prefer-destructuring": "error",
+        "prefer-numeric-literals": "error",
         "sort-imports": "off",
         "sort-keys": "error",
         "sort-vars": "error",
