@@ -35,5 +35,10 @@ export default defineConfig({
         "typescript",
         "vitest"
     ],
-    rules: { "eslint/sort-imports": "off", "eslint/sort-keys": "error" }
+    rules: {
+        "eslint/sort-imports": "off",
+        "eslint/sort-keys": "error",
+        "typescript/prefer-readonly": "error",
+        "typescript/prefer-readonly-parameter-types": "error"
+    }
 })
