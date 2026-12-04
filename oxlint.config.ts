@@ -38,6 +38,7 @@ export default defineConfig({
     rules: {
         "sort-imports": "off",
         "sort-keys": "error",
+        "sort-vars": "error",
         "typescript/prefer-readonly": "error",
         "typescript/prefer-readonly-parameter-types": "error"
     }
