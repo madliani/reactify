@@ -36,7 +36,7 @@ export default defineConfig({
         "vitest"
     ],
     rules: {
-        "complexity": ["error", { max: 5, variant: "classic" }],
+        "complexity": ["error", { max: 5, variant: "modified" }],
         "default-case-last": "error",
         "default-param-last": "error",
         "import/max-dependencies": ["error", { max: 10 }],
