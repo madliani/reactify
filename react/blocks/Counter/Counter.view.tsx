@@ -10,7 +10,7 @@ export interface CounterViewProps {
     resetCount: () => void
 }
 
-const CounterView = (props: CounterViewProps) => {
+const CounterView = (props: Readonly<CounterViewProps>) => {
     const { count, decrementCount, incrementCount, isCounterZero, resetCount } =
         props
 
