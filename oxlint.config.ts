@@ -46,7 +46,6 @@ export default defineConfig({
         "max-nested-callbacks": ["error", { max: 3 }],
         "max-params": ["error", { max: 3 }],
         "max-statements": ["error", { max: 10 }],
-        "prefer-arrow-callback": "error",
         "prefer-const": "error",
         "prefer-destructuring": "error",
         "prefer-exponentiation-operator": "error",
