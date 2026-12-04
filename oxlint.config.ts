@@ -37,7 +37,6 @@ export default defineConfig({
     ],
     rules: {
         "complexity": ["error", { max: 5, variant: "classic" }],
-        "default-case": "error",
         "default-case-last": "error",
         "default-param-last": "error",
         "max-depth": ["error", { max: 1 }],
