@@ -36,7 +36,7 @@
     "scripts": {
         "build": "astro build",
         "check": "stylelint --fix ./ & cspell",
-        "check:fast": "oxlint --fix & tsrs --fast & eslint & oxfmt --write",
+        "check:fast": "oxlint --fix & tsrs --fast & eslint --fix & oxfmt --write",
         "lint-staged": "lint-staged",
         "prepare": "husky",
         "serve": "astro dev",
