@@ -35,7 +35,7 @@
     "type": "module",
     "scripts": {
         "build": "astro build",
-        "check": "oxlint --fix & tsrs --fast & oxfmt --write",
+        "check": "oxlint --fix & tsc & oxfmt --write",
         "check:spell": "cspell",
         "check:styles": "stylelint --fix ./",
         "lint-staged": "lint-staged",
@@ -68,7 +68,7 @@
         "sharp": "0.35.5",
         "tailwindcss": "4.3.5",
         "tslib": "2.9.1",
-        "tsrs": "7.1.0-beta.tsrs4"
+        "typescript": "7.0.2"
     },
     "devDependencies": {
         "@astrojs/check": "0.9.12",
@@ -90,6 +90,7 @@
         "lint-staged": "17.6.1",
         "oxfmt": "0.79.0",
         "oxlint": "1.94.0",
+        "oxlint-tsgolint": "7.0.2009",
         "stylelint": "18.1.0",
         "stylelint-config-html": "2.0.0",
         "stylelint-config-standard": "41.1.0",
