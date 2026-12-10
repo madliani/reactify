@@ -18,10 +18,10 @@ const ignorePatterns = [
 ]
 
 export default defineConfig({
-    categories: { correctness: "error", perf: "error" },
+    categories: { correctness: "error", pedantic: "error", perf: "error" },
     env: { astro: true, browser: true, builtin: true },
     ignorePatterns,
-    options: { typeAware: true },
+    options: { typeAware: false },
     plugins: [
         "eslint",
         "import",
@@ -43,6 +43,8 @@ export default defineConfig({
         "import/prefer-default-export": "error",
         "max-classes-per-file": ["error", { max: 1 }],
         "max-depth": ["error", { max: 1 }],
+        "max-lines": "off",
+        "max-lines-per-function": "off",
         "max-nested-callbacks": ["error", { max: 3 }],
         "max-params": ["error", { max: 3 }],
         "max-statements": ["error", { max: 10 }],
@@ -70,7 +72,9 @@ export default defineConfig({
         "typescript/prefer-readonly": "error",
         "typescript/prefer-readonly-parameter-types": "error",
         "typescript/prefer-regexp-exec": "error",
+        "typescript/strict-boolean-expressions": "off",
         "vitest/max-expects": ["error", { max: 1 }],
-        "vitest/max-nested-describe": ["error", { max: 1 }]
+        "vitest/max-nested-describe": ["error", { max: 1 }],
+        "vitest/no-conditional-in-test": "off"
     }
 })
