@@ -1,0 +1,41 @@
+{
+    "ati_path": "/icons/reactify-ati.png",
+    "author": "madliani",
+    "base_path": "/",
+    "charset": "utf-8",
+    "csp": {
+        "base_uri": ["self"],
+        "connect_src": ["self"],
+        "default_src": ["self"],
+        "font_src": ["data:", "https:", "self"],
+        "form_action": ["self"],
+        "img_src": ["data:", "https:", "self"],
+        "manifest_src": ["self"],
+        "media_src": ["data:", "https:", "self"],
+        "script_src": ["self", "https:", "unsafe-inline"],
+        "style_src": ["data:", "https:", "self", "unsafe-inline"],
+        "worker_src": ["self"]
+    },
+    "description": "A simple starter kit for React.",
+    "favicon_path": "/icons/favicon.ico",
+    "favicon_svg_path": "/icons/favicon.svg",
+    "is_indexable": true,
+    "is_supported_ie": false,
+    "keywords": ["reactify"],
+    "language": "en",
+    "open_graph": {
+        "image_path": "/images/reactify-homepage.png",
+        "locale": "en_US",
+        "site_name": "reactify",
+        "type": "website"
+    },
+    "site_url": "https://madliani-reactify.vercel.app",
+    "sitemap_path": "/sitemap-index.xml",
+    "theme_color": "#FFFFFF",
+    "title": "Reactify",
+    "twitter_card": {
+        "card": "summary_large_image",
+        "image_path": "/images/reactify-homepage.png"
+    },
+    "viewport": { "initial_scale": 1.0, "width": "device-width" }
+}
