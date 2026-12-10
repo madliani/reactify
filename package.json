@@ -64,6 +64,7 @@
         "pathe": "2.0.3",
         "react": "19.3.1",
         "react-dom": "19.3.1",
+        "react-helmet-async": "3.2.0",
         "sharp": "0.35.5",
         "tailwindcss": "4.3.5",
         "tslib": "2.9.1",
