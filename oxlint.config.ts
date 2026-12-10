@@ -18,7 +18,12 @@ const ignorePatterns = [
 ]
 
 export default defineConfig({
-    categories: { correctness: "error", pedantic: "error", perf: "error" },
+    categories: {
+        correctness: "error",
+        pedantic: "error",
+        perf: "error",
+        restriction: "error"
+    },
     env: { astro: true, browser: true, builtin: true },
     ignorePatterns,
     options: { typeAware: false },
@@ -40,7 +45,9 @@ export default defineConfig({
         "default-case-last": "error",
         "default-param-last": "error",
         "import/max-dependencies": ["error", { max: 10 }],
+        "import/no-default-export": "off",
         "import/prefer-default-export": "error",
+        "import/unambiguous": "off",
         "max-classes-per-file": ["error", { max: 1 }],
         "max-depth": ["error", { max: 1 }],
         "max-lines": "off",
@@ -48,6 +55,8 @@ export default defineConfig({
         "max-nested-callbacks": ["error", { max: 3 }],
         "max-params": ["error", { max: 3 }],
         "max-statements": ["error", { max: 10 }],
+        "no-rest-spread-properties": "off",
+        "oxc/no-async-await": "off",
         "prefer-const": "error",
         "prefer-destructuring": "error",
         "prefer-exponentiation-operator": "error",
@@ -58,10 +67,15 @@ export default defineConfig({
         "prefer-rest-params": "error",
         "prefer-spread": "error",
         "prefer-template": "error",
+        "react/forbid-component-props": "off",
+        "react/jsx-filename-extension": "off",
         "react/jsx-max-depth": ["error", { max: 10 }],
+        "react/jsx-no-literals": "off",
         "sort-imports": "off",
         "sort-keys": "error",
         "sort-vars": "error",
+        "typescript/explicit-function-return-type": "off",
+        "typescript/explicit-module-boundary-types": "off",
         "typescript/prefer-as-const": "error",
         "typescript/prefer-find": "error",
         "typescript/prefer-for-of": "error",
@@ -75,6 +89,7 @@ export default defineConfig({
         "typescript/strict-boolean-expressions": "off",
         "vitest/max-expects": ["error", { max: 1 }],
         "vitest/max-nested-describe": ["error", { max: 1 }],
-        "vitest/no-conditional-in-test": "off"
+        "vitest/no-conditional-in-test": "off",
+        "vitest/require-test-timeout": "off"
     }
 })
