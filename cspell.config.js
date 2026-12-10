@@ -36,7 +36,7 @@ const englishWords = [
     "reactify",
     "stylelintcache",
     "stylelintignore",
-    "tsgolint",
+    "tsrs",
     "vite",
     "vitest"
 ]
