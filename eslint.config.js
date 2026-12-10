@@ -5,7 +5,7 @@ import pluginMD from "@eslint/markdown"
 import { defineConfig, globalIgnores, includeIgnoreFile } from "eslint/config"
 
 const gitIgnorePath = resolve(import.meta.dirname, ".gitignore")
-const globalIgnorePatterns = ["package.json", "package-lock.json"]
+const globalIgnorePatterns = ["package-lock.json", "package.json"]
 
 export default defineConfig([
     includeIgnoreFile(gitIgnorePath),
