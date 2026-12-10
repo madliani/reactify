@@ -66,7 +66,8 @@
         "react-dom": "19.3.1",
         "sharp": "0.35.5",
         "tailwindcss": "4.3.5",
-        "tslib": "2.9.1"
+        "tslib": "2.9.1",
+        "vite": "8.4.2"
     },
     "devDependencies": {
         "@astrojs/check": "0.9.12",
@@ -81,6 +82,9 @@
         "@testing-library/user-event": "14.6.13",
         "@types/react": "19.3.0",
         "@types/react-dom": "19.3.0",
+        "@vitejs/devtools": "^0.8.3",
+        "@vitejs/devtools-rolldown": "0.8.3",
+        "@vitejs/devtools-vite": "0.8.3",
         "@vitejs/plugin-react": "6.3.0",
         "@vitest/coverage-v8": "5.1.1",
         "@vitest/ui": "5.1.1",
