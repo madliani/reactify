@@ -18,7 +18,13 @@
             "@astro/*": ["${configDir}/astro/*"],
             "@react/*": ["${configDir}/react/*"]
         },
-        "types": ["astro/astro-jsx", "astro/client", "react-dom", "react"]
+        "types": [
+            "astro/astro-jsx",
+            "astro/client",
+            "react-dom",
+            "react",
+            "vite/client"
+        ]
     },
     "extends": ["./tsconfig.base.json"],
     "include": [
