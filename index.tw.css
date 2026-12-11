@@ -36,15 +36,15 @@
     }
 
     .homepage-noscript {
-        display: inline-block;
-        width: 100%;
-        max-height: min-content;
-        padding: 0.5rem;
-        text-align: center;
-        background-color: red;
+        @apply bg-[red];
+        @apply inline-block;
+        @apply max-h-min;
+        @apply p-2;
+        @apply text-center;
+        @apply w-full;
     }
 
     .homepage-noscript__enabling-js {
-        font-weight: bold;
+        @apply font-bold;
     }
 }
