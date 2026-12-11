@@ -95,20 +95,20 @@ pnpm build
 - `public/`: a directory containing assets for the website
     - `assets/icons/`: a directory containing icons for the website
     - `assets/images`: a directory containing icons for the website
-- `react/`: a directory containing components of the `React`-based app
-    - `react/app/`: a directory containing the app
-    - `react/blocks/`: a directory containing blocks of the app
-    - `react/components/`: a directory containing `React`-based components of
-      the app
-    - `react/configurations/`: a directory containing configurations files of
-      the app
-    - `react/layouts/`: a directory containing layouts of the app
-    - `react/templates/`: a directory containing templates of the app
-    - `react/main.tsx`: a directory containing entry point of the app
+- `src/`: a directory containing components of the `React`-based app
+    - `src/app/`: a directory containing the app
+    - `src/blocks/`: a directory containing blocks of the app
+    - `src/components/`: a directory containing `React`-based components of the
+      app
+    - `src/configurations/`: a directory containing configurations files of the
+      app
+    - `src/layouts/`: a directory containing layouts of the app
+    - `src/templates/`: a directory containing templates of the app
+    - `src/main.tsx`: a directory containing entry point of the app
 - `styles/`: a directory containing styles for the `index.html` file
-- `tests/`: a directory containing setup files for tests
-    - `tests/react/`: a directory containing React tests
-        - `tests/react/setup.ts`: a setup file for the React tests
+- `tests/`: a directory containing tests for the app
+    - `tests/unit/`: a directory containing unit tests for the app
+        - `tests/unit/setup.ts`: a setup file for the tests
 - `types/`: a directory containing type declarations for the configuration files
     - `types/vitest.ts`: a file containing type declarations for the `Vitest`
       configuration file
@@ -127,6 +127,8 @@ pnpm build
 - `cspell.config.js`: a `JavaScript`-based `cSpell` configuration file
 - `eslint.config.js`: a `JavaScript`-based `ESLint` configuration file
 - `index.html`: an `index.html` file
+- `index.tw.css`: an file containing `Tailwind CSS`-based styles for the
+  `index.html` file
 - `LICENSE.txt`: a license file
 - `lint-staged.config.js`: a `JavaScript`-based `lint-staged` configuration file
 - `oxfmt.config.ts`: a `TypeScript`-based `Oxfmt` configuration file
