@@ -1,22 +1,37 @@
-@reference "tailwindcss";
+@layer theme, base, components, utilities;
 
-.body {
-    @apply bg-gray-50;
-    @apply h-dvh;
-    @apply w-dvw;
-    @apply sm:h-screen;
-    @apply sm:w-screen;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@heroui/styles";
+@import "@fortawesome/fontawesome-free/css/all.css" layer(components);
+@import "@fontsource-variable/playfair-display" layer(components);
+
+@layer components {
+    :root {
+        --font-playfair-display: "Playfair Display Variable", serif;
+    }
 }
 
-.noscript {
-    display: inline-block;
-    width: 100%;
-    max-height: min-content;
-    padding: 0.5rem;
-    text-align: center;
-    background-color: red;
-}
+@layer components {
+    .body {
+        @apply bg-gray-50;
+        @apply h-dvh;
+        @apply w-dvw;
+        @apply sm:h-screen;
+        @apply sm:w-screen;
+    }
 
-.noscript__enable-js {
-    font-weight: bold;
+    .noscript {
+        display: inline-block;
+        width: 100%;
+        max-height: min-content;
+        padding: 0.5rem;
+        text-align: center;
+        background-color: red;
+    }
+
+    .noscript__enable-js {
+        font-weight: bold;
+    }
 }
