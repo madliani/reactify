@@ -66,6 +66,7 @@ export default defineConfig({
         "prefer-rest-params": "error",
         "prefer-spread": "error",
         "prefer-template": "error",
+        "react-perf/jsx-no-jsx-as-prop": "off",
         "react/forbid-component-props": "off",
         "react/jsx-filename-extension": "off",
         "react/jsx-max-depth": ["error", { max: 10 }],
