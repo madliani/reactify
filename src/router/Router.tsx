@@ -1,4 +1,4 @@
-import Home from "@src/routes/Home/Home"
+import Home from "@src/handlers/Home/Home"
 import { BrowserRouter, Route, Routes } from "react-router"
 
 const Router = () => (
