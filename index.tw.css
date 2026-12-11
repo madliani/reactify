@@ -27,7 +27,7 @@
 }
 
 @layer components {
-    .body {
+    .homepage {
         @apply bg-gray-50;
         @apply h-dvh;
         @apply w-dvw;
@@ -35,7 +35,7 @@
         @apply sm:w-screen;
     }
 
-    .noscript {
+    .homepage-noscript {
         display: inline-block;
         width: 100%;
         max-height: min-content;
@@ -44,7 +44,7 @@
         background-color: red;
     }
 
-    .noscript__enable-js {
+    .homepage-noscript__enable-js {
         font-weight: bold;
     }
 }
