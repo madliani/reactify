@@ -107,7 +107,7 @@ pnpm build
     - `src/router/`: a directory containing the router of the app
         - `src/router/Router.tsx`: the router of the app
     - `src/templates/`: a directory containing templates of the app
-    - `src/main.tsx`: a directory containing entry point of the app
+    - `src/main.tsx`: a directory containing entry point of the program
 - `styles/`: a directory containing styles for the `index.html` file
 - `tests/`: a directory containing tests for the app
     - `tests/unit/`: a directory containing unit tests for the app
