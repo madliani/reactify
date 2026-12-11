@@ -13,8 +13,7 @@ update:
 
 check:
 	pnpm check
-	pnpm check:styles
-	pnpm check:spell
+	pnpm check:fast
 
 
 ## Testing commands
