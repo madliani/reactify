@@ -1,7 +1,6 @@
 import { defineConfig } from "oxlint"
 
 const ignorePatterns = [
-    ".astro/",
     ".env*",
     ".stylelintcache",
     ".vitest/",
@@ -24,7 +23,7 @@ export default defineConfig({
         perf: "error",
         restriction: "error"
     },
-    env: { astro: true, browser: true, builtin: true },
+    env: { browser: true, builtin: true },
     ignorePatterns,
     options: { typeAware: false },
     plugins: [

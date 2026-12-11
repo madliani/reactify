@@ -1,7 +1,6 @@
 import { defineConfig } from "oxfmt"
 
 const ignorePatterns = [
-    ".astro/",
     ".env*",
     ".stylelintcache",
     ".vitest/",
@@ -19,7 +18,6 @@ const ignorePatterns = [
 
 export default defineConfig({
     arrowParens: "avoid",
-    astro: true,
     bracketSameLine: false,
     bracketSpacing: true,
     embeddedLanguageFormatting: "auto",

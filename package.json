@@ -4,12 +4,12 @@
     "private": true,
     "description": "A simple starter kit for React.",
     "keywords": [
-        "astro",
         "heroui",
         "react",
         "reactify",
         "tailwindcss",
-        "typescript"
+        "typescript",
+        "vite"
     ],
     "homepage": "https://github.com/madliani/reactify#readme",
     "bugs": {
@@ -46,8 +46,6 @@
         "test:ui": "vitest watch --ui"
     },
     "dependencies": {
-        "@astrojs/react": "7.1.9",
-        "@astrojs/sitemap": "3.7.6",
         "@fontsource-variable/playfair-display": "5.3.0",
         "@fortawesome/fontawesome-free": "7.3.1",
         "@fortawesome/free-brands-svg-icons": "7.3.1",
@@ -58,20 +56,16 @@
         "@heroui/styles": "3.2.7",
         "@nanostores/react": "2.0.1",
         "@tailwindcss/vite": "4.3.5",
-        "astro": "7.4.13",
         "es-toolkit": "1.53.2",
         "pathe": "2.0.3",
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "react-helmet-async": "3.2.0",
-        "sharp": "0.35.5",
         "tailwindcss": "4.3.5",
         "tslib": "2.9.1",
         "vite": "8.4.2"
     },
     "devDependencies": {
-        "@astrojs/check": "0.9.12",
-        "@astrojs/compiler-rs": "0.5.3",
         "@cspell/dict-ru_ru": "2.3.4",
         "@eslint/json": "2.1.2",
         "@eslint/markdown": "9.0.0",

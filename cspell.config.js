@@ -9,7 +9,6 @@ const dicts = [GENERAL_DICT, PL_DICT, MISC_DICT, RU_DICT]
 const language = dicts.join(",")
 
 const ignorePaths = [
-    ".astro/",
     ".vitest/",
     "assets/",
     "coverage/",

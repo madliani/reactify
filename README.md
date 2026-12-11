@@ -15,7 +15,6 @@
 ## Tech Stack
 
 <div align="center">
-    <img alt="Astro" src="https://img.shields.io/badge/Astro-BC52EE.svg?style=for-the-badge&logo=Astro&logoColor=white" title="Astro" />
     <img alt="Font Awesome" src="https://img.shields.io/badge/Font%20Awesome-538DD7.svg?style=for-the-badge&logo=Font-Awesome&logoColor=white" title="Font Awesome">
     <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-2088FF.svg?style=for-the-badge&logo=GitHub-Actions&logoColor=white" title="GitHub Actions" />
     <img alt="HeroUI" src="https://img.shields.io/badge/HeroUI-000000.svg?style=for-the-badge&logo=HeroUI&logoColor=white" title="HeroUI">
@@ -37,7 +36,7 @@ This is a simple starter kit for React.
 1. Beautiful UI via `HeroUI`, `Tailwind CSS`, `Font Awesome` and `Fontsource`
 2. Mobile-first design
 3. Security by default via `Content Security Policy`
-4. SEO-friendly via `Astro`
+4. SEO-friendly via `react-helmet-async`
 
 ## Screenshots
 
@@ -93,32 +92,20 @@ pnpm build
           the `stable` branch
         - `.github/workflows/check-unstable.yaml`: a workflow file for checking
           the `unstable` branch
-- `astro/`: a directory containing source files of the website
-    - `astro/blocks/`: a directory containing `Astro`-based blocks of the
-      website
-        - `astro/blocks/metadata.astro`: a file containing metadata, which makes
-          the website more SEO-friendly
-    - `astro/components/`: a directory containing `Astro`-based components of
-      the website
-    - `astro/configurations/`: a directory containing configuration files for
-      the website
-        - `astro/configurations/metadata.config.json`: a configuration file for
-          the `metadata` block
-    - `astro/layouts/`: a directory containing `Astro`-based layouts of the
-      website
-    - `astro/pages/`: a directory containing `Astro`-based pages of the website
-    - `astro/styles/`: a directory containing `CSS`-based stylesheets of the
-      website
-        - `astro/styles/global.css`: a file containing global `CSS`-based
-          stylesheet of the website
-    - `astro/templates/`: a directory containing `Astro`-based templates for the
-      pages of the website
 - `public/`: a directory containing assets for the website
     - `assets/icons/`: a directory containing icons for the website
     - `assets/images`: a directory containing icons for the website
-- `react/`: a directory containing `React`-based components of the web app
+- `react/`: a directory containing components of the `React`-based app
+    - `react/app/`: a directory containing the app
+    - `react/blocks/`: a directory containing blocks of the app
     - `react/components/`: a directory containing `React`-based components of
-      the web app
+      the app
+    - `react/configurations/`: a directory containing configurations files of
+      the app
+    - `react/layouts/`: a directory containing layouts of the app
+    - `react/templates/`: a directory containing templates of the app
+    - `react/main.tsx`: a directory containing entry point of the app
+- `styles/`: a directory containing styles for the `index.html` file
 - `tests/`: a directory containing setup files for tests
     - `tests/react/`: a directory containing React tests
         - `tests/react/setup.ts`: a setup file for the React tests
@@ -194,16 +181,8 @@ The **simplified** `Git` workflow contains the following steps:
 ## Notes for developers
 
 1. The `Husky` hooks aren't configured to work with the `Yarn` package manager.
-2. The project is a `React`-based single-page application (SPA), but it uses
-   `Astro` as a bundler, a router, and an alternative for `React Helmet`. So,
-   formally, the project is an `Astro`-based website.
-3. For compatibility reasons, the project uses `Nano Stores` state manager,
-   which both works with `Astro` and `React`. It allows you to share the state
-   of the web app between the `Astro`-based and `React`-based components, and
-   also it's
-   [officially recommended](https://docs.astro.build/en/recipes/sharing-state-islands)
-   by `Astro` developers.
-4. The size of the image for `The Open Graph protocol` should be `1200x630`
+2. The project is a `React`-based single-page application (SPA).
+3. The size of the image for `The Open Graph protocol` should be `1200x630`
    pixels.
 
 ## Contributing
@@ -242,5 +221,4 @@ These dependencies are necessary for other dependencies to work correctly.
 
 | Dependency | Purpose                                 |
 | ---------- | --------------------------------------- |
-| sharp      | Dependency for the `astro` package      |
 | tslib      | Dependency for the `typescript` package |

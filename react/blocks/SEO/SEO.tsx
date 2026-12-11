@@ -49,7 +49,6 @@ const metadata = {
     description: MetadataConfig.description,
     faviconPath: MetadataConfig.favicon_path,
     faviconSVGPath: MetadataConfig.favicon_svg_path,
-    generator: Astro.generator,
     isIndexable: MetadataConfig.is_indexable,
     isSupportedIE: MetadataConfig.is_supported_ie,
     keywords: MetadataConfig.keywords,
@@ -84,7 +83,6 @@ const SEO = (props: Readonly<Props>) => {
                 content={descTemplate(metadata.description, description)}
                 name="description"
             />
-            <meta content={metadata.generator} name="generator" />
             <meta content={joinKeywords(metadata.keywords)} name="keywords" />
             <meta content={metadata.themeColor} name="theme-color" />
             <meta content={titleTemplate(metadata.title, title)} name="title" />
