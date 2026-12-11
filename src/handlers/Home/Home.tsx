@@ -1,4 +1,4 @@
-import Counter from "@src/blocks/Counter/Counter"
+import Counter from "@app/blocks/Counter/Counter"
 
 import "@src/handlers/Home/Home.tw.css"
 import Template from "@src/templates/Template/Template"
