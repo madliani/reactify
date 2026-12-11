@@ -1,7 +1,7 @@
-import CounterHooks from "@react/blocks/Counter/Counter.hooks"
+import CounterHooks from "./Counter.hooks"
 
-import "@react/blocks/Counter/Counter.tw.css"
-import CounterView from "@react/blocks/Counter/Counter.view"
+import "@src/blocks/Counter/Counter.tw.css"
+import CounterView from "./Counter.view"
 
 const Counter = () => {
     const { count, decrementCount, incrementCount, isCountZero, resetCount } =

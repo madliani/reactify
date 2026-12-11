@@ -1,6 +1,7 @@
 import { useStore } from "@nanostores/react"
-import counterAtom from "@react/blocks/Counter/Counter.atom"
 import { type EffectCallback, useEffect } from "react"
+
+import counterAtom from "./Counter.atom"
 
 export type SetToLS = () => void
 export type GetFromLS = () => number | null

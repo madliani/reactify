@@ -1,5 +1,5 @@
-import Counter from "@react/blocks/Counter/Counter"
-import Template from "@react/templates/Template/Template"
+import Counter from "@src/blocks/Counter/Counter"
+import Template from "@src/templates/Template/Template"
 
 const App = () => {
     return (

@@ -1,6 +1,6 @@
-import Counter from "@react/blocks/Counter/Counter"
-import counterAtom from "@react/blocks/Counter/Counter.atom"
-import CounterHooks from "@react/blocks/Counter/Counter.hooks"
+import Counter from "@src/blocks/Counter/Counter"
+import counterAtom from "@src/blocks/Counter/Counter.atom"
+import CounterHooks from "@src/blocks/Counter/Counter.hooks"
 import {
     act,
     cleanup,
@@ -12,7 +12,7 @@ import userEvent from "@testing-library/user-event"
 import { head as first } from "es-toolkit"
 import { afterAll, afterEach, beforeAll, expect, it, suite, vi } from "vitest"
 
-vi.mock(import("@react/blocks/Counter/Counter.atom"), { spy: true })
+vi.mock(import("@src/blocks/Counter/Counter.atom"), { spy: true })
 
 suite("Counter: Rendering", () => {
     beforeAll(() => render(<Counter />))

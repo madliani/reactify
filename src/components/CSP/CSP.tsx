@@ -1,4 +1,4 @@
-import MetadataConfig from "@react/configurations/metadata.config.json"
+import MetadataConfig from "@src/configurations/metadata.config.json"
 
 interface Props {
     csp: typeof MetadataConfig.csp
