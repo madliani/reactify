@@ -7,13 +7,13 @@ import { defineConfig } from "vite"
 const BASE = "/"
 const PORT = 4321
 
-const aliasReact = resolve(import.meta.dirname, "./src/")
+const aliasSource = resolve(import.meta.dirname, "./src/")
 
 export default defineConfig({
     base: BASE,
     css: { transformer: "postcss" },
     devtools: { apply: "serve" },
     plugins: [pluginTW({ optimize: { minify: true } }), pluginReact()],
-    resolve: { alias: { "@src": aliasReact } },
+    resolve: { alias: { "@src": aliasSource } },
     server: { port: PORT }
 })
