@@ -99,8 +99,7 @@ pnpm build
     - `src/app/`: a directory containing the app
         - `src/app/App.tsx`: the app
     - `src/blocks/`: a directory containing blocks of the app
-    - `src/components/`: a directory containing `React`-based components of the
-      app
+    - `src/components/`: a directory containing components of the app
     - `src/configurations/`: a directory containing configurations files of the
       app
     - `src/handlers/`: a directory containing handlers for routes of the router
