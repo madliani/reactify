@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [7.0.0] - 2026-12-11
 
-## Added
+### Added
 
 - The `ESLint` linter
 
@@ -468,7 +468,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - Dependencies were upgraded
-- The `Vite` bundler, `React Router` and `react-helmet-async` were replaced by
-  `Astro`
+- The `Vite` bundler, the `React Router` framework and the `react-helmet-async`
+  library were replaced by `Astro`
 - The homepage screenshot was updated
 - The icons were replaced by new ones
