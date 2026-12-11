@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.1.0] - 2026-12-11
+
+### Added
+
+- The `React Router` framework
+
+### Fixed
+
+- The `CHANGELOG.md` file
+- The configuration files of the project
+
 ## [7.0.0] - 2026-12-11
 
 ### Added
