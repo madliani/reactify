@@ -95,8 +95,8 @@ pnpm build
 - `public/`: a directory containing assets for the website
     - `assets/icons/`: a directory containing icons for the website
     - `assets/images`: a directory containing icons for the website
-- `src/`: a directory containing components of the `React`-based app
-    - `src/app/`: a directory containing the app
+- `src/`: a directory containing the program
+    - `src/app/`: a directory containing the `React-based` app
         - `src/app/App.tsx`: the app
     - `src/blocks/`: a directory containing blocks of the app
     - `src/components/`: a directory containing components of the app
