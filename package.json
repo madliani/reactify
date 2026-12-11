@@ -34,14 +34,13 @@
     ],
     "type": "module",
     "scripts": {
-        "build": "astro build",
+        "build": "vite build",
         "check": "stylelint --fix ./ & cspell",
         "check:fast": "oxlint --fix & tsrs --fast & eslint --fix & oxfmt --write",
         "lint-staged": "lint-staged",
         "prepare": "husky",
-        "serve": "astro dev",
-        "serve:preview": "astro preview",
-        "telemetry:disable": "astro telemetry disable",
+        "serve": "vite dev",
+        "serve:preview": "vite preview",
         "test": "vitest run",
         "test:coverage": "vitest run",
         "test:ui": "vitest watch --ui"
