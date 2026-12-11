@@ -97,6 +97,7 @@ pnpm build
     - `assets/images`: a directory containing icons for the website
 - `src/`: a directory containing components of the `React`-based app
     - `src/app/`: a directory containing the app
+        - `src/app/App.tsx`: the app
     - `src/blocks/`: a directory containing blocks of the app
     - `src/components/`: a directory containing `React`-based components of the
       app
@@ -105,6 +106,7 @@ pnpm build
     - `src/handlers/`: a directory containing handlers for routes of the router
     - `src/layouts/`: a directory containing layouts of the app
     - `src/router/`: a directory containing the router of the app
+        - `src/app/App.tsx`: the router of the app
     - `src/templates/`: a directory containing templates of the app
     - `src/main.tsx`: a directory containing entry point of the app
 - `styles/`: a directory containing styles for the `index.html` file
