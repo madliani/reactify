@@ -19,8 +19,7 @@ yarn-error.log*
 # Files of TypeScript compiler
 *.tsbuildinfo
 
-# Astro directories
-.astro/
+# Vite directories
 dist/
 
 # Vitest directories
@@ -55,7 +54,6 @@ public/
 # TypeScript-based source files
 react/**/*.ts
 react/**/*.tsx
-astro/**/*.ts
 tests/**/*.ts
 tests/**/*.tsx
 types/**/*.d.ts

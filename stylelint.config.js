@@ -3,11 +3,7 @@ export default {
     allowEmptyInput: true,
     cache: true,
     defaultSeverity: "error",
-    extends: [
-        "stylelint-config-standard",
-        "stylelint-config-html/astro",
-        "stylelint-config-tailwindcss"
-    ],
+    extends: ["stylelint-config-standard", "stylelint-config-tailwindcss"],
     fix: true,
     maxWarnings: 0,
     plugins: ["stylelint-no-unsupported-browser-features", "stylelint-order"],

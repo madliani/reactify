@@ -14,8 +14,6 @@ jobs:
                   version: 12
             - name: Install dependencies
               run: pnpm ci
-            - name: Disable telemetry collection by Astro
-              run: pnpm telemetry:disable
             - name: Lint
               run: |
                   pnpm check:lint
@@ -36,8 +34,6 @@ jobs:
                   version: 12
             - name: Install dependencies
               run: pnpm ci
-            - name: Disable telemetry collection by Astro
-              run: pnpm telemetry:disable
             - name: Test
               run: pnpm test
     build:
@@ -56,8 +52,6 @@ jobs:
                   version: 12
             - name: Install dependencies
               run: pnpm ci
-            - name: Disable telemetry collection by Astro
-              run: pnpm telemetry:disable
             - name: Build
               run: pnpm build
         strategy:
