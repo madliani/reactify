@@ -106,7 +106,7 @@ pnpm build
     - `src/handlers/`: a directory containing handlers for routes of the router
     - `src/layouts/`: a directory containing layouts of the app
     - `src/router/`: a directory containing the router of the app
-        - `src/app/App.tsx`: the router of the app
+        - `src/router/Router.tsx`: the router of the app
     - `src/templates/`: a directory containing templates of the app
     - `src/main.tsx`: a directory containing entry point of the app
 - `styles/`: a directory containing styles for the `index.html` file
