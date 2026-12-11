@@ -1,6 +1,6 @@
 import CounterHooks from "./Counter.hooks"
 
-import "@src/blocks/Counter/Counter.tw.css"
+import "@app/blocks/Counter/Counter.tw.css"
 import CounterView from "./Counter.view"
 
 const Counter = () => {
