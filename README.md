@@ -220,6 +220,6 @@ The project uses the following assets:
 
 These dependencies are necessary for other dependencies to work correctly.
 
-| Dependency | Purpose                                 |
-| ---------- | --------------------------------------- |
-| tslib      | Dependency for the `typescript` package |
+| Dependency | Purpose                         |
+| ---------- | ------------------------------- |
+| tslib      | Dependency for the `TypeScript` |
