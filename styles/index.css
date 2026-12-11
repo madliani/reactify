@@ -1,0 +1,12 @@
+.noscript {
+    display: inline-block;
+    width: 100%;
+    max-height: min-content;
+    padding: 0.5rem;
+    text-align: center;
+    background-color: red;
+}
+
+.noscript__enable-js {
+    font-weight: bold;
+}
