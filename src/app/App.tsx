@@ -1,14 +1,7 @@
-import Counter from "@src/blocks/Counter/Counter"
-import Template from "@src/templates/Template/Template"
+import Router from "@src/router/Router"
 
 const App = () => {
-    return (
-        <Template>
-            <main className="app__main">
-                <Counter />
-            </main>
-        </Template>
-    )
+    return <Router />
 }
 
 export default App
