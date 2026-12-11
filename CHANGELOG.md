@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.0.0] - 2026-12-11
+
+## Added
+
+- The `ESLint` linter
+
+### Fixed
+
+- The `README.md` file
+- The configuration files of the project
+
+## Changed
+
+- The `Astro` framework replaced by the `Vite` bundler and the
+  `react-helmet-async` library
+
 ## [6.3.0] - 2026-12-04
 
 ### Fixed
