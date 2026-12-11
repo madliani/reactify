@@ -14,6 +14,19 @@
 }
 
 @layer components {
+    #root {
+        @apply flex-col;
+        @apply flex;
+        @apply h-dvh;
+        @apply items-center;
+        @apply justify-center;
+        @apply w-dvw;
+        @apply sm:h-screen;
+        @apply sm:w-screen;
+    }
+}
+
+@layer components {
     .body {
         @apply bg-gray-50;
         @apply h-dvh;
