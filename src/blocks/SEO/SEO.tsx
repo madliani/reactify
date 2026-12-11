@@ -1,7 +1,7 @@
-import CSP from "@react/components/CSP/CSP"
-import OpenGraph from "@react/components/OpenGraph/OpenGraph"
-import TwitterCard from "@react/components/TwitterCard/TwitterCard"
-import MetadataConfig from "@react/configurations/metadata.config.json"
+import CSP from "@src/components/CSP/CSP"
+import OpenGraph from "@src/components/OpenGraph/OpenGraph"
+import TwitterCard from "@src/components/TwitterCard/TwitterCard"
+import MetadataConfig from "@src/configurations/metadata.config.json"
 import { Helmet } from "react-helmet-async"
 
 interface Props {

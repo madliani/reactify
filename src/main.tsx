@@ -1,5 +1,6 @@
-import App from "@react/app/App"
 import { createRoot } from "react-dom/client"
+
+import App from "./app/App"
 
 const main = () => {
     const rootElement = document.getElementById("root")

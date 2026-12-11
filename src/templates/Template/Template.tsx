@@ -1,4 +1,4 @@
-import Layout from "@react/layouts/Layout/Layout"
+import Layout from "@src/layouts/Layout/Layout"
 import type { ReactNode } from "react"
 
 interface Props {

@@ -14,7 +14,7 @@
             "ES2022.string",
             "ES2022"
         ],
-        "paths": { "@react/*": ["${configDir}/react/*"] },
+        "paths": { "@src/*": ["${configDir}/src/*"] },
         "types": ["react-dom", "react", "vite/client"]
     },
     "extends": ["./tsconfig.base.json"],
