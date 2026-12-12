@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.2.1] - 2026-12-12
+
+### Fixed
+
+- The `CHANGELOG.md` file
+
 ## [7.2.0] - 2026-12-12
 
 ### Fixed
@@ -11,6 +17,9 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
+- The `app/` directory was moved to the root directory
+- The `blocks/`, `components/`, `handlers/`, `layouts/`, `router/` and
+  `templates/` directories were moved to `app/`
 - The homepage screenshot was updated
 - The setup file for React tests was moved to `tests/unit/`
 - The tests for `Counter` were moved to `tests/unit/blocks/`
