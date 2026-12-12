@@ -29,10 +29,10 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "check": "oxlint --fix && tsrs --fast",
+        "check": "eslint --fix && stylelint --fix ./ && cspell",
         "lint-staged": "lint-staged",
         "postcheck": "oxfmt --write",
-        "precheck": "eslint --fix && stylelint --fix ./ && cspell",
+        "precheck": "oxlint --fix && tsrs --fast",
         "prepare": "husky",
         "serve": "vite dev",
         "serve:preview": "vite preview",
