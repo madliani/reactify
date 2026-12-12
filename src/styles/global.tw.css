@@ -1,0 +1,43 @@
+@reference "tailwindcss";
+
+@layer components {
+    :root {
+        --font-playfair-display: "Playfair Display Variable", serif;
+    }
+}
+
+@layer components {
+    #root {
+        @apply flex-col;
+        @apply flex;
+        @apply h-dvh;
+        @apply items-center;
+        @apply justify-center;
+        @apply w-dvw;
+        @apply sm:h-screen;
+        @apply sm:w-screen;
+    }
+}
+
+@layer components {
+    .homepage {
+        @apply bg-gray-50;
+        @apply h-dvh;
+        @apply w-dvw;
+        @apply sm:h-screen;
+        @apply sm:w-screen;
+    }
+
+    .homepage-noscript {
+        @apply bg-[red];
+        @apply inline-block;
+        @apply max-h-min;
+        @apply p-2;
+        @apply text-center;
+        @apply w-full;
+    }
+
+    .homepage-noscript__enabling-js {
+        @apply font-bold;
+    }
+}

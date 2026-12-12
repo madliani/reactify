@@ -14,6 +14,7 @@ export default {
     rules: {
         "at-rule-prelude-no-invalid": [true, { "ignoreAtRules": ["apply"] }],
         "import-notation": "string",
+        "no-invalid-position-at-import-rule": null,
         "plugin/no-unsupported-browser-features": [
             true,
             {
