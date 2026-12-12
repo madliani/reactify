@@ -4,6 +4,7 @@ const GENERAL_DICTS =
     "en, en-US, en-GB, companies, softwareTerms, misc, fonts, fileTypes"
 const NODE_DICTS = "node, npm"
 const WEB_DICTS = "typescript, html, css"
+
 const RU_DICTS = "ru, ru-RU"
 
 const language = [GENERAL_DICTS, NODE_DICTS, WEB_DICTS, RU_DICTS].join(",")
