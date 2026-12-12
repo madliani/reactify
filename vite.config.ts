@@ -4,14 +4,13 @@ import pluginTW from "@tailwindcss/vite"
 import pluginReact from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 
-const BASE = "/"
 const PORT = 4321
 
 const aliasApp = resolve(import.meta.dirname, "./app/")
 const aliasSource = resolve(import.meta.dirname, "./src/")
 
 export default defineConfig({
-    base: BASE,
+    base: "/",
     css: { transformer: "postcss" },
     devtools: { apply: "serve" },
     plugins: [pluginTW({ optimize: { minify: true } }), pluginReact()],
