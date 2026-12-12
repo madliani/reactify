@@ -15,5 +15,12 @@ export default defineConfig({
     devtools: { apply: "serve" },
     plugins: [pluginTW({ optimize: { minify: true } }), pluginReact()],
     resolve: { alias: { "@app": aliasApp, "@src": aliasSource } },
-    server: { port: SERVER_PORT }
+    server: {
+        cors: true,
+        forwardConsole: true,
+        hmr: true,
+        host: true,
+        open: true,
+        port: SERVER_PORT
+    }
 })
