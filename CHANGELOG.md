@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.2.2] - 2026-12-12
+
+### Fixed
+
+- The `CHANGELOG.md` file
+- The workflow of `GitHub Actions` for stable branch
+
 ## [7.2.1] - 2026-12-12
 
 ### Fixed
