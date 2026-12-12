@@ -1,7 +1,7 @@
+import SEOConfig from "@app/blocks/SEO/SEO.config.json"
 import CSP from "@app/components/CSP/CSP"
 import OpenGraph from "@app/components/OpenGraph/OpenGraph"
 import TwitterCard from "@app/components/TwitterCard/TwitterCard"
-import SEOConfig from "@app/configurations/seo.config.json"
 import { Helmet } from "react-helmet-async"
 
 interface Props {
