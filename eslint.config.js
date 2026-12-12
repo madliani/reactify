@@ -13,7 +13,7 @@ export default defineConfig([
     ...pluginOxlint.configs["flat/all"],
     {
         extends: [pluginJSON.configs.recommended],
-        files: ["**/*.json", "**/*.jsonc"],
+        files: ["**/*.json"],
         language: "json/jsonc",
         rules: { "json/sort-keys": "error" }
     },
