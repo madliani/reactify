@@ -15,6 +15,7 @@ export default defineConfig({
         "dist/",
         "node_modules/",
         "npm-debug.log*",
+        "package-lock.json",
         "pnpm-debug.log*",
         "pnpm-lock.yaml",
         "pnpm-workspace.yaml",
