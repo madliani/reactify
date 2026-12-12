@@ -1,8 +1,5 @@
-type CSPRules = [string, string[]]
-
-interface CSPRuleSet {
-    [directive: string]: string[]
-}
+type CSPRules = Readonly<[string, Readonly<string[]>]>
+type CSPRuleSet = Readonly<{ [directive: string]: Readonly<string[]> }>
 
 interface Props {
     csp: CSPRuleSet
