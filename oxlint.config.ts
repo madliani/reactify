@@ -11,7 +11,7 @@ export default defineConfig({
     },
     env: { browser: true, builtin: true },
     ignorePatterns,
-    options: { typeAware: false },
+    options: { typeAware: true },
     plugins: [
         "eslint",
         "import",
