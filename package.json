@@ -26,12 +26,6 @@
         "type": "git",
         "url": "git+https://github.com/madliani/reactify.git"
     },
-    "os": [
-        "linux"
-    ],
-    "cpu": [
-        "x64"
-    ],
     "type": "module",
     "scripts": {
         "build": "vite build",
