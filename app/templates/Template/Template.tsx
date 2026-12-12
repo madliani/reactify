@@ -1,8 +1,8 @@
 import Layout from "@app/layouts/Layout/Layout"
-import type { ReactNode } from "react"
+import type { ReactElement } from "react"
 
 interface Props {
-    children: ReactNode
+    children: Readonly<ReactElement>
 }
 
 const Template = ({ children }: Readonly<Props>) => {
