@@ -4,8 +4,8 @@ import OpenGraph from "@app/components/OpenGraph/OpenGraph"
 import TwitterCard from "@app/components/TwitterCard/TwitterCard"
 import { Helmet } from "react-helmet-async"
 
-type ViewportRules = [string, number | string]
 type Keywords = string[]
+type ViewportRules = [string, number | string]
 
 interface ViewportRuleSet {
     [attributes: string]: number | string
