@@ -52,6 +52,8 @@ public/
 *.config.ts
 
 # TypeScript-based source files
+app/**/*.ts
+app/**/*.tsx
 src/**/*.ts
 src/**/*.tsx
 tests/**/*.ts
