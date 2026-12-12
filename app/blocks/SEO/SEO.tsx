@@ -1,7 +1,7 @@
 import CSP from "@app/components/CSP/CSP"
 import OpenGraph from "@app/components/OpenGraph/OpenGraph"
 import TwitterCard from "@app/components/TwitterCard/TwitterCard"
-import MetadataConfig from "@app/configurations/metadata.config.json"
+import Configuration from "@app/configurations/configuration.json"
 import { Helmet } from "react-helmet-async"
 
 interface Props {
@@ -25,7 +25,7 @@ function formatViewport([attr, value]: [string, number | string]): string {
     return `${formattedAttr}=${formattedValue}`
 }
 
-function joinKeywords(keywords: typeof MetadataConfig.keywords): string {
+function joinKeywords(keywords: typeof Configuration.keywords): string {
     return keywords.join(", ")
 }
 
@@ -36,39 +36,39 @@ function titleTemplate(
     return title ? `${title} | ${defaultTitle}` : defaultTitle
 }
 
-function viewportTemplate(viewport: typeof MetadataConfig.viewport): string {
+function viewportTemplate(viewport: typeof Configuration.viewport): string {
     return Object.entries(viewport).map(formatViewport).join(", ")
 }
 
 const metadata = {
-    atiPath: MetadataConfig.ati_path,
-    author: MetadataConfig.author,
-    basePath: MetadataConfig.base_path,
-    charset: MetadataConfig.charset,
-    csp: MetadataConfig.csp,
-    description: MetadataConfig.description,
-    faviconPath: MetadataConfig.favicon_path,
-    faviconSVGPath: MetadataConfig.favicon_svg_path,
-    isIndexable: MetadataConfig.is_indexable,
-    isSupportedIE: MetadataConfig.is_supported_ie,
-    keywords: MetadataConfig.keywords,
-    siteUrl: MetadataConfig.site_url,
-    sitemapPath: MetadataConfig.sitemap_path,
-    themeColor: MetadataConfig.theme_color,
-    title: MetadataConfig.title,
-    viewport: viewportTemplate(MetadataConfig.viewport)
+    atiPath: Configuration.ati_path,
+    author: Configuration.author,
+    basePath: Configuration.base_path,
+    charset: Configuration.charset,
+    csp: Configuration.csp,
+    description: Configuration.description,
+    faviconPath: Configuration.favicon_path,
+    faviconSVGPath: Configuration.favicon_svg_path,
+    isIndexable: Configuration.is_indexable,
+    isSupportedIE: Configuration.is_supported_ie,
+    keywords: Configuration.keywords,
+    siteUrl: Configuration.site_url,
+    sitemapPath: Configuration.sitemap_path,
+    themeColor: Configuration.theme_color,
+    title: Configuration.title,
+    viewport: viewportTemplate(Configuration.viewport)
 }
 
 const openGraphMetadata = {
-    imagePath: MetadataConfig.open_graph.image_path,
-    locale: MetadataConfig.open_graph.locale,
-    siteName: MetadataConfig.open_graph.site_name,
-    type: MetadataConfig.open_graph.type
+    imagePath: Configuration.open_graph.image_path,
+    locale: Configuration.open_graph.locale,
+    siteName: Configuration.open_graph.site_name,
+    type: Configuration.open_graph.type
 }
 
 const twitterCardMetadata = {
-    card: MetadataConfig.twitter_card.card,
-    imagePath: MetadataConfig.twitter_card.image_path
+    card: Configuration.twitter_card.card,
+    imagePath: Configuration.twitter_card.image_path
 }
 
 const SEO = (props: Readonly<Props>) => {
