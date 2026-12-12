@@ -1,12 +1,11 @@
 import { defineConfig } from "cspell"
 
-const GENERAL_DICT = "en, en-US, en-GB, companies, softwareTerms, misc"
-const PL_DICT = "typescript, node, html, css"
-const MISC_DICT = "fonts, fileTypes, npm"
-const RU_DICT = "ru, ru-RU"
+const GENERAL_DICTS = "en, en-US, en-GB, companies, softwareTerms, misc"
+const PL_DICTS = "typescript, node, html, css"
+const MISC_DICTS = "fonts, fileTypes, npm"
+const RU_DICTS = "ru, ru-RU"
 
-const dicts = [GENERAL_DICT, PL_DICT, MISC_DICT, RU_DICT]
-const language = dicts.join(",")
+const language = [GENERAL_DICTS, PL_DICTS, MISC_DICTS, RU_DICTS].join(",")
 
 const englishWords = [
     "asynciterable",
