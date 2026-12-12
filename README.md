@@ -124,7 +124,7 @@ pnpm build
 - `cspell.config.js`: a `JavaScript`-based `cSpell` configuration file
 - `eslint.config.js`: a `JavaScript`-based `ESLint` configuration file
 - `index.html`: an `index.html` file
-- `index.tw.css`: a file containing `Tailwind CSS`-based styles for the
+- `index.tw.css`: a file of the `Tailwind CSS`, which contains styles for the
   `index.html` file
 - `LICENSE.txt`: a license file
 - `lint-staged.config.js`: a `JavaScript`-based `lint-staged` configuration file
