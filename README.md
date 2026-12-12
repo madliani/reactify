@@ -93,21 +93,20 @@ pnpm build
           the `stable` branch
         - `.github/workflows/check-unstable.yaml`: a workflow file for checking
           the `unstable` branch
+- `app/`: a directory containing the `React-based` app
+    - `blocks/`: a directory containing blocks of the app
+    - `components/`: a directory containing components of the app
+    - `configurations/`: a directory containing configurations files of the app
+    - `handlers/`: a directory containing handlers for routes of the router
+    - `layouts/`: a directory containing layouts of the app
+    - `router/`: a directory containing the router of the app
+        - `router/Router.tsx`: the router of the app
+    - `templates/`: a directory containing templates of the app
+    - `app/App.tsx`: the app
 - `public/`: a directory containing assets for the website
     - `assets/icons/`: a directory containing icons for the website
     - `assets/images`: a directory containing icons for the website
 - `src/`: a directory containing the program
-    - `src/app/`: a directory containing the `React-based` app
-        - `src/app/App.tsx`: the app
-    - `src/blocks/`: a directory containing blocks of the app
-    - `src/components/`: a directory containing components of the app
-    - `src/configurations/`: a directory containing configurations files of the
-      app
-    - `src/handlers/`: a directory containing handlers for routes of the router
-    - `src/layouts/`: a directory containing layouts of the app
-    - `src/router/`: a directory containing the router of the app
-        - `src/router/Router.tsx`: the router of the app
-    - `src/templates/`: a directory containing templates of the app
     - `src/main.tsx`: a directory containing entry point of the program
 - `styles/`: a directory containing styles for the `index.html` file
 - `tests/`: a directory containing tests for the app
