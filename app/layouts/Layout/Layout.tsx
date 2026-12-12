@@ -1,7 +1,7 @@
-import type { ReactNode } from "react"
+import type { ReactElement } from "react"
 
 interface Props {
-    children: ReactNode
+    children: Readonly<ReactElement>
 }
 
 const Layout = ({ children }: Readonly<Props>) => {
