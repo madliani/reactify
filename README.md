@@ -121,8 +121,6 @@ pnpm build
 - `tests/`: a directory containing tests for the app
     - `tests/unit/`: a directory containing unit tests for the app
         - `tests/unit/setup.ts`: a setup file for the tests
-- `.env`: an file, which contains environment variables (local and ignored by
-  `Git`)
 - `.browserslistrc`: a `Browserslist` configuration file
 - `.gitattributes`: a `Git` attributes file
 - `.gitignore`: a `Git` ignore file
