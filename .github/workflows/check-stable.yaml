@@ -15,9 +15,7 @@ jobs:
             - name: Install dependencies
               run: pnpm ci
             - name: Lint
-              run: |
-                  pnpm check
-                  pnpm check:fast
+              run: pnpm check
     test:
         needs: [lint]
         runs-on: ubuntu-latest

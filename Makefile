@@ -13,7 +13,6 @@ update:
 
 check:
 	pnpm check
-	pnpm check:fast
 
 
 ## Testing commands
