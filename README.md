@@ -137,7 +137,6 @@ pnpm build
 - `pnpm-lock.yaml`: a `pnpm` lockfile
 - `pnpm-workspace.yaml`: a `pnpm-workspace.yaml` file
 - `README.md`: a `README` file
-- `tsconfig.app.json`: a `TypeScript` configuration file for the web app
 - `tsconfig.json`: a base `TypeScript` configuration file
 - `tsconfig.json`: a main `TypeScript` configuration file
 - `tsconfig.test.json`: a `TypeScript` configuration file for tests
