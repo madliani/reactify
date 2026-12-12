@@ -144,8 +144,6 @@ pnpm build
 - `README.md`: a `README` file
 - `tsconfig.base.json`: a base `TypeScript` configuration file
 - `tsconfig.json`: a main `TypeScript` configuration file
-- `tsconfig.test.json`: a `TypeScript` configuration file for tests
-- `tsdown.config.js`: a `JavaScript`-based `tsdown` configuration file
 - `vercel.json`: a `JSON`-based configuration file for `Vercel`
 - `vitest.config.js`: a `JavaScript`-based `Vitest` configuration file
 
