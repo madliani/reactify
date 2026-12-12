@@ -356,7 +356,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
-- The workflows for `GitHub Actions`
+- The workflows of `GitHub Actions`
 
 ### Fixed
 
