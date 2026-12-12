@@ -108,8 +108,14 @@ pnpm build
     - `assets/images`: a directory containing icons for the website
 - `src/`: a directory containing the program
     - `src/styles/`: a directory containing styles for the `index.html` file
-        - `src/styles/index.tw.css`: a file of `Tailwind CSS`, which contains
+        - `src/styles/global.tw.css`: a `Tailwind CSS` file, which contains
+          global styles for the `index.html`
+        - `src/styles/index.tw.css`: a `Tailwind CSS` file, which contains
           styles for the `index.html`
+        - `src/styles/tailwindcss.config.css`: a `CSS`-based `Tailwind CSS`
+          configuration file
+        - `src/styles/vendor.tw.css`: a `Tailwind CSS` file, which contains
+          style imports for the `index.tw.css` file
     - `src/main.tsx`: a directory containing entry point of the program
 - `tests/`: a directory containing tests for the app
     - `tests/unit/`: a directory containing unit tests for the app
