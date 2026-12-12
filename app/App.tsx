@@ -1,4 +1,4 @@
-import Router from "@src/router/Router"
+import Router from "@app/router/Router"
 
 const App = () => {
     return <Router />
