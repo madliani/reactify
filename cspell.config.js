@@ -5,12 +5,14 @@ const RUSSIAN_DICTIONARIES = "ru, ru-RU"
 
 const GENERAL_DICTIONARIES = "companies, fileTypes, fonts, misc, softwareTerms"
 const NODE_DICTIONARIES = "node, npm"
-const WEB_DICTIONARIES = "typescript, html, css"
+const TYPESCRIPT_DICTIONARIES = "typescript"
+const WEB_DICTIONARIES = "html, css"
 
 const language = [
     ENGLISH_DICTIONARIES,
     RUSSIAN_DICTIONARIES,
     GENERAL_DICTIONARIES,
+    TYPESCRIPT_DICTIONARIES,
     NODE_DICTIONARIES,
     WEB_DICTIONARIES
 ].join(",")
