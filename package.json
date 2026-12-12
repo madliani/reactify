@@ -29,8 +29,8 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "check": "stylelint --fix ./ & cspell",
-        "check:fast": "oxlint --fix & tsrs --fast & eslint --fix & oxfmt --write",
+        "check": "eslint --fix & stylelint --fix ./ & cspell",
+        "check:fast": "oxlint --fix & tsrs --fast & oxfmt --write",
         "lint-staged": "lint-staged",
         "prepare": "husky",
         "serve": "vite dev",
