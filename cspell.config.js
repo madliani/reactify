@@ -1,13 +1,18 @@
 import { defineConfig } from "cspell"
 
-const GENERAL_DICTS =
+const GENERAL_DICTIONARIES =
     "en, en-US, en-GB, companies, softwareTerms, misc, fonts, fileTypes"
-const NODE_DICTS = "node, npm"
-const WEB_DICTS = "typescript, html, css"
+const NODE_DICTIONARIES = "node, npm"
+const WEB_DICTIONARIES = "typescript, html, css"
 
-const RU_DICTS = "ru, ru-RU"
+const RUSSIAN_DICTIONARIES = "ru, ru-RU"
 
-const language = [GENERAL_DICTS, NODE_DICTS, WEB_DICTS, RU_DICTS].join(",")
+const language = [
+    GENERAL_DICTIONARIES,
+    NODE_DICTIONARIES,
+    WEB_DICTIONARIES,
+    RUSSIAN_DICTIONARIES
+].join(",")
 
 const englishWords = [
     "asynciterable",
