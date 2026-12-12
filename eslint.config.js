@@ -9,7 +9,14 @@ const gitIgnorePath = resolve(import.meta.dirname, ".gitignore")
 
 export default defineConfig([
     includeIgnoreFile(gitIgnorePath),
-    globalIgnores(["package-lock.json", "package.json"]),
+    globalIgnores([
+        ".vitest/",
+        "coverage/",
+        "dist/",
+        "node_modules/",
+        "package-lock.json",
+        "package.json"
+    ]),
     ...pluginOxlint.configs["flat/all"],
     {
         extends: [pluginJSON.configs.recommended],
