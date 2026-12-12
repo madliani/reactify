@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.2.0] - 2026-12-12
+
+### Fixed
+
+- The `README.md` file
+- The configuration files of the project
+
+### Changed
+
+- The homepage screenshot was updated
+- The setup file for React tests was moved to `tests/unit/`
+- The tests for `Counter` were moved to `tests/unit/blocks/`
+
 ## [7.1.0] - 2026-12-11
 
 ### Added
