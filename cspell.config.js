@@ -1,6 +1,6 @@
 import { defineConfig } from "cspell"
 
-const ENGLISH_DICTIONARIES = "en, en-US, en-GB"
+const ENGLISH_DICTIONARIES = "en, en-GB, en-US"
 const RUSSIAN_DICTIONARIES = "ru, ru-RU"
 
 const MAIN_DICTIONARIES = "companies, fileTypes, fonts, misc, softwareTerms"
