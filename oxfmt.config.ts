@@ -1,28 +1,26 @@
 import { defineConfig } from "oxfmt"
 
-const ignorePatterns = [
-    ".env*",
-    ".stylelintcache",
-    ".vitest/",
-    "*.tsbuildinfo",
-    "coverage/",
-    "dist/",
-    "node_modules/",
-    "npm-debug.log*",
-    "pnpm-debug.log*",
-    "pnpm-lock.yaml",
-    "pnpm-workspace.yaml",
-    "yarn-debug.log*",
-    "yarn-error.log*"
-]
-
 export default defineConfig({
     arrowParens: "avoid",
     bracketSameLine: false,
     bracketSpacing: true,
     embeddedLanguageFormatting: "auto",
     htmlWhitespaceSensitivity: "strict",
-    ignorePatterns,
+    ignorePatterns: [
+        ".env*",
+        ".stylelintcache",
+        ".vitest/",
+        "*.tsbuildinfo",
+        "coverage/",
+        "dist/",
+        "node_modules/",
+        "npm-debug.log*",
+        "pnpm-debug.log*",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "yarn-debug.log*",
+        "yarn-error.log*"
+    ],
     objectWrap: "collapse",
     printWidth: 80,
     proseWrap: "always",
