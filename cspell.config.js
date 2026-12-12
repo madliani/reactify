@@ -6,7 +6,7 @@ const RUSSIAN_DICTIONARIES = "ru, ru-RU"
 const GENERAL_DICTIONARIES = "companies, fileTypes, fonts, misc, softwareTerms"
 const NODE_DICTIONARIES = "node, npm"
 const TYPESCRIPT_DICTIONARIES = "typescript"
-const WEB_DICTIONARIES = "html, css"
+const WEB_DICTIONARIES = "css, html"
 
 const language = [
     ENGLISH_DICTIONARIES,
