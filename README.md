@@ -145,6 +145,7 @@ pnpm build
 - `tsconfig.base.json`: a base `TypeScript` configuration file
 - `tsconfig.json`: a main `TypeScript` configuration file
 - `vercel.json`: a `JSON`-based configuration file for `Vercel`
+- `vite.config.ts`: a `TypeScript`-based `Vite` configuration file
 - `vitest.config.js`: a `JavaScript`-based `Vitest` configuration file
 
 ## Branches
