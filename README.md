@@ -112,9 +112,6 @@ pnpm build
 - `tests/`: a directory containing tests for the app
     - `tests/unit/`: a directory containing unit tests for the app
         - `tests/unit/setup.ts`: a setup file for the tests
-- `types/`: a directory containing type declarations for the configuration files
-    - `types/vitest.ts`: a file containing type declarations for the `Vitest`
-      configuration file
 - `.env`: an file, which contains environment variables (local and ignored by
   `Git`)
 - `.browserslistrc`: a `Browserslist` configuration file
