@@ -3,7 +3,7 @@ import { defineConfig } from "cspell"
 const ENGLISH_DICTIONARIES = "en, en-US, en-GB"
 const RUSSIAN_DICTIONARIES = "ru, ru-RU"
 
-const GENERAL_DICTIONARIES = "companies, softwareTerms, misc, fonts, fileTypes"
+const GENERAL_DICTIONARIES = "companies, fileTypes, fonts, misc, softwareTerms"
 const NODE_DICTIONARIES = "node, npm"
 const WEB_DICTIONARIES = "typescript, html, css"
 
