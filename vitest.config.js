@@ -1,11 +1,6 @@
 import vitePluginReact from "@vitejs/plugin-react"
 import { configDefaults, defineConfig } from "vitest/config"
 
-const TEST_TIMEOUT = 5000
-
-const tests = ["./tests/**/*.test.ts", "./tests/**/*.test.tsx"]
-const setupFiles = ["./tests/unit/setup.ts"]
-
 export default defineConfig({
     resolve: { tsconfigPaths: true },
     test: {
@@ -14,14 +9,14 @@ export default defineConfig({
         environment: "happy-dom",
         globalSetup: [],
         globals: false,
-        include: tests,
+        include: ["./tests/**/*.test.ts", "./tests/**/*.test.tsx"],
         name: "reactify-node",
         passWithNoTests: true,
         plugins: [vitePluginReact()],
         reporters: ["default", "html"],
         restoreMocks: true,
         sequence: { concurrent: true },
-        setupFiles: setupFiles,
-        testTimeout: TEST_TIMEOUT
+        setupFiles: ["./tests/unit/setup.ts"],
+        testTimeout: 5000
     }
 })
