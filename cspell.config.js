@@ -8,17 +8,6 @@ const RU_DICT = "ru, ru-RU"
 const dicts = [GENERAL_DICT, PL_DICT, MISC_DICT, RU_DICT]
 const language = dicts.join(",")
 
-const ignorePaths = [
-    ".vitest/",
-    "assets/",
-    "coverage/",
-    "dist/",
-    "node_modules/",
-    "package-lock.json",
-    "pnpm-lock.yaml",
-    "public/"
-]
-
 const englishWords = [
     "asynciterable",
     "browserslistrc",
@@ -43,7 +32,16 @@ const englishWords = [
 
 export default defineConfig({
     files: ["**/*"],
-    ignorePaths,
+    ignorePaths: [
+        ".vitest/",
+        "assets/",
+        "coverage/",
+        "dist/",
+        "node_modules/",
+        "package-lock.json",
+        "pnpm-lock.yaml",
+        "public/"
+    ],
     import: ["@cspell/dict-ru_ru/cspell-ext.json"],
     language,
     useGitignore: true,
