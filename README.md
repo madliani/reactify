@@ -124,6 +124,7 @@ pnpm build
 - `.browserslistrc`: a `Browserslist` configuration file
 - `.gitattributes`: a `Git` attributes file
 - `.gitignore`: a `Git` ignore file
+- `.node-version`: a file, which contains `Node.js` version
 - `.stylelintignore`: a `Stylelint` ignore file
 - `AUTHORS.txt`: an `AUTHORS` file
 - `CHANGELOG.md`: a `CHANGELOG.md` file
