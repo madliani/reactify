@@ -117,9 +117,6 @@ pnpm build
 - `.browserslistrc`: a `Browserslist` configuration file
 - `.gitattributes`: a `Git` attributes file
 - `.gitignore`: a `Git` ignore file
-- `.stylelintcache`: a file of `Stylelint`, which contains the results of
-  processed files, so that `Stylelint` only operates on the changed ones (local
-  and ignored by `Git`)
 - `.stylelintignore`: a `Stylelint` ignore file
 - `AUTHORS.txt`: an `AUTHORS` file
 - `CHANGELOG.md`: a `CHANGELOG.md` file
@@ -141,8 +138,6 @@ pnpm build
 - `tsconfig.json`: a main `TypeScript` configuration file
 - `tsconfig.test.json`: a `TypeScript` configuration file for tests
 - `tsdown.config.js`: a `JavaScript`-based `tsdown` configuration file
-- `tsconfig.tsbuildinfo`: a file of the `TypeScript` compiler, which contains
-  incremental compilation information (local and ignored by `Git`)
 - `vercel.json`: a `JSON`-based configuration file for `Vercel`
 - `vitest.config.js`: a `JavaScript`-based `Vitest` configuration file
 
