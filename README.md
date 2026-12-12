@@ -94,7 +94,7 @@ pnpm build
         - `.github/workflows/check-unstable.yaml`: a workflow file for checking
           the `unstable` branch
 - `.husky/`: a directory containing the `Husky` hooks
-- `app/`: a directory containing the `React-based` app
+- `app/`: a directory containing the `React` app
     - `blocks/`: a directory containing blocks of the app
     - `components/`: a directory containing components of the app
     - `configurations/`: a directory containing configurations files of the app
