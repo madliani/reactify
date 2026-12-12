@@ -1,17 +1,18 @@
 import { defineConfig } from "cspell"
 
-const GENERAL_DICTIONARIES =
-    "en, en-US, en-GB, companies, softwareTerms, misc, fonts, fileTypes"
+const ENGLISH_DICTIONARIES = "en, en-US, en-GB"
+const RUSSIAN_DICTIONARIES = "ru, ru-RU"
+
+const GENERAL_DICTIONARIES = "companies, softwareTerms, misc, fonts, fileTypes"
 const NODE_DICTIONARIES = "node, npm"
 const WEB_DICTIONARIES = "typescript, html, css"
 
-const RUSSIAN_DICTIONARIES = "ru, ru-RU"
-
 const language = [
+    ENGLISH_DICTIONARIES,
+    RUSSIAN_DICTIONARIES,
     GENERAL_DICTIONARIES,
     NODE_DICTIONARIES,
-    WEB_DICTIONARIES,
-    RUSSIAN_DICTIONARIES
+    WEB_DICTIONARIES
 ].join(",")
 
 const englishWords = [
