@@ -4,12 +4,9 @@ import OpenGraph from "@app/components/OpenGraph/OpenGraph"
 import TwitterCard from "@app/components/TwitterCard/TwitterCard"
 import { Helmet } from "react-helmet-async"
 
-type Keywords = string[]
-type ViewportRules = [string, number | string]
-
-interface ViewportRuleSet {
-    [attributes: string]: number | string
-}
+type Keywords = Readonly<string[]>
+type ViewportRules = Readonly<[string, number | string]>
+type ViewportRuleSet = Readonly<{ [attributes: string]: number | string }>
 
 interface Props {
     description?: string
@@ -25,14 +22,14 @@ function descTemplate(defaultDesc: string, desc: string | undefined): string {
     return desc || defaultDesc
 }
 
-function formatViewport([attr, value]: Readonly<ViewportRules>): string {
+function formatViewport([attr, value]: ViewportRules): string {
     const formattedAttr = attr.replace("_", "-"),
         formattedValue = typeof value === "number" ? value.toFixed(1) : value
 
     return `${formattedAttr}=${formattedValue}`
 }
 
-function joinKeywords(keywords: Readonly<Keywords>): string {
+function joinKeywords(keywords: Keywords): string {
     return keywords.join(", ")
 }
 
@@ -43,7 +40,7 @@ function titleTemplate(
     return title ? `${title} | ${defaultTitle}` : defaultTitle
 }
 
-function viewportTemplate(viewport: Readonly<ViewportRuleSet>): string {
+function viewportTemplate(viewport: ViewportRuleSet): string {
     return Object.entries(viewport).map(formatViewport).join(", ")
 }
 
