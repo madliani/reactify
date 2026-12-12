@@ -1,20 +1,6 @@
 import { defineConfig } from "oxlint"
 
-const ignorePatterns = [
-    ".env*",
-    ".stylelintcache",
-    ".vitest/",
-    "*.tsbuildinfo",
-    "coverage/",
-    "dist/",
-    "node_modules/",
-    "npm-debug.log*",
-    "pnpm-debug.log*",
-    "pnpm-lock.yaml",
-    "pnpm-workspace.yaml",
-    "yarn-debug.log*",
-    "yarn-error.log*"
-]
+const ignorePatterns = [".vitest/", "coverage/", "dist/", "node_modules/"]
 
 export default defineConfig({
     categories: {
