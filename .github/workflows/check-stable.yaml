@@ -16,8 +16,8 @@ jobs:
               run: pnpm ci
             - name: Lint
               run: |
-                  pnpm check:lint
-                  pnpm check:spell
+                  pnpm check
+                  pnpm check:fast
     test:
         needs: [lint]
         runs-on: ubuntu-latest
