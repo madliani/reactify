@@ -1,7 +1,11 @@
-import MetadataConfig from "@src/configurations/metadata.config.json"
+type CSPRules = [string, string[]]
+
+interface CSPRuleSet {
+    [directive: string]: string[]
+}
 
 interface Props {
-    csp: typeof MetadataConfig.csp
+    csp: CSPRuleSet
 }
 
 function formatSource(source: string): string {
@@ -14,14 +18,14 @@ function formatSource(source: string): string {
     return `'${source}'`
 }
 
-function formatCSP([directive, sourceList]: [string, string[]]): string {
+function formatCSP([directive, sourceList]: CSPRules): string {
     const formattedDirective = directive.replace("_", "-"),
         formattedSourceList = sourceList.map(formatSource).join(" ")
 
     return `${formattedDirective} ${formattedSourceList}`
 }
 
-function cspTemplate(csp: typeof MetadataConfig.csp): string {
+function cspTemplate(csp: CSPRuleSet): string {
     return Object.entries(csp).map(formatCSP).join("; ")
 }
 
