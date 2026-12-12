@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.2.3] - 2026-12-12
+
+### Fixed
+
+- The `README.md` file
+- The configuration files of the project
+
+### Changed
+
+- The homepage styles were moved to `src/styles/` and were refactored
+
 ## [7.2.2] - 2026-12-12
 
 ### Fixed
