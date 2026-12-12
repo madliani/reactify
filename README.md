@@ -108,6 +108,8 @@ pnpm build
     - `assets/images`: a directory containing icons for the website
 - `src/`: a directory containing the program
     - `src/styles/`: a directory containing styles for the `index.html` file
+        - `src/styles/index.tw.css`: a file of `Tailwind CSS`, which contains
+          styles for the `index.html`
     - `src/main.tsx`: a directory containing entry point of the program
 - `tests/`: a directory containing tests for the app
     - `tests/unit/`: a directory containing unit tests for the app
@@ -124,8 +126,6 @@ pnpm build
 - `cspell.config.js`: a `JavaScript`-based `cSpell` configuration file
 - `eslint.config.js`: a `JavaScript`-based `ESLint` configuration file
 - `index.html`: an `index.html` file
-- `index.tw.css`: a file of the `Tailwind CSS`, which contains styles for the
-  `index.html` file
 - `LICENSE.txt`: a license file
 - `lint-staged.config.js`: a `JavaScript`-based `lint-staged` configuration file
 - `oxfmt.config.ts`: a `TypeScript`-based `Oxfmt` configuration file
