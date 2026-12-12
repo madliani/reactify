@@ -4,7 +4,7 @@ import pluginTW from "@tailwindcss/vite"
 import pluginReact from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 
-const SERVER_PORT = 4321
+const SERVER_PORT = 5173
 
 const aliasApp = resolve(import.meta.dirname, "./app/")
 const aliasSource = resolve(import.meta.dirname, "./src/")
