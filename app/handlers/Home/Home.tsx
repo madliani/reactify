@@ -1,6 +1,6 @@
 import Counter from "@app/blocks/Counter/Counter"
 
-import "@src/handlers/Home/Home.tw.css"
+import "@app/handlers/Home/Home.tw.css"
 import Template from "@src/templates/Template/Template"
 
 const Home = () => (
