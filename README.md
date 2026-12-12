@@ -107,6 +107,7 @@ pnpm build
     - `assets/icons/`: a directory containing icons for the website
     - `assets/images`: a directory containing icons for the website
 - `src/`: a directory containing the program
+    - `src/styles/`: a directory containing styles for the `index.html` file
     - `src/main.tsx`: a directory containing entry point of the program
 - `tests/`: a directory containing tests for the app
     - `tests/unit/`: a directory containing unit tests for the app
