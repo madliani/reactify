@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.4.0] - 2026-12-14
+
+### Fixed
+
+- The `CHANGELOG.md` file
+- The configuration files of the project
+- The tests for `Counter`
+
 ## [7.3.1] - 2026-12-14
 
 ### Fixed
