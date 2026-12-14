@@ -3,7 +3,7 @@ import { cleanup, render, screen } from "@testing-library/react"
 import { head as first } from "es-toolkit"
 import { afterAll, beforeAll, expect, suite, test } from "vitest"
 
-suite("Counter: Rendering", () => {
+suite("counter: rendering", () => {
     beforeAll(() => render(<Counter />))
 
     afterAll(() => {

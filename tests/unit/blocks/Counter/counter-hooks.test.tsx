@@ -4,7 +4,7 @@ import { afterEach, expect, suite, test, vi } from "vitest"
 
 vi.mock(import("@app/blocks/Counter/Counter.atom"), { spy: true })
 
-suite("counter: Increment hook", () => {
+suite("counter: increment hook", () => {
     afterEach(() => {
         cleanup()
     })
@@ -21,7 +21,7 @@ suite("counter: Increment hook", () => {
     })
 })
 
-suite("counter: Decrement hook", () => {
+suite("counter: decrement hook", () => {
     afterEach(() => {
         cleanup()
     })
@@ -38,7 +38,7 @@ suite("counter: Decrement hook", () => {
     })
 })
 
-suite("counter: Resetting hooks", () => {
+suite("counter: resetting hooks", () => {
     afterEach(() => {
         cleanup()
     })
@@ -55,7 +55,7 @@ suite("counter: Resetting hooks", () => {
     })
 })
 
-suite("counter: Hook for saving to localStorage", { concurrent: false }, () => {
+suite("counter: hook for saving to localStorage", { concurrent: false }, () => {
     afterEach(() => {
         cleanup()
     })

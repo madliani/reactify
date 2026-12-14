@@ -7,7 +7,7 @@ import { afterAll, beforeAll, expect, suite, test, vi } from "vitest"
 
 vi.mock(import("@app/blocks/Counter/Counter.atom"), { spy: true })
 
-suite("counter: Resetting button", { concurrent: false }, () => {
+suite("counter: resetting", { concurrent: false }, () => {
     beforeAll(() => render(<Counter />))
 
     afterAll(() => {
