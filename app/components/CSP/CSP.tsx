@@ -5,7 +5,7 @@ interface Props {
     csp: CSPRuleSet
 }
 
-function formatSource(source: string): string {
+const formatSource = (source: string): string => {
     const sourceExceptions = ["data:", "https:"]
 
     if (sourceExceptions.includes(source)) {
@@ -15,14 +15,14 @@ function formatSource(source: string): string {
     return `'${source}'`
 }
 
-function formatCSP([directive, sourceList]: CSPRules): string {
+const formatCSP = ([directive, sourceList]: CSPRules): string => {
     const formattedDirective = directive.replace("_", "-"),
         formattedSourceList = sourceList.map(formatSource).join(" ")
 
     return `${formattedDirective} ${formattedSourceList}`
 }
 
-function cspTemplate(csp: CSPRuleSet): string {
+const cspTemplate = (csp: CSPRuleSet): string => {
     return Object.entries(csp).map(formatCSP).join("; ")
 }
 
