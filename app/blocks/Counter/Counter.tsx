@@ -1,7 +1,8 @@
-import "@app/blocks/Counter/Counter.tw.css"
-import CardContent from "@app/blocks/Counter/CardContent"
 import CardFooter from "@app/blocks/Counter/CardFooter"
 import CardHeader from "@app/blocks/Counter/CardHeader"
+
+import "@app/blocks/Counter/Counter.tw.css"
+import CounterCardContent from "@app/blocks/Counter/CounterCardContent"
 import { Card } from "@heroui/react"
 import type { FunctionComponent } from "react"
 
@@ -10,7 +11,7 @@ const Counter: FunctionComponent = () => {
         <Card className="counter__card">
             <CardHeader />
 
-            <CardContent />
+            <CounterCardContent />
 
             <CardFooter />
         </Card>
