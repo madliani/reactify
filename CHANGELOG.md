@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.3.1] - 2026-12-14
+
+### Fixed
+
+- The configuration files of the project
+- Typing of the `main` function
+- Typing of the files of the application
+
 ## [7.3.0] - 2026-12-14
 
 ### Fixed
