@@ -55,7 +55,7 @@ export default defineConfig({
         "react-perf/jsx-no-jsx-as-prop": "off",
         "react/forbid-component-props": "off",
         "react/jsx-filename-extension": "off",
-        "react/jsx-max-depth": ["error", { max: 10 }],
+        "react/jsx-max-depth": ["error", { max: 5 }],
         "react/jsx-no-literals": "off",
         "react/no-multi-comp": "off",
         "react/only-export-components": "error",
