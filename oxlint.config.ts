@@ -32,7 +32,6 @@ export default defineConfig({
         "import/max-dependencies": ["error", { max: 10 }],
         "import/no-default-export": "off",
         "import/prefer-default-export": "error",
-        "import/unambiguous": "off",
         "max-classes-per-file": ["error", { max: 1 }],
         "max-depth": ["error", { max: 1 }],
         "max-lines": "error",
