@@ -15,7 +15,7 @@ const Counter: FunctionComponent = () => {
             count={count}
             decrementCount={decrementCount}
             incrementCount={incrementCount}
-            isCounterZero={isCountZero}
+            isCountZero={isCountZero}
             resetCount={resetCount}
         />
     )

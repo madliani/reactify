@@ -7,12 +7,12 @@ export interface CounterViewProps {
     count: number
     decrementCount: () => void
     incrementCount: () => void
-    isCounterZero: boolean
+    isCountZero: boolean
     resetCount: () => void
 }
 
 const CounterView: FunctionComponent<Readonly<CounterViewProps>> = props => {
-    const { count, decrementCount, incrementCount, isCounterZero, resetCount } =
+    const { count, decrementCount, incrementCount, isCountZero, resetCount } =
         props
 
     return (
@@ -56,7 +56,7 @@ const CounterView: FunctionComponent<Readonly<CounterViewProps>> = props => {
                     <Button
                         className="counter__btn"
                         data-testid="counter__dec-btn"
-                        isDisabled={isCounterZero}
+                        isDisabled={isCountZero}
                         onClick={decrementCount}
                         variant="secondary"
                     >
@@ -80,7 +80,7 @@ const CounterView: FunctionComponent<Readonly<CounterViewProps>> = props => {
                     <Button
                         className="counter__btn"
                         data-testid="counter__dec-btn"
-                        isDisabled={isCounterZero}
+                        isDisabled={isCountZero}
                         onClick={decrementCount}
                         variant="secondary"
                     >
