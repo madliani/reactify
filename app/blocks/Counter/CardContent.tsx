@@ -1,9 +1,8 @@
+import CounterHooks from "@app/blocks/Counter/Counter.hooks"
 import { faMinus, faPlus } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { Button, ButtonGroup, Card, Typography } from "@heroui/react"
 import type { FunctionComponent } from "react"
-
-import CounterHooks from "./Counter.hooks"
 
 const CardContent: FunctionComponent = () => {
     const { count, decrementCount, incrementCount, isCountZero, resetCount } =
