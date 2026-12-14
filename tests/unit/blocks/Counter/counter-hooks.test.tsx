@@ -38,7 +38,7 @@ suite("counter: decrement hook", () => {
     })
 })
 
-suite("counter: resetting hooks", () => {
+suite("counter: resetting hook", () => {
     afterEach(() => {
         cleanup()
     })
