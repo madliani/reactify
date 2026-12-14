@@ -8,42 +8,46 @@ type Keywords = Readonly<string[]>
 type ViewportRules = Readonly<[string, number | string]>
 type ViewportRuleSet = Readonly<{ [attributes: string]: number | string }>
 
+type CanonicalURLTemplate = (pathname: string, site: string) => string
+type DescriptionTemplate = (
+    defaultDesc: string,
+    desc: string | undefined
+) => string
+type FormatViewport = (viewportRules: ViewportRules) => string
+type JoinKeywords = (keywords: Keywords) => string
+type TitleTemplate = (defaultTitle: string, title: string | undefined) => string
+type ViewportTemplate = (viewport: ViewportRuleSet) => string
+
 interface Props {
     description?: string
     pathname: string
     title: string
 }
 
-const canonicalURLTemplate = (pathname: string, site: string): string => {
+const canonicalURLTemplate: CanonicalURLTemplate = (pathname, site) => {
     return new URL(pathname, site).toString()
 }
 
-const descTemplate = (
-    defaultDesc: string,
-    desc: string | undefined
-): string => {
+const descTemplate: DescriptionTemplate = (defaultDesc, desc) => {
     return desc || defaultDesc
 }
 
-const formatViewport = ([attr, value]: ViewportRules): string => {
+const formatViewport: FormatViewport = ([attr, value]) => {
     const formattedAttr = attr.replace("_", "-"),
         formattedValue = typeof value === "number" ? value.toFixed(1) : value
 
     return `${formattedAttr}=${formattedValue}`
 }
 
-const joinKeywords = (keywords: Keywords): string => {
+const joinKeywords: JoinKeywords = keywords => {
     return keywords.join(", ")
 }
 
-const titleTemplate = (
-    defaultTitle: string,
-    title: string | undefined
-): string => {
+const titleTemplate: TitleTemplate = (defaultTitle, title) => {
     return title ? `${title} | ${defaultTitle}` : defaultTitle
 }
 
-const viewportTemplate = (viewport: ViewportRuleSet): string => {
+const viewportTemplate: ViewportTemplate = viewport => {
     return Object.entries(viewport).map(formatViewport).join(", ")
 }
 
