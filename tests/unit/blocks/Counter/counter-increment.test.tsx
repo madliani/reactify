@@ -20,9 +20,11 @@ suite("counter: increment", { concurrent: false }, () => {
             await screen.findAllByTestId("counter__inc-btn")
         const incrementButtonElement = first(incrementButtonElements)
 
-        if (incrementButtonElement) {
-            await user.click(incrementButtonElement)
+        if (incrementButtonElement === undefined) {
+            throw new Error("The increment button is not found")
         }
+
+        await user.click(incrementButtonElement)
 
         expect(counterAtom.increment).toHaveBeenCalledTimes(1)
     })

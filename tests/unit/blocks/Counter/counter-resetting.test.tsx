@@ -20,9 +20,11 @@ suite("counter: resetting", { concurrent: false }, () => {
             await screen.findAllByTestId("counter__reset-btn")
         const resetButtonEl = first(resetButtonElements)
 
-        if (resetButtonEl) {
-            await user.click(resetButtonEl)
+        if (resetButtonEl === undefined) {
+            throw new Error("The resetting button is not found")
         }
+
+        await user.click(resetButtonEl)
 
         expect(counterAtom.reset).toHaveBeenCalledTimes(1)
     })

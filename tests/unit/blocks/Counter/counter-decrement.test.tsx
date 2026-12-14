@@ -20,9 +20,11 @@ suite("counter: decrement", { concurrent: false }, () => {
             await screen.findAllByTestId("counter__dec-btn")
         const decrementButtonElement = first(decrementButtonElements)
 
-        if (decrementButtonElement) {
-            await user.click(decrementButtonElement)
+        if (decrementButtonElement === undefined) {
+            throw new Error("The decrement button is not found")
         }
+
+        await user.click(decrementButtonElement)
 
         expect(counterAtom.decrement).toHaveBeenCalledTimes(0)
     })
