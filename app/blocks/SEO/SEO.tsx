@@ -14,33 +14,36 @@ interface Props {
     title: string
 }
 
-function canonicalURLTemplate(pathname: string, site: string): string {
+const canonicalURLTemplate = (pathname: string, site: string): string => {
     return new URL(pathname, site).toString()
 }
 
-function descTemplate(defaultDesc: string, desc: string | undefined): string {
+const descTemplate = (
+    defaultDesc: string,
+    desc: string | undefined
+): string => {
     return desc || defaultDesc
 }
 
-function formatViewport([attr, value]: ViewportRules): string {
+const formatViewport = ([attr, value]: ViewportRules): string => {
     const formattedAttr = attr.replace("_", "-"),
         formattedValue = typeof value === "number" ? value.toFixed(1) : value
 
     return `${formattedAttr}=${formattedValue}`
 }
 
-function joinKeywords(keywords: Keywords): string {
+const joinKeywords = (keywords: Keywords): string => {
     return keywords.join(", ")
 }
 
-function titleTemplate(
+const titleTemplate = (
     defaultTitle: string,
     title: string | undefined
-): string {
+): string => {
     return title ? `${title} | ${defaultTitle}` : defaultTitle
 }
 
-function viewportTemplate(viewport: ViewportRuleSet): string {
+const viewportTemplate = (viewport: ViewportRuleSet): string => {
     return Object.entries(viewport).map(formatViewport).join(", ")
 }
 
