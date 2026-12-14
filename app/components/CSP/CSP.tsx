@@ -1,3 +1,5 @@
+import type { FunctionComponent } from "react"
+
 type CSPRules = Readonly<[string, Readonly<string[]>]>
 type CSPRuleSet = Readonly<{ [directive: string]: Readonly<string[]> }>
 
@@ -30,7 +32,7 @@ const cspTemplate: CSPTemplate = csp => {
     return Object.entries(csp).map(formatCSP).join("; ")
 }
 
-const CSP = (props: Readonly<Props>) => {
+const CSP: FunctionComponent<Readonly<Props>> = props => {
     const { csp } = props
 
     return (
