@@ -57,6 +57,7 @@ export default defineConfig({
         "react/jsx-filename-extension": "off",
         "react/jsx-max-depth": ["error", { max: 10 }],
         "react/jsx-no-literals": "off",
+        "react/no-multi-comp": "off",
         "react/only-export-components": "error",
         "react/rules-of-hooks": "error",
         "sort-imports": "off",
