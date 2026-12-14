@@ -1,3 +1,5 @@
+import type { FunctionComponent } from "react"
+
 interface Props {
     description: string
     imagePath: string
@@ -8,7 +10,7 @@ interface Props {
     url: string
 }
 
-const OpenGraph = (props: Readonly<Props>) => {
+const OpenGraph: FunctionComponent<Readonly<Props>> = props => {
     const { description, imagePath, locale, siteName, title, type, url } = props
 
     return (
