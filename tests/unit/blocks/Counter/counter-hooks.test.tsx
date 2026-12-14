@@ -1,6 +1,6 @@
 import CounterHooks from "@app/blocks/Counter/Counter.hooks"
 import { act, cleanup, renderHook } from "@testing-library/react"
-import { afterEach, expect, it, suite, vi } from "vitest"
+import { afterEach, expect, suite, test, vi } from "vitest"
 
 vi.mock(import("@app/blocks/Counter/Counter.atom"), { spy: true })
 
@@ -9,7 +9,7 @@ suite("counter: Increment hook", () => {
         cleanup()
     })
 
-    it("should increment count", () => {
+    test("should increment count", () => {
         const INCREMENTED_COUNT = 1
         const { result } = renderHook(() => CounterHooks.use())
 
@@ -26,7 +26,7 @@ suite("counter: Decrement hook", () => {
         cleanup()
     })
 
-    it("shouldn't decrement count", () => {
+    test("shouldn't decrement count", () => {
         const INITIAL_COUNT = 0
         const { result } = renderHook(() => CounterHooks.use())
 
@@ -43,7 +43,7 @@ suite("counter: Resetting hooks", () => {
         cleanup()
     })
 
-    it("shouldn't reset count", () => {
+    test("shouldn't reset count", () => {
         const INITIAL_COUNT = 0
         const { result } = renderHook(() => CounterHooks.use())
 
@@ -60,7 +60,7 @@ suite("counter: Hook for saving to localStorage", { concurrent: false }, () => {
         cleanup()
     })
 
-    it("should store to localStorage", () => {
+    test("should store to localStorage", () => {
         const INCREMENTED_COUNT = 1
         const { result } = renderHook(() => CounterHooks.use())
 
@@ -71,7 +71,7 @@ suite("counter: Hook for saving to localStorage", { concurrent: false }, () => {
         expect(result.current.count).toBe(INCREMENTED_COUNT)
     })
 
-    it("should restore from localStorage", () => {
+    test("should restore from localStorage", () => {
         const COUNT_FALLBACK = "0"
         const INCREMENTED_COUNT = 1
         const RADIX = 10

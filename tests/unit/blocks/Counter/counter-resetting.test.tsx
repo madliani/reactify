@@ -3,7 +3,7 @@ import counterAtom from "@app/blocks/Counter/Counter.atom"
 import { cleanup, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { head as first } from "es-toolkit"
-import { afterAll, beforeAll, expect, it, suite, vi } from "vitest"
+import { afterAll, beforeAll, expect, suite, test, vi } from "vitest"
 
 vi.mock(import("@app/blocks/Counter/Counter.atom"), { spy: true })
 
@@ -14,7 +14,7 @@ suite("counter: Resetting button", { concurrent: false }, () => {
         cleanup()
     })
 
-    it("should trigger reset", async () => {
+    test("should trigger reset", async () => {
         const user = userEvent.setup()
         const resetButtonElements =
             await screen.findAllByTestId("counter__reset-btn")
@@ -27,7 +27,7 @@ suite("counter: Resetting button", { concurrent: false }, () => {
         expect(counterAtom.reset).toHaveBeenCalledTimes(1)
     })
 
-    it("shouldn't reset count", async () => {
+    test("shouldn't reset count", async () => {
         const INITIAL_COUNT = 0
         const RADIX = 10
         const countElement = await screen.findByTestId("counter__count")
