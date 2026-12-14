@@ -2,6 +2,7 @@ import SEOConfig from "@app/blocks/SEO/SEO.config.json"
 import CSP from "@app/components/CSP/CSP"
 import OpenGraph from "@app/components/OpenGraph/OpenGraph"
 import TwitterCard from "@app/components/TwitterCard/TwitterCard"
+import type { FunctionComponent } from "react"
 import { Helmet } from "react-helmet-async"
 
 type Keywords = Readonly<string[]>
@@ -82,7 +83,7 @@ const twitterCardMetadata = {
     imagePath: SEOConfig.twitter_card.image_path
 }
 
-const SEO = (props: Readonly<Props>) => {
+const SEO: FunctionComponent<Readonly<Props>> = props => {
     const { description, pathname, title } = props
 
     return (
