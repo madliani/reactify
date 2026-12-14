@@ -1,7 +1,9 @@
 import CounterHooks from "@app/blocks/Counter/Counter.hooks"
-import { faMinus, faPlus } from "@fortawesome/free-solid-svg-icons"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { Button, ButtonGroup, Card, Typography } from "@heroui/react"
+import CounterCount from "@app/blocks/Counter/CounterCount"
+import CardDesktopButtons from "@app/blocks/Counter/CounterDesktopButtons"
+import CounterMobileButtons from "@app/blocks/Counter/CounterMobileButtons"
+import CounterResetButton from "@app/blocks/Counter/CounterResetButton"
+import { Card } from "@heroui/react"
 import type { FunctionComponent } from "react"
 
 const CardContent: FunctionComponent = () => {
@@ -12,70 +14,21 @@ const CardContent: FunctionComponent = () => {
 
     return (
         <Card.Content className="counter__content">
-            <Typography
-                className="counter__count"
-                data-testid="counter__count"
-                title={count.toString()}
-            >
-                {count}
-            </Typography>
+            <CounterCount count={count} />
 
-            <ButtonGroup
-                className="counter__btn-group--mobile"
-                orientation="vertical"
-            >
-                <Button
-                    className="counter__btn"
-                    data-testid="counter__inc-btn"
-                    onClick={incrementCount}
-                    variant="primary"
-                >
-                    <FontAwesomeIcon icon={faPlus} />
-                </Button>
+            <CounterMobileButtons
+                decrementCount={decrementCount}
+                incrementCount={incrementCount}
+                isCountZero={isCountZero}
+            />
 
-                <Button
-                    className="counter__btn"
-                    data-testid="counter__dec-btn"
-                    isDisabled={isCountZero}
-                    onClick={decrementCount}
-                    variant="secondary"
-                >
-                    <FontAwesomeIcon icon={faMinus} />
-                </Button>
-            </ButtonGroup>
+            <CardDesktopButtons
+                decrementCount={decrementCount}
+                incrementCount={incrementCount}
+                isCountZero={isCountZero}
+            />
 
-            <ButtonGroup
-                className="counter__btn-group--desktop"
-                orientation="horizontal"
-            >
-                <Button
-                    className="counter__btn"
-                    data-testid="counter__inc-btn"
-                    onClick={incrementCount}
-                    variant="primary"
-                >
-                    <FontAwesomeIcon icon={faPlus} />
-                </Button>
-
-                <Button
-                    className="counter__btn"
-                    data-testid="counter__dec-btn"
-                    isDisabled={isCountZero}
-                    onClick={decrementCount}
-                    variant="secondary"
-                >
-                    <FontAwesomeIcon icon={faMinus} />
-                </Button>
-            </ButtonGroup>
-
-            <Button
-                className="counter__btn"
-                data-testid="counter__reset-btn"
-                onClick={resetCount}
-                variant="danger"
-            >
-                Reset
-            </Button>
+            <CounterResetButton resetCount={resetCount} />
         </Card.Content>
     )
 }
