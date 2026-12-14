@@ -40,6 +40,7 @@ export default defineConfig({
         "max-params": ["error", { max: 3 }],
         "max-statements": ["error", { max: 10 }],
         "no-rest-spread-properties": "off",
+        "no-undefined": "off",
         "oxc/no-async-await": "off",
         "prefer-const": "error",
         "prefer-destructuring": "error",
