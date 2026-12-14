@@ -1,6 +1,7 @@
 import Router from "@app/router/Router"
+import type { FunctionComponent } from "react"
 
-const App = () => {
+const App: FunctionComponent = () => {
     return <Router />
 }
 
