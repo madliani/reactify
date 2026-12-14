@@ -1,3 +1,5 @@
+import type { FunctionComponent } from "react"
+
 interface Props {
     card: string
     description: string
@@ -6,7 +8,7 @@ interface Props {
     url: string
 }
 
-const TwitterCard = (props: Readonly<Props>) => {
+const TwitterCard: FunctionComponent<Readonly<Props>> = props => {
     const { card, description, imagePath, title, url } = props
 
     return (
