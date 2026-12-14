@@ -55,31 +55,35 @@ suite("counter: resetting hooks", () => {
     })
 })
 
-suite("counter: hook for saving to localStorage", { concurrent: false }, () => {
-    afterEach(() => {
-        cleanup()
-    })
-
-    test("should store to localStorage", () => {
-        const INCREMENTED_COUNT = 1
-        const { result } = renderHook(() => CounterHooks.use())
-
-        act(() => {
-            result.current.incrementCount()
+suite(
+    "counter: hook for storing data to localStorage",
+    { concurrent: false },
+    () => {
+        afterEach(() => {
+            cleanup()
         })
 
-        expect(result.current.count).toBe(INCREMENTED_COUNT)
-    })
+        test("should store to localStorage", () => {
+            const INCREMENTED_COUNT = 1
+            const { result } = renderHook(() => CounterHooks.use())
 
-    test("should restore from localStorage", () => {
-        const COUNT_FALLBACK = "0"
-        const INCREMENTED_COUNT = 1
-        const RADIX = 10
-        renderHook(() => CounterHooks.use())
+            act(() => {
+                result.current.incrementCount()
+            })
 
-        const countItem = localStorage.getItem("count")
-        const countFromLS = parseInt(countItem ?? COUNT_FALLBACK, RADIX)
+            expect(result.current.count).toBe(INCREMENTED_COUNT)
+        })
 
-        expect(countFromLS).toBe(INCREMENTED_COUNT)
-    })
-})
+        test("should restore from localStorage", () => {
+            const COUNT_FALLBACK = "0"
+            const INCREMENTED_COUNT = 1
+            const RADIX = 10
+            renderHook(() => CounterHooks.use())
+
+            const countItem = localStorage.getItem("count")
+            const countFromLS = parseInt(countItem ?? COUNT_FALLBACK, RADIX)
+
+            expect(countFromLS).toBe(INCREMENTED_COUNT)
+        })
+    }
+)
