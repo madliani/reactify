@@ -1,8 +1,8 @@
-import type { FunctionComponent } from "react"
+import CounterHooks from "@app/blocks/Counter/Counter.hooks"
+import CounterView from "@app/blocks/Counter/Counter.view"
 
 import "@app/blocks/Counter/Counter.tw.css"
-import CounterHooks from "./Counter.hooks"
-import CounterView from "./Counter.view"
+import type { FunctionComponent } from "react"
 
 const Counter: FunctionComponent = () => {
     const { count, decrementCount, incrementCount, isCountZero, resetCount } =
