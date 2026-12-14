@@ -1,7 +1,9 @@
 import App from "@app/App"
 import { createRoot } from "react-dom/client"
 
-const main = () => {
+type Main = () => void
+
+const main: Main = () => {
     const rootElement = document.getElementById("root")
 
     if (rootElement === null) {
