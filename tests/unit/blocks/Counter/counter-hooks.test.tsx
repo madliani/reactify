@@ -56,7 +56,7 @@ suite("counter: resetting hook", () => {
 })
 
 suite(
-    "counter: hooks for storing data to localStorage",
+    "counter: hooks for storing and restoring data to localStorage",
     { concurrent: false },
     () => {
         afterEach(() => {
