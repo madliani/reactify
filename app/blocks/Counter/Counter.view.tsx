@@ -1,6 +1,7 @@
 import { faMinus, faPlus } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { Button, ButtonGroup, Card, Link, Typography } from "@heroui/react"
+import type { FunctionComponent } from "react"
 
 export interface CounterViewProps {
     count: number
@@ -10,7 +11,7 @@ export interface CounterViewProps {
     resetCount: () => void
 }
 
-const CounterView = (props: Readonly<CounterViewProps>) => {
+const CounterView: FunctionComponent<Readonly<CounterViewProps>> = props => {
     const { count, decrementCount, incrementCount, isCounterZero, resetCount } =
         props
 
