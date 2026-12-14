@@ -55,34 +55,30 @@ suite("counter: resetting hook", () => {
     })
 })
 
-suite(
-    "counter: hooks for storing and restoring data to localStorage",
-    { concurrent: false },
-    () => {
-        afterEach(() => {
-            cleanup()
+suite("counter: hooks for localStorage", { concurrent: false }, () => {
+    afterEach(() => {
+        cleanup()
+    })
+
+    test("should store to localStorage", () => {
+        const INCREMENTED_COUNT = 1
+        const { result } = renderHook(() => CounterHooks.use())
+
+        act(() => {
+            result.current.incrementCount()
         })
 
-        test("should store to localStorage", () => {
-            const INCREMENTED_COUNT = 1
-            const { result } = renderHook(() => CounterHooks.use())
+        expect(result.current.count).toBe(INCREMENTED_COUNT)
+    })
 
-            act(() => {
-                result.current.incrementCount()
-            })
+    test("should restore from localStorage", () => {
+        const INCREMENTED_COUNT = 1
+        const { result } = renderHook(() => CounterHooks.use())
 
-            expect(result.current.count).toBe(INCREMENTED_COUNT)
+        renderHook(() => {
+            CounterHooks.useOnMount()
         })
 
-        test("should restore from localStorage", () => {
-            const INCREMENTED_COUNT = 1
-            const { result } = renderHook(() => CounterHooks.use())
-
-            renderHook(() => {
-                CounterHooks.useOnMount()
-            })
-
-            expect(result.current.count).toBe(INCREMENTED_COUNT)
-        })
-    }
-)
+        expect(result.current.count).toBe(INCREMENTED_COUNT)
+    })
+})
