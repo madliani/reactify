@@ -1,0 +1,38 @@
+import Counter from "@app/blocks/Counter/Counter"
+import counterAtom from "@app/blocks/Counter/Counter.atom"
+import { cleanup, render, screen } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
+import { head as first } from "es-toolkit"
+import { afterAll, beforeAll, expect, it, suite, vi } from "vitest"
+
+vi.mock(import("@app/blocks/Counter/Counter.atom"), { spy: true })
+
+suite("counter: Increment button", { concurrent: false }, () => {
+    beforeAll(() => render(<Counter />))
+
+    afterAll(() => {
+        cleanup()
+    })
+
+    it("should trigger increment", async () => {
+        const user = userEvent.setup()
+        const incrementButtonElements =
+            await screen.findAllByTestId("counter__inc-btn")
+        const incrementButtonElement = first(incrementButtonElements)
+
+        if (incrementButtonElement) {
+            await user.click(incrementButtonElement)
+        }
+
+        expect(counterAtom.increment).toHaveBeenCalledTimes(1)
+    })
+
+    it("should increment count", async () => {
+        const INCREMENTED_COUNT = 1
+        const RADIX = 10
+        const countElement = await screen.findByTestId("counter__count")
+        const count = parseInt(countElement.textContent, RADIX)
+
+        expect(count).toBe(INCREMENTED_COUNT)
+    })
+})

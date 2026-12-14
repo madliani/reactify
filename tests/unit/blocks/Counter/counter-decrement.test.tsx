@@ -1,0 +1,38 @@
+import Counter from "@app/blocks/Counter/Counter"
+import counterAtom from "@app/blocks/Counter/Counter.atom"
+import { cleanup, render, screen } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
+import { head as first } from "es-toolkit"
+import { afterAll, beforeAll, expect, it, suite, vi } from "vitest"
+
+vi.mock(import("@app/blocks/Counter/Counter.atom"), { spy: true })
+
+suite("counter: Decrement button", { concurrent: false }, () => {
+    beforeAll(() => render(<Counter />))
+
+    afterAll(() => {
+        cleanup()
+    })
+
+    it("shouldn't trigger decrement", async () => {
+        const user = userEvent.setup()
+        const decrementButtonElements =
+            await screen.findAllByTestId("counter__dec-btn")
+        const decrementButtonElement = first(decrementButtonElements)
+
+        if (decrementButtonElement) {
+            await user.click(decrementButtonElement)
+        }
+
+        expect(counterAtom.decrement).toHaveBeenCalledTimes(0)
+    })
+
+    it("shouldn't decrement count", async () => {
+        const INITIAL_COUNT = 0
+        const RADIX = 10
+        const countElement = await screen.findByTestId("counter__count")
+        const count = parseInt(countElement.textContent, RADIX)
+
+        expect(count).toBe(INITIAL_COUNT)
+    })
+})
