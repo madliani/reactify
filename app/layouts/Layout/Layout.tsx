@@ -1,10 +1,10 @@
-import type { ReactElement } from "react"
+import type { FunctionComponent, ReactElement } from "react"
 
 interface Props {
     children: Readonly<ReactElement>
 }
 
-const Layout = ({ children }: Readonly<Props>) => {
+const Layout: FunctionComponent<Readonly<Props>> = ({ children }) => {
     return children
 }
 
