@@ -22,6 +22,11 @@ export interface UseResult {
     updateCount: UpdateCount
 }
 
+interface CounterHooks {
+    use: Use
+    useOnMount: UseOnMount
+}
+
 const setToLS: SetToLS = () => {
     localStorage.setItem("count", CounterAtom.store.get().toString())
 }
@@ -85,4 +90,6 @@ const useOnMount: UseOnMount = () => {
     useEffect(onMountEffect, [])
 }
 
-export default { use, useOnMount }
+const counterHooks: Readonly<CounterHooks> = { use, useOnMount }
+
+export default counterHooks
