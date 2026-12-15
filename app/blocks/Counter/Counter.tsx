@@ -1,6 +1,6 @@
 import "@app/blocks/Counter/Counter.tw.css"
+import CounterAnnotation from "@app/blocks/Counter/CounterAnnotation"
 import CounterCardContent from "@app/blocks/Counter/CounterCardContent"
-import CounterCardFooter from "@app/blocks/Counter/CounterCardFooter"
 import CounterTitle from "@app/blocks/Counter/CounterTitle"
 import { Card } from "@heroui/react"
 import type { FunctionComponent } from "react"
@@ -16,7 +16,9 @@ const Counter: FunctionComponent = () => {
 
             <CounterCardContent />
 
-            <CounterCardFooter />
+            <Card.Footer>
+                <CounterAnnotation />
+            </Card.Footer>
         </Card>
     )
 }
