@@ -15,10 +15,7 @@ const CardMobileButtons: FunctionComponent<Readonly<Props>> = ({
     isCountZero
 }) => {
     return (
-        <ButtonGroup
-            className="counter__btn-group--mobile"
-            orientation="vertical"
-        >
+        <ButtonGroup className="counter__btn-group--mob" orientation="vertical">
             <Button
                 className="counter__btn"
                 data-testid="counter__inc-btn"

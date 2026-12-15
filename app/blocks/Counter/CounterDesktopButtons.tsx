@@ -16,7 +16,7 @@ const CardDesktopButtons: FunctionComponent<Readonly<Props>> = ({
 }) => {
     return (
         <ButtonGroup
-            className="counter__btn-group--desktop"
+            className="counter__btn-group--desk"
             orientation="horizontal"
         >
             <Button

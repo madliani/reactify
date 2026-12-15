@@ -40,12 +40,12 @@
         @apply text-7xl;
     }
 
-    .counter__btn-group--mobile {
+    .counter__btn-group--mob {
         @apply inline-flex;
         @apply sm:hidden;
     }
 
-    .counter__btn-group--desktop {
+    .counter__btn-group--desk {
         @apply hidden;
         @apply sm:inline-flex;
     }
