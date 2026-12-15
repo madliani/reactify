@@ -1,5 +1,5 @@
 import Counter from "@app/blocks/Counter/Counter"
-import counterAtom from "@app/blocks/Counter/Counter.atom"
+import CounterAtom from "@app/blocks/Counter/Counter.atom"
 import { cleanup, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { head as first } from "es-toolkit"
@@ -26,7 +26,7 @@ suite("counter: decrement", { concurrent: false }, () => {
 
         await user.click(decrementButtonElement)
 
-        expect(counterAtom.decrement).toHaveBeenCalledTimes(0)
+        expect(CounterAtom.decrement).toHaveBeenCalledTimes(0)
     })
 
     test("shouldn't decrement count", async () => {

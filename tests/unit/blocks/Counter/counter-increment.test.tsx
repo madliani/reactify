@@ -1,5 +1,5 @@
 import Counter from "@app/blocks/Counter/Counter"
-import counterAtom from "@app/blocks/Counter/Counter.atom"
+import CounterAtom from "@app/blocks/Counter/Counter.atom"
 import { cleanup, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { head as first } from "es-toolkit"
@@ -26,7 +26,7 @@ suite("counter: increment", { concurrent: false }, () => {
 
         await user.click(incrementButtonElement)
 
-        expect(counterAtom.increment).toHaveBeenCalledTimes(1)
+        expect(CounterAtom.increment).toHaveBeenCalledTimes(1)
     })
 
     test("should increment count", async () => {

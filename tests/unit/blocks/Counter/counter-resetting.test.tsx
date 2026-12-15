@@ -1,5 +1,5 @@
 import Counter from "@app/blocks/Counter/Counter"
-import counterAtom from "@app/blocks/Counter/Counter.atom"
+import CounterAtom from "@app/blocks/Counter/Counter.atom"
 import { cleanup, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { head as first } from "es-toolkit"
@@ -26,7 +26,7 @@ suite("counter: resetting", { concurrent: false }, () => {
 
         await user.click(resetButtonEl)
 
-        expect(counterAtom.reset).toHaveBeenCalledTimes(1)
+        expect(CounterAtom.reset).toHaveBeenCalledTimes(1)
     })
 
     test("shouldn't reset count", async () => {
