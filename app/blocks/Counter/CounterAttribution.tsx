@@ -1,7 +1,7 @@
 import { Link } from "@heroui/react"
 import type { FunctionComponent } from "react"
 
-const CounterAnnotation: FunctionComponent = () => (
+const CounterAttribution: FunctionComponent = () => (
     <Link
         className="counter__annotation"
         data-testid="counter__attribution"
@@ -13,4 +13,4 @@ const CounterAnnotation: FunctionComponent = () => (
     </Link>
 )
 
-export default CounterAnnotation
+export default CounterAttribution

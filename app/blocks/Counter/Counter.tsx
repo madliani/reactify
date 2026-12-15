@@ -1,7 +1,7 @@
 import counterHooks from "@app/blocks/Counter/Counter.hooks"
 
 import "@app/blocks/Counter/Counter.tw.css"
-import CounterAnnotation from "@app/blocks/Counter/CounterAnnotation"
+import CounterAttribution from "@app/blocks/Counter/CounterAttribution"
 import CounterCount from "@app/blocks/Counter/CounterCount"
 import CardDesktopButtons from "@app/blocks/Counter/CounterDesktopButtons"
 import CounterMobileButtons from "@app/blocks/Counter/CounterMobileButtons"
@@ -43,7 +43,7 @@ const Counter: FunctionComponent = () => {
             </Card.Content>
 
             <Card.Footer>
-                <CounterAnnotation />
+                <CounterAttribution />
             </Card.Footer>
         </Card>
     )

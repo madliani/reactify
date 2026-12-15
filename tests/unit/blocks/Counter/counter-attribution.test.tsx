@@ -2,7 +2,7 @@ import Counter from "@app/blocks/Counter/Counter"
 import { cleanup, render, screen } from "@testing-library/react"
 import { afterAll, beforeAll, expect, suite, test } from "vitest"
 
-suite("counter: rendering annotation", () => {
+suite("counter: rendering attribution", () => {
     beforeAll(() => render(<Counter />))
 
     afterAll(() => {
