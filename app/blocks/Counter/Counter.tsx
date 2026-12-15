@@ -1,5 +1,6 @@
-import "@app/blocks/Counter/Counter.tw.css"
 import counterHooks from "@app/blocks/Counter/Counter.hooks"
+
+import "@app/blocks/Counter/Counter.tw.css"
 import CounterAnnotation from "@app/blocks/Counter/CounterAnnotation"
 import CounterCount from "@app/blocks/Counter/CounterCount"
 import CardDesktopButtons from "@app/blocks/Counter/CounterDesktopButtons"
@@ -23,21 +24,23 @@ const Counter: FunctionComponent = () => {
                 </Card.Title>
             </Card.Header>
 
-            <CounterCount count={count} />
+            <Card.Content className="counter__content">
+                <CounterCount count={count} />
 
-            <CounterMobileButtons
-                decrementCount={decrementCount}
-                incrementCount={incrementCount}
-                isCountZero={isCountZero}
-            />
+                <CounterMobileButtons
+                    decrementCount={decrementCount}
+                    incrementCount={incrementCount}
+                    isCountZero={isCountZero}
+                />
 
-            <CardDesktopButtons
-                decrementCount={decrementCount}
-                incrementCount={incrementCount}
-                isCountZero={isCountZero}
-            />
+                <CardDesktopButtons
+                    decrementCount={decrementCount}
+                    incrementCount={incrementCount}
+                    isCountZero={isCountZero}
+                />
 
-            <CounterResetButton resetCount={resetCount} />
+                <CounterResetButton resetCount={resetCount} />
+            </Card.Content>
 
             <Card.Footer>
                 <CounterAnnotation />
