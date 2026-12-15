@@ -13,8 +13,9 @@ suite("counter: rendering resetting button", () => {
     })
 
     test("should render resetting button", async () => {
-        const resetButtonElement =
-            await screen.findByTestId("counter__reset-btn")
+        const resetButtonElement = await screen.findByTestId(
+            "counter__resetting-btn"
+        )
 
         expect(resetButtonElement).toBeInTheDocument()
     })
@@ -28,8 +29,9 @@ suite("counter: triggering resetting button", { concurrent: false }, () => {
     })
 
     test("should trigger resetting", async () => {
-        const resetButtonElement =
-            await screen.findByTestId("counter__reset-btn")
+        const resetButtonElement = await screen.findByTestId(
+            "counter__resetting-btn"
+        )
 
         await userEvent.setup().click(resetButtonElement)
 

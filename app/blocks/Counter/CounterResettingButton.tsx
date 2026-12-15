@@ -11,7 +11,7 @@ const CounterResetButton: FunctionComponent<Readonly<Props>> = ({
     return (
         <Button
             className="counter__btn"
-            data-testid="counter__reset-btn"
+            data-testid="counter__resetting-btn"
             onClick={resetCount}
             variant="danger"
         >
