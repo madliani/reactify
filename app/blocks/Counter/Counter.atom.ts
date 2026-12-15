@@ -29,9 +29,11 @@ const reset: Reset = () => {
     store.set(DEFAULT_COUNT)
 }
 
-export default {
+const counterAtom: Readonly<CounterAtom> = {
     decrement,
     increment,
     reset,
     store
-} as const satisfies CounterAtom
+}
+
+export default counterAtom
