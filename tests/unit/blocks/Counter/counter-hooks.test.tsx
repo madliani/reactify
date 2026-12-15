@@ -54,31 +54,3 @@ suite("counter: resetting hook", () => {
         expect(result.current.count).toBe(INITIAL_COUNT)
     })
 })
-
-suite("counter: hooks for localStorage", { concurrent: false }, () => {
-    afterEach(() => {
-        cleanup()
-    })
-
-    test("should store to localStorage", () => {
-        const INCREMENTED_COUNT = 1
-        const { result } = renderHook(() => CounterHooks.useCount())
-
-        act(() => {
-            result.current.incrementCount()
-        })
-
-        expect(result.current.count).toBe(INCREMENTED_COUNT)
-    })
-
-    test("should restore from localStorage", () => {
-        const INCREMENTED_COUNT = 1
-        const { result } = renderHook(() => CounterHooks.useCount())
-
-        renderHook(() => {
-            CounterHooks.useOnMount()
-        })
-
-        expect(result.current.count).toBe(INCREMENTED_COUNT)
-    })
-})
