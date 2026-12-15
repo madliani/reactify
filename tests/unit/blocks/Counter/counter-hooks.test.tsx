@@ -11,7 +11,7 @@ suite("counter: increment hook", () => {
 
     test("should increment count", () => {
         const INCREMENTED_COUNT = 1
-        const { result } = renderHook(() => CounterHooks.use())
+        const { result } = renderHook(() => CounterHooks.useCount())
 
         act(() => {
             result.current.incrementCount()
@@ -28,7 +28,7 @@ suite("counter: decrement hook", () => {
 
     test("shouldn't decrement count", () => {
         const INITIAL_COUNT = 0
-        const { result } = renderHook(() => CounterHooks.use())
+        const { result } = renderHook(() => CounterHooks.useCount())
 
         act(() => {
             result.current.decrementCount()
@@ -45,7 +45,7 @@ suite("counter: resetting hook", () => {
 
     test("shouldn't reset count", () => {
         const INITIAL_COUNT = 0
-        const { result } = renderHook(() => CounterHooks.use())
+        const { result } = renderHook(() => CounterHooks.useCount())
 
         act(() => {
             result.current.resetCount()
@@ -62,7 +62,7 @@ suite("counter: hooks for localStorage", { concurrent: false }, () => {
 
     test("should store to localStorage", () => {
         const INCREMENTED_COUNT = 1
-        const { result } = renderHook(() => CounterHooks.use())
+        const { result } = renderHook(() => CounterHooks.useCount())
 
         act(() => {
             result.current.incrementCount()
@@ -73,7 +73,7 @@ suite("counter: hooks for localStorage", { concurrent: false }, () => {
 
     test("should restore from localStorage", () => {
         const INCREMENTED_COUNT = 1
-        const { result } = renderHook(() => CounterHooks.use())
+        const { result } = renderHook(() => CounterHooks.useCount())
 
         renderHook(() => {
             CounterHooks.useOnMount()

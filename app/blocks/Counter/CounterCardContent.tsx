@@ -8,7 +8,7 @@ import type { FunctionComponent } from "react"
 
 const CardContent: FunctionComponent = () => {
     const { count, decrementCount, incrementCount, isCountZero, resetCount } =
-        CounterHooks.use()
+        CounterHooks.useCount()
 
     CounterHooks.useOnMount()
 

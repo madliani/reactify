@@ -8,7 +8,7 @@ type IncrementCount = () => void
 type ResetCount = () => void
 type UpdateCount = (count: number) => void
 
-type Use = () => UseResult
+type UseCount = () => UseResult
 type UseOnMount = () => void
 
 export interface UseResult {
@@ -21,7 +21,7 @@ export interface UseResult {
 }
 
 interface CounterHooks {
-    use: Use
+    useCount: UseCount
     useOnMount: UseOnMount
 }
 
@@ -53,7 +53,7 @@ const onMountEffect: EffectCallback = () => {
     }
 }
 
-const use: Use = () => {
+const useCount: UseCount = () => {
     const count = useStore(CounterAtom.store),
         isCountZero = count === 0
 
@@ -71,6 +71,6 @@ const useOnMount: UseOnMount = () => {
     useEffect(onMountEffect, [])
 }
 
-const counterHooks: Readonly<CounterHooks> = { use, useOnMount }
+const counterHooks: Readonly<CounterHooks> = { useCount, useOnMount }
 
 export default counterHooks
