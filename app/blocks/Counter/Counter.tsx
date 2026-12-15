@@ -1,11 +1,20 @@
 import "@app/blocks/Counter/Counter.tw.css"
+import counterHooks from "@app/blocks/Counter/Counter.hooks"
 import CounterAnnotation from "@app/blocks/Counter/CounterAnnotation"
-import CounterCardContent from "@app/blocks/Counter/CounterCardContent"
+import CounterCount from "@app/blocks/Counter/CounterCount"
+import CardDesktopButtons from "@app/blocks/Counter/CounterDesktopButtons"
+import CounterMobileButtons from "@app/blocks/Counter/CounterMobileButtons"
+import CounterResetButton from "@app/blocks/Counter/CounterResetButton"
 import CounterTitle from "@app/blocks/Counter/CounterTitle"
 import { Card } from "@heroui/react"
 import type { FunctionComponent } from "react"
 
 const Counter: FunctionComponent = () => {
+    const { count, decrementCount, incrementCount, isCountZero, resetCount } =
+        counterHooks.useCount()
+
+    counterHooks.useOnMount()
+
     return (
         <Card className="counter__card">
             <Card.Header>
@@ -14,7 +23,21 @@ const Counter: FunctionComponent = () => {
                 </Card.Title>
             </Card.Header>
 
-            <CounterCardContent />
+            <CounterCount count={count} />
+
+            <CounterMobileButtons
+                decrementCount={decrementCount}
+                incrementCount={incrementCount}
+                isCountZero={isCountZero}
+            />
+
+            <CardDesktopButtons
+                decrementCount={decrementCount}
+                incrementCount={incrementCount}
+                isCountZero={isCountZero}
+            />
+
+            <CounterResetButton resetCount={resetCount} />
 
             <Card.Footer>
                 <CounterAnnotation />
