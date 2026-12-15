@@ -1,18 +1,16 @@
-import CounterAtom from "@app/blocks/Counter/Counter.atom"
-
-export type SetToLS = () => void
-export type GetFromLS = () => number | null
+export type SetCountToLS = (count: number) => void
+export type GetCountFromLS = () => number | null
 
 interface CounterUtilities {
-    setToLS: SetToLS
-    getFromLS: GetFromLS
+    setCountToLS: SetCountToLS
+    getCountFromLS: GetCountFromLS
 }
 
-const setToLS: SetToLS = () => {
-    localStorage.setItem("count", CounterAtom.store.get().toString())
+const setCountToLS: SetCountToLS = (count: number) => {
+    localStorage.setItem("count", count.toString())
 }
 
-const getFromLS: GetFromLS = () => {
+const getCountFromLS: GetCountFromLS = () => {
     const countItem = localStorage.getItem("count")
 
     const RADIX = 10,
@@ -25,6 +23,9 @@ const getFromLS: GetFromLS = () => {
     return null
 }
 
-const counterUtilities: Readonly<CounterUtilities> = { getFromLS, setToLS }
+const counterUtilities: Readonly<CounterUtilities> = {
+    getCountFromLS,
+    setCountToLS
+}
 
 export default counterUtilities

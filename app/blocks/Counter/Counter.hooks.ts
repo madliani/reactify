@@ -27,26 +27,26 @@ interface CounterHooks {
 
 const decrementCount: DecrementCount = () => {
     CounterAtom.decrement()
-    CounterUtilities.setToLS()
+    CounterUtilities.setCountToLS(CounterAtom.store.get())
 }
 
 const incrementCount: IncrementCount = () => {
     CounterAtom.increment()
-    CounterUtilities.setToLS()
+    CounterUtilities.setCountToLS(CounterAtom.store.get())
 }
 
 const resetCount: ResetCount = () => {
     CounterAtom.reset()
-    CounterUtilities.setToLS()
+    CounterUtilities.setCountToLS(CounterAtom.store.get())
 }
 
 const updateCount: UpdateCount = (count: number) => {
     CounterAtom.store.set(count)
-    CounterUtilities.setToLS()
+    CounterUtilities.setCountToLS(CounterAtom.store.get())
 }
 
 const onMountEffect: EffectCallback = () => {
-    const count = CounterUtilities.getFromLS()
+    const count = CounterUtilities.getCountFromLS()
 
     if (count !== null) {
         CounterAtom.store.set(count)
