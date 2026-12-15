@@ -17,8 +17,8 @@ const CardMobileButtons: FunctionComponent<Readonly<Props>> = ({
     return (
         <ButtonGroup className="counter__btn-group--mob" orientation="vertical">
             <Button
-                className="counter__btn"
-                data-testid="counter__inc-btn"
+                className="counter__btn--mob"
+                data-testid="counter__inc-btn--mob"
                 onClick={incrementCount}
                 variant="primary"
             >
@@ -26,8 +26,8 @@ const CardMobileButtons: FunctionComponent<Readonly<Props>> = ({
             </Button>
 
             <Button
-                className="counter__btn"
-                data-testid="counter__dec-btn"
+                className="counter__btn--mob"
+                data-testid="counter__dec-btn--mob"
                 isDisabled={isCountZero}
                 onClick={decrementCount}
                 variant="secondary"

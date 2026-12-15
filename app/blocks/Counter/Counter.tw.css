@@ -50,7 +50,12 @@
         @apply sm:inline-flex;
     }
 
-    .counter__btn {
+    .counter__btn--mob {
+        @apply font-bold;
+        @apply text-xl;
+    }
+
+    .counter__btn--desk {
         @apply font-bold;
         @apply text-xl;
     }

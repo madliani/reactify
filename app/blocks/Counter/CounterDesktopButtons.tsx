@@ -20,8 +20,8 @@ const CardDesktopButtons: FunctionComponent<Readonly<Props>> = ({
             orientation="horizontal"
         >
             <Button
-                className="counter__btn"
-                data-testid="counter__inc-btn"
+                className="counter__btn--desk"
+                data-testid="counter__inc-btn--desk"
                 onClick={incrementCount}
                 variant="primary"
             >
@@ -29,8 +29,8 @@ const CardDesktopButtons: FunctionComponent<Readonly<Props>> = ({
             </Button>
 
             <Button
-                className="counter__btn"
-                data-testid="counter__dec-btn"
+                className="counter__btn--desk"
+                data-testid="counter__dec-btn--desk"
                 isDisabled={isCountZero}
                 onClick={decrementCount}
                 variant="secondary"
