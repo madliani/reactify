@@ -3,13 +3,13 @@ import CounterUtilities from "@app/blocks/Counter/Counter.utilities"
 import { useStore } from "@nanostores/react"
 import { type EffectCallback, useEffect } from "react"
 
-export type DecrementCount = () => void
-export type IncrementCount = () => void
-export type ResetCount = () => void
-export type UpdateCount = (count: number) => void
+type DecrementCount = () => void
+type IncrementCount = () => void
+type ResetCount = () => void
+type UpdateCount = (count: number) => void
 
-export type Use = () => UseResult
-export type UseOnMount = () => void
+type Use = () => UseResult
+type UseOnMount = () => void
 
 export interface UseResult {
     count: number
