@@ -38,22 +38,26 @@ const getFromLS: GetFromLS = () => {
 
     return null
 }
+
 const decrementCount: DecrementCount = () => {
-        CounterAtom.decrement()
-        setToLS()
-    },
-    incrementCount: IncrementCount = () => {
-        CounterAtom.increment()
-        setToLS()
-    },
-    resetCount: ResetCount = () => {
-        CounterAtom.reset()
-        setToLS()
-    },
-    updateCount: UpdateCount = (count: number) => {
-        CounterAtom.store.set(count)
-        setToLS()
-    }
+    CounterAtom.decrement()
+    setToLS()
+}
+
+const incrementCount: IncrementCount = () => {
+    CounterAtom.increment()
+    setToLS()
+}
+
+const resetCount: ResetCount = () => {
+    CounterAtom.reset()
+    setToLS()
+}
+
+const updateCount: UpdateCount = (count: number) => {
+    CounterAtom.store.set(count)
+    setToLS()
+}
 
 const onMountEffect: EffectCallback = () => {
     const count = getFromLS()
@@ -64,20 +68,21 @@ const onMountEffect: EffectCallback = () => {
 }
 
 const use: Use = () => {
-        const count = useStore(CounterAtom.store),
-            isCountZero = count === 0
+    const count = useStore(CounterAtom.store),
+        isCountZero = count === 0
 
-        return {
-            count,
-            decrementCount,
-            incrementCount,
-            isCountZero,
-            resetCount,
-            updateCount
-        }
-    },
-    useOnMount: UseOnMount = () => {
-        useEffect(onMountEffect, [])
+    return {
+        count,
+        decrementCount,
+        incrementCount,
+        isCountZero,
+        resetCount,
+        updateCount
     }
+}
+
+const useOnMount: UseOnMount = () => {
+    useEffect(onMountEffect, [])
+}
 
 export default { use, useOnMount }
