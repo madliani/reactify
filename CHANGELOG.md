@@ -97,7 +97,7 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 
 - The `base-template` template
-- The `Counter` component
+- The `Counter`
 - The `README.md` file
 - The configuration files of the project
 
@@ -182,7 +182,7 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 
 - The `base-template` template
-- The `Counter` component
+- The `Counter`
 - The configuration files of the project
 - The styles of `base-template`
 - The styles of `Counter`
@@ -208,7 +208,7 @@ All notable changes to this project will be documented in this file.
 - The `base-template` template
 - The `ButtonGroup` component
 - The `CHANGELOG.md` file
-- The `Counter` component
+- The `Counter`
 - The `Main` component
 - The styles of `ButtonGroup`
 - The styles of `Counter`
@@ -224,7 +224,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
-- The `Counter` component
+- The `Counter`
 - The configuration files of the project
 - The tests for `ButtonGroup`
 - The tests for `Counter`
@@ -233,7 +233,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - Dependencies were updated
-- The `Counter` component was moved to `react/blocks/`
+- The `Counter` was moved to `react/blocks/`
 
 ## [4.2.0] - 2026-10-27
 
@@ -280,7 +280,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
-- The `Counter` component
+- The `Counter`
 - The `metadata` block
 - The configuration file for `metadata`
 - The tests for `Counter`
@@ -300,7 +300,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
-- The `Counter` component
+- The `Counter`
 - The tests for `Counter`
 
 ### Changed
@@ -330,7 +330,7 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 
 - The `CHANGELOG.md` file
-- The `Counter` component
+- The `Counter`
 - The `README.md` file
 - The configuration files of the project
 - The tests for `Counter`
@@ -363,7 +363,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
-- The `Counter` component
+- The `Counter`
 - The `README.md` file
 - The browser tests for the `Counter` component
 - The configuration files of the project
@@ -415,7 +415,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- The `Counter` component was moved to `react/components/`
+- The `Counter` was moved to `react/components/`
 - The `react/` directory was moved to the root directory
 - The `src/` directory was renamed to `astro/`
 
@@ -446,7 +446,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
-- The `Counter` component
+- The `Counter`
 - The `README.md` file
 - The configuration files of the project
 - The settings for Content Security Policy (CSP) was fixed
@@ -490,7 +490,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
-- The `Counter` component
+- The `Counter`
 - The `README.md` file
 - The configuration files of the project
 - The styles
