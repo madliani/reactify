@@ -25,8 +25,8 @@ const descTemplate: DescriptionTemplate = (defaultDesc, desc) => {
 }
 
 const formatViewport: FormatViewport = ([attr, value]) => {
-    const formattedAttr = attr.replace("_", "-"),
-        formattedValue = typeof value === "number" ? value.toFixed(1) : value
+    const formattedAttr = attr.replace("_", "-")
+    const formattedValue = typeof value === "number" ? value.toFixed(1) : value
 
     return `${formattedAttr}=${formattedValue}`
 }
