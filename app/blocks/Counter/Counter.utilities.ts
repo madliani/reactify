@@ -16,11 +16,11 @@ const getCountFromLS: GetCountFromLS = () => {
     const RADIX = 10,
         countFromLS = countItem ? parseInt(countItem, RADIX) : null
 
-    if (countFromLS !== null && !Number.isNaN(countFromLS)) {
-        return countFromLS
+    if (countFromLS === null || Number.isNaN(countFromLS)) {
+        return null
     }
 
-    return null
+    return countFromLS
 }
 
 const counterUtilities: Readonly<CounterUtilities> = {
