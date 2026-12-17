@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.6.0] - 2026-12-17
+
+### Fixed
+
+- The `Counter` block
+- The homepage script
+- The tests for `Counter`
+
 ## [7.5.0] - 2026-12-17
 
 ### Fixed
