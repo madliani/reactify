@@ -30,7 +30,7 @@
         "pretty": true,
         "resolveJsonModule": true,
         "skipLibCheck": true,
-        "sourceMap": true,
+        "sourceMap": false,
         "strict": true,
         "strictBindCallApply": true,
         "strictBuiltinIteratorReturn": true,
