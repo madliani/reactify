@@ -1,5 +1,7 @@
 {
     "compilerOptions": {
+        "allowJs": false,
+        "checkJs": false,
         "jsx": "react-jsx",
         "jsxImportSource": "react",
         "lib": [
@@ -14,10 +16,16 @@
             "ES2022.string",
             "ES2022"
         ],
+        "module": "es2022",
+        "moduleResolution": "bundler",
+        "noEmit": true,
+        "noLib": false,
         "paths": {
             "@app/*": ["${configDir}/app/*"],
             "@src/*": ["${configDir}/src/*"]
         },
+        "skipLibCheck": true,
+        "target": "es2022",
         "types": ["react-dom", "react", "vite/client"]
     },
     "extends": ["./tsconfig.base.json"],
