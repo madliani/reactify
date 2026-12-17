@@ -1,5 +1,5 @@
-export type SetCountToLS = (count: number) => void
-export type GetCountFromLS = () => number | null
+type SetCountToLS = (count: number) => void
+type GetCountFromLS = () => number | null
 
 interface CounterUtilities {
     setCountToLS: SetCountToLS
