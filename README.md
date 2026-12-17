@@ -131,7 +131,7 @@ pnpm build
 - `CHANGELOG.md`: a `CHANGELOG.md` file
 - `CONTRIBUTING.md`: a `CONTRIBUTING.md` file
 - `cspell.config.ts`: a `TypeScript`-based `cSpell` configuration file
-- `eslint.config.js`: a `JavaScript`-based `ESLint` configuration file
+- `eslint.config.ts`: a `TypeScript`-based `ESLint` configuration file
 - `index.html`: an `index.html` file
 - `LICENSE.txt`: a license file
 - `lint-staged.config.js`: a `JavaScript`-based `lint-staged` configuration file
