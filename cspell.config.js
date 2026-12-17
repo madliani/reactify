@@ -32,7 +32,6 @@ const englishWords = [
     "stylelintcache",
     "stylelintignore",
     "tsrs",
-    "vite",
     "vitest"
 ]
 
