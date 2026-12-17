@@ -14,7 +14,7 @@ interface Props {
 const formatSource: FormatSource = source => {
     const sourceExceptions = ["data:", "https:"]
 
-    return sourceExceptions.includes(source) ? source : `'${source}'`
+    return sourceExceptions.includes(source) === true ? source : `'${source}'`
 }
 
 const formatCSP: FormatCSP = ([directive, sourceList]) => {
