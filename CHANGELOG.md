@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.7.0] - 2026-12-17
+
+### Fixed
+
+- The `README.md` file
+- The configuration files of the project
+
 ## [7.6.0] - 2026-12-17
 
 ### Fixed
