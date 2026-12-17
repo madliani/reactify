@@ -48,9 +48,11 @@ const updateCount: UpdateCount = (count: number) => {
 const onMountEffect: EffectCallback = () => {
     const count = CounterUtilities.getCountFromLS()
 
-    if (count !== null) {
-        CounterAtom.store.set(count)
+    if (count === null) {
+        return
     }
+
+    CounterAtom.store.set(count)
 }
 
 const useCount: UseCount = () => {
