@@ -134,7 +134,7 @@ pnpm build
 - `eslint.config.ts`: a `TypeScript`-based `ESLint` configuration file
 - `index.html`: an `index.html` file
 - `LICENSE.txt`: a license file
-- `lint-staged.config.js`: a `JavaScript`-based `lint-staged` configuration file
+- `lint-staged.config.ts`: a `TypeScript`-based `lint-staged` configuration file
 - `Makefile`: a `Makefile`
 - `oxfmt.config.ts`: a `TypeScript`-based `Oxfmt` configuration file
 - `oxlint.config.ts`: a `TypeScript`-based `Oxlint` configuration file
