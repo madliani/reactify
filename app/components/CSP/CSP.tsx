@@ -18,8 +18,8 @@ const formatSource: FormatSource = source => {
 }
 
 const formatCSP: FormatCSP = ([directive, sourceList]) => {
-    const formattedDirective = directive.replace("_", "-"),
-        formattedSourceList = sourceList.map(formatSource).join(" ")
+    const formattedDirective = directive.replace("_", "-")
+    const formattedSourceList = sourceList.map(formatSource).join(" ")
 
     return `${formattedDirective} ${formattedSourceList}`
 }
