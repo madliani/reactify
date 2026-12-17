@@ -3,7 +3,7 @@ import { cleanup, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterAll, beforeAll, expect, suite, test, vi } from "vitest"
 
-vi.mock(import("@app/blocks/Counter/Counter.atom"), { spy: true })
+vi.mock(import("@app/blocks/Counter/CounterAtom"), { spy: true })
 
 suite("counter: rendering resetting button", () => {
     beforeAll(() => render(<Counter />))

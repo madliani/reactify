@@ -1,5 +1,5 @@
-import CounterAtom from "@app/blocks/Counter/Counter.atom"
 import CounterUtilities from "@app/blocks/Counter/Counter.utilities"
+import CounterAtom from "@app/blocks/Counter/CounterAtom"
 import { useStore } from "@nanostores/react"
 import { type EffectCallback, useEffect } from "react"
 

@@ -2,7 +2,7 @@ import CounterHooks from "@app/blocks/Counter/Counter.hooks"
 import { act, cleanup, renderHook } from "@testing-library/react"
 import { afterEach, expect, suite, test, vi } from "vitest"
 
-vi.mock(import("@app/blocks/Counter/Counter.atom"), { spy: true })
+vi.mock(import("@app/blocks/Counter/CounterAtom"), { spy: true })
 
 suite("counter: increment hook", () => {
     afterEach(() => {
