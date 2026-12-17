@@ -25,7 +25,8 @@
         "strictFunctionTypes": true,
         "strictNullChecks": true,
         "strictPropertyInitialization": true,
-        "useUnknownInCatchVariables": true
+        "useUnknownInCatchVariables": true,
+        "verbatimModuleSyntax": true
     },
     "exclude": [
         "${configDir}/.vitest/",
