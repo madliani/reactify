@@ -1,4 +1,4 @@
-import CounterUtilities from "@app/blocks/Counter/Counter.utilities"
+import CounterUtilities from "@app/blocks/Counter/CounterUtilities"
 import { cleanup } from "@testing-library/react"
 import { afterAll, expect, suite, test } from "vitest"
 
