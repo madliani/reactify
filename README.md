@@ -142,6 +142,7 @@ pnpm build
 - `pnpm-lock.yaml`: a `pnpm` lockfile
 - `pnpm-workspace.yaml`: a `pnpm-workspace.yaml` file
 - `README.md`: a `README` file
+- `stylelint.config.ts`: a `TypeScript`-based `Stylelint` configuration file
 - `tsconfig.base.json`: a base `TypeScript` configuration file
 - `tsconfig.json`: a main `TypeScript` configuration file
 - `vercel.json`: a `JSON`-based configuration file for `Vercel`
