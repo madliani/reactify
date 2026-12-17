@@ -5,7 +5,6 @@ export default defineConfig({
     resolve: { tsconfigPaths: true },
     test: {
         ...configDefaults,
-        concurrent: true,
         coverage: { enabled: true, provider: "v8", reporter: ["html", "lcov"] },
         environment: "happy-dom",
         globalSetup: [],
