@@ -2,6 +2,7 @@ import vitePluginReact from "@vitejs/plugin-react"
 import { configDefaults, defineConfig } from "vitest/config"
 
 export default defineConfig({
+    plugins: [vitePluginReact()],
     resolve: { tsconfigPaths: true },
     test: {
         ...configDefaults,
@@ -12,7 +13,6 @@ export default defineConfig({
         include: ["./tests/**/*.test.ts", "./tests/**/*.test.tsx"],
         name: "reactify-node",
         passWithNoTests: true,
-        plugins: [vitePluginReact()],
         reporters: ["default", "html"],
         restoreMocks: true,
         sequence: { concurrent: true },
