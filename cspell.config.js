@@ -27,7 +27,6 @@ const englishWords = [
     "hotfixes",
     "madliani",
     "nanostores",
-    "nowrap",
     "preinitialized",
     "reactify",
     "stylelintcache",
