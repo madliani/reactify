@@ -13,8 +13,8 @@ const setCountToLS: SetCountToLS = (count: number) => {
 const getCountFromLS: GetCountFromLS = () => {
     const countItem = localStorage.getItem("count")
 
-    const RADIX = 10,
-        countFromLS = countItem ? parseInt(countItem, RADIX) : null
+    const RADIX = 10
+    const countFromLS = countItem ? parseInt(countItem, RADIX) : null
 
     if (countFromLS === null || Number.isNaN(countFromLS)) {
         return null
