@@ -18,7 +18,6 @@ const language = [
 ].join(",")
 
 const englishWords = [
-    "asynciterable",
     "browserslistrc",
     "commonmark",
     "fontawesome",
