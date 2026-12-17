@@ -7,7 +7,7 @@ const main: Main = () => {
     const rootElement = document.getElementById("root")
 
     if (rootElement === null) {
-        throw new Error('The HTML element with id = "root" is not found.')
+        throw new Error('The HTML element with id = "root" is not found in DOM')
     }
 
     const root = createRoot(rootElement)
