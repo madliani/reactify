@@ -9,8 +9,6 @@
         "exactOptionalPropertyTypes": true,
         "forceConsistentCasingInFileNames": true,
         "incremental": true,
-        "inlineSourceMap": false,
-        "inlineSources": false,
         "module": "es2022",
         "noEmit": true,
         "noEmitOnError": true,
