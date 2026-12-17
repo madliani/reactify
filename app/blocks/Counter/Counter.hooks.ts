@@ -56,8 +56,8 @@ const onMountEffect: EffectCallback = () => {
 }
 
 const useCount: UseCount = () => {
-    const count = useStore(CounterAtom.store),
-        isCountZero = count === 0
+    const count = useStore(CounterAtom.store)
+    const isCountZero = count === 0
 
     return {
         count,
