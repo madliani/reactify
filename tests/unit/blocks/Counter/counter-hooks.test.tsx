@@ -1,4 +1,4 @@
-import CounterHooks from "@app/blocks/Counter/Counter.hooks"
+import CounterHooks from "@app/blocks/Counter/CounterHooks"
 import { act, cleanup, renderHook } from "@testing-library/react"
 import { afterEach, expect, suite, test, vi } from "vitest"
 

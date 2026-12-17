@@ -1,9 +1,9 @@
-import counterHooks from "@app/blocks/Counter/Counter.hooks"
+import CounterAttribution from "@app/blocks/Counter/CounterAttribution"
 
 import "@app/blocks/Counter/Counter.tw.css"
-import CounterAttribution from "@app/blocks/Counter/CounterAttribution"
 import CounterCount from "@app/blocks/Counter/CounterCount"
 import CardDesktopButtons from "@app/blocks/Counter/CounterDesktopButtons"
+import counterHooks from "@app/blocks/Counter/CounterHooks"
 import CounterMobileButtons from "@app/blocks/Counter/CounterMobileButtons"
 import CounterResettingButton from "@app/blocks/Counter/CounterResettingButton"
 import CounterTitle from "@app/blocks/Counter/CounterTitle"
