@@ -77,7 +77,6 @@ export default defineConfig({
         "typescript/strict-boolean-expressions": "off",
         "vitest/max-expects": ["error", { max: 1 }],
         "vitest/max-nested-describe": ["error", { max: 1 }],
-        "vitest/no-conditional-in-test": "off",
         "vitest/require-test-timeout": "off"
     }
 })
