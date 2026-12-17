@@ -31,8 +31,7 @@ const englishWords = [
     "reactify",
     "stylelintcache",
     "stylelintignore",
-    "tsrs",
-    "vitest"
+    "tsrs"
 ]
 
 export default defineConfig({
