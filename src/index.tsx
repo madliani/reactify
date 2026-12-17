@@ -15,4 +15,4 @@ const main: Main = () => {
     root.render(<App />)
 }
 
-main()
+window.addEventListener("DOMContentLoaded", main)
