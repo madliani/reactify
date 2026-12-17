@@ -1,4 +1,5 @@
-/** @type {import("stylelint").Config} */
+import { Config } from "stylelint"
+
 export default {
     allowEmptyInput: true,
     cache: true,
@@ -31,4 +32,4 @@ export default {
         ],
         "selector-class-pattern": null
     }
-}
+} satisfies Readonly<Config>
