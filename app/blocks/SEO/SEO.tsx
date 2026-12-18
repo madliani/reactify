@@ -132,11 +132,7 @@ const SEO: FunctionComponent<Readonly<Props>> = props => {
                 {...seoMetadata}
             />
 
-            <base href={SEOConfig.base_path} />
-
             <Links canonicalUrl={canonicalUrl} {...linkMetadata} />
-
-            <title>{SEOConfig.title}</title>
 
             <OpenGraph
                 description={description}
@@ -151,6 +147,10 @@ const SEO: FunctionComponent<Readonly<Props>> = props => {
                 url={canonicalUrl}
                 {...twitterCardMetadata}
             />
+
+            <base href={SEOConfig.base_path} />
+
+            <title>{SEOConfig.title}</title>
         </Helmet>
     )
 }
