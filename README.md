@@ -30,7 +30,8 @@
 
 ## Overview
 
-This is a simple starter kit for React.
+This is a simple starter kit for building a `React`-based single-page
+application (SPA).
 
 ## Features
 
@@ -190,8 +191,7 @@ The **simplified** `Git` workflow contains the following steps:
 
 1. The `Husky` hooks are configured to work only with the `pnpm` package
    manager.
-2. The project is a `React`-based single-page application (SPA).
-3. The size of the image for `The Open Graph protocol` should be `1200x630`
+2. The size of the image for `The Open Graph protocol` should be `1200x630`
    pixels.
 
 ## Contributing
