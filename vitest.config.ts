@@ -17,6 +17,6 @@ export default defineConfig({
         restoreMocks: true,
         sequence: { concurrent: true },
         setupFiles: ["./tests/unit/setup.ts"],
-        testTimeout: 5000
+        testTimeout: 5_000
     }
 })
