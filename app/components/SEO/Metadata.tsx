@@ -1,4 +1,4 @@
-import CSP from "@app/components/SEO/CSP"
+import CSPMetadata from "@app/components/SEO/CSPMetadata"
 import type { FunctionComponent } from "react"
 
 interface Props {
@@ -45,7 +45,7 @@ const Metadata: FunctionComponent<Readonly<Props>> = props => {
                 <meta content="nofollow, noindex" name="robots" />
             )}
 
-            <CSP csp={csp} />
+            <CSPMetadata csp={csp} />
             {isSupportedIE && (
                 <meta content="ie=edge" httpEquiv="X-UA-Compatible" />
             )}
