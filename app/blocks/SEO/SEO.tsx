@@ -108,7 +108,7 @@ const cspTemplate: CSPTemplate = csp => {
     return Object.entries(csp).map(formatCSP).join("; ")
 }
 
-const seoMetadata: Readonly<MetadataConfig> = {
+const metadataConfig: Readonly<MetadataConfig> = {
     author: SEOConfig.author,
     basePath: SEOConfig.base_path,
     charset: SEOConfig.charset,
@@ -117,7 +117,7 @@ const seoMetadata: Readonly<MetadataConfig> = {
     themeColor: SEOConfig.theme_color
 }
 
-const linkMetadata: Readonly<LinkConfig> = {
+const linkConfig: Readonly<LinkConfig> = {
     faviconAtiPath: SEOConfig.favicon_ati_path,
     faviconPath: SEOConfig.favicon_path,
     faviconSVGPath: SEOConfig.favicon_svg_path,
@@ -125,14 +125,14 @@ const linkMetadata: Readonly<LinkConfig> = {
     sitemapPath: SEOConfig.sitemap_path
 }
 
-const openGraphMetadata: Readonly<OpenGraphConfig> = {
+const ogMetadataConfig: Readonly<OpenGraphConfig> = {
     imagePath: SEOConfig.open_graph.image_path,
     locale: SEOConfig.open_graph.locale,
     siteName: SEOConfig.open_graph.site_name,
     type: SEOConfig.open_graph.type
 }
 
-const twitterCardMetadata: Readonly<TwitterCardConfig> = {
+const tcMetadataConfig: Readonly<TwitterCardConfig> = {
     card: SEOConfig.twitter_card.card,
     imagePath: SEOConfig.twitter_card.image_path
 }
@@ -159,23 +159,23 @@ const SEO: FunctionComponent<Readonly<Props>> = props => {
                 title={title}
                 keywords={keywords}
                 viewport={viewport}
-                {...seoMetadata}
+                {...metadataConfig}
             />
 
-            <Links canonicalUrl={canonicalUrl} {...linkMetadata} />
+            <Links canonicalUrl={canonicalUrl} {...linkConfig} />
 
             <OpenGraphMetadata
                 description={description}
                 title={title}
                 url={canonicalUrl}
-                {...openGraphMetadata}
+                {...ogMetadataConfig}
             />
 
             <TwitterCardMetadata
                 description={description}
                 title={title}
                 url={canonicalUrl}
-                {...twitterCardMetadata}
+                {...tcMetadataConfig}
             />
 
             <base href={SEOConfig.base_path} />
