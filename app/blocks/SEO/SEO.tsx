@@ -1,7 +1,7 @@
+import OpenGraph from "@app/blocks/SEO/OpenGraph"
 import SEOConfig from "@app/blocks/SEO/SEO.config.json"
 import SEOLinks from "@app/blocks/SEO/SEOLinks"
 import SEOMetadata from "@app/blocks/SEO/SEOMetadata"
-import OpenGraph from "@app/components/OpenGraph/OpenGraph"
 import TwitterCard from "@app/components/TwitterCard/TwitterCard"
 import type { FunctionComponent } from "react"
 import { Helmet } from "react-helmet-async"
