@@ -118,6 +118,9 @@ pnpm build
           configuration file
         - `src/styles/vendor.tw.css`: a `Tailwind CSS` file, which contains
           style imports for the `index.tw.css` file
+    - `src/logger`: a directory containing logger for the entry point
+        - `src/logger/logger.ts`: the logger for the entry point
+    - `src/utilities`: a directory containing utilities for the entry point
     - `src/index.tsx`: a directory containing entry point of the program
 - `tests/`: a directory containing tests for the app
     - `tests/unit/`: a directory containing unit tests for the app
