@@ -15,7 +15,7 @@ type DescriptionTemplate = (
 type TitleTemplate = (defaultTitle: string, title: string | undefined) => string
 
 type Keywords = Readonly<string[]>
-type JoinKeywords = (keywords: Keywords) => string
+type KeywordTemplate = (keywords: Keywords) => string
 
 type FormatViewport = (viewportRules: ViewportRules) => string
 type ViewportRules = Readonly<[string, number | string]>
@@ -46,7 +46,7 @@ const titleTemplate: TitleTemplate = (defaultTitle, title) => {
     return title ? `${title} | ${defaultTitle}` : defaultTitle
 }
 
-const keywordTemplate: JoinKeywords = keywords => {
+const keywordTemplate: KeywordTemplate = keywords => {
     return keywords.join(", ")
 }
 
