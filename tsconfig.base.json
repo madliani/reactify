@@ -25,11 +25,5 @@
         "strictNullChecks": true,
         "strictPropertyInitialization": true,
         "useUnknownInCatchVariables": true
-    },
-    "exclude": [
-        "${configDir}/.vitest/",
-        "${configDir}/coverage/",
-        "${configDir}/dist/",
-        "${configDir}/node_modules/"
-    ]
+    }
 }
