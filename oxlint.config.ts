@@ -39,6 +39,7 @@ export default defineConfig({
         "max-nested-callbacks": ["error", { max: 3 }],
         "max-params": ["error", { max: 3 }],
         "max-statements": ["error", { max: 10 }],
+        "no-console": "off",
         "no-rest-spread-properties": "off",
         "no-undefined": "off",
         "oxc/no-async-await": "off",
