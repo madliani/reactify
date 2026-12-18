@@ -27,7 +27,6 @@
             "@src/*": ["${configDir}/src/*"]
         },
         "skipLibCheck": true,
-        "target": "es2022",
         "types": ["react-dom", "react", "vite/client"],
         "verbatimModuleSyntax": true
     },
@@ -38,9 +37,5 @@
         "${configDir}/node_modules/"
     ],
     "extends": ["./tsconfig.base.json"],
-    "include": [
-        "${configDir}/**/*.d.ts",
-        "${configDir}/**/*.ts",
-        "${configDir}/**/*.tsx"
-    ]
+    "include": ["${configDir}/**/*.ts", "${configDir}/**/*.tsx"]
 }
