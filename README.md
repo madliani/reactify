@@ -200,26 +200,7 @@ To learn about contributing to the project, see
 
 ## License
 
-The project is distributed under the [Unlicense](./LICENSE.txt) license, with
-the exception of [certain assets](./README.md#attributions).
-
-## Attributions
-
-The project uses the following assets:
-
-1. [Reactify logo](./public/icons/favicon.svg):
-    ```json
-    {
-        "name": "React logo",
-        "url": "https://icon-icons.com/icon/react-original-logo/146374",
-        "license": "Free for commerical use",
-        "author": {
-            "name": "Julien Monty",
-            "url": "https://icon-icons.com/authors/934-julien-monty/"
-        },
-        "from": { "name": "Icon-Icons.com", "url": "https://icon-icons.com/" }
-    }
-    ```
+The project is distributed under the [Unlicense](./LICENSE.txt) license.
 
 ## FAQs
 
