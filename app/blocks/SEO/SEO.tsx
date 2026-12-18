@@ -24,7 +24,7 @@ type ViewportTemplate = (viewport: ViewportRuleSet) => string
 
 type CSPRules = Readonly<[string, Readonly<string[]>]>
 type CSPRuleSet = Readonly<{ [directive: string]: Readonly<string[]> }>
-type FormatSource = (source: string) => string
+type FormatCSPSource = (source: string) => string
 type FormatCSP = (cspRules: CSPRules) => string
 type CSPTemplate = (csp: CSPRuleSet) => string
 
@@ -61,7 +61,7 @@ const viewportTemplate: ViewportTemplate = viewport => {
     return Object.entries(viewport).map(formatViewport).join(", ")
 }
 
-const formatSource: FormatSource = source => {
+const formatCSPSource: FormatCSPSource = source => {
     const sourceExceptions = ["data:", "https:"]
 
     return sourceExceptions.includes(source) === true ? source : `'${source}'`
@@ -69,7 +69,7 @@ const formatSource: FormatSource = source => {
 
 const formatCSP: FormatCSP = ([directive, sourceList]) => {
     const formattedDirective = directive.replace("_", "-")
-    const formattedSourceList = sourceList.map(formatSource).join(" ")
+    const formattedSourceList = sourceList.map(formatCSPSource).join(" ")
 
     return `${formattedDirective} ${formattedSourceList}`
 }
