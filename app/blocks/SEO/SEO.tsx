@@ -52,14 +52,14 @@ interface LinkConfig {
     sitemapPath: string
 }
 
-interface OpenGraphConfig {
+interface OGMetadataConfig {
     imagePath: string
     locale: string
     siteName: string
     type: string
 }
 
-interface TwitterCardConfig {
+interface TCMetadataConfig {
     card: string
     imagePath: string
 }
@@ -125,14 +125,14 @@ const linkConfig: Readonly<LinkConfig> = {
     sitemapPath: SEOConfig.sitemap_path
 }
 
-const ogMetadataConfig: Readonly<OpenGraphConfig> = {
+const ogMetadataConfig: Readonly<OGMetadataConfig> = {
     imagePath: SEOConfig.open_graph.image_path,
     locale: SEOConfig.open_graph.locale,
     siteName: SEOConfig.open_graph.site_name,
     type: SEOConfig.open_graph.type
 }
 
-const tcMetadataConfig: Readonly<TwitterCardConfig> = {
+const tcMetadataConfig: Readonly<TCMetadataConfig> = {
     card: SEOConfig.twitter_card.card,
     imagePath: SEOConfig.twitter_card.image_path
 }
