@@ -1,5 +1,5 @@
 import SEOConfig from "@app/blocks/SEO/SEO.config.json"
-import Links from "@app/components/SEO/Links"
+import Links from "@app/components/Links/Links"
 import Metadata from "@app/components/SEO/Metadata"
 import OpenGraphMetadata from "@app/components/SEO/OpenGraphMetadata"
 import TwitterCardMetadata from "@app/components/SEO/TwitterCardMetadata"
