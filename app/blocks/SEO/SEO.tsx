@@ -46,7 +46,7 @@ const titleTemplate: TitleTemplate = (defaultTitle, title) => {
     return title ? `${title} | ${defaultTitle}` : defaultTitle
 }
 
-const joinKeywords: JoinKeywords = keywords => {
+const keywordTemplate: JoinKeywords = keywords => {
     return keywords.join(", ")
 }
 
@@ -114,7 +114,7 @@ const SEO: FunctionComponent<Readonly<Props>> = props => {
     )
     const csp = cspTemplate(SEOConfig.csp)
     const description = descTemplate(SEOConfig.description, props.description)
-    const keywords = joinKeywords(SEOConfig.keywords)
+    const keywords = keywordTemplate(SEOConfig.keywords)
     const title = titleTemplate(SEOConfig.title, props.title)
     const viewport = viewportTemplate(SEOConfig.viewport)
 
