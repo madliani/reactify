@@ -1,5 +1,5 @@
+import CSP from "@app/blocks/SEO/CSP"
 import SEOConfig from "@app/blocks/SEO/SEO.config.json"
-import CSP from "@app/components/CSP/CSP"
 import type { FunctionComponent } from "react"
 
 type Keywords = Readonly<string[]>
