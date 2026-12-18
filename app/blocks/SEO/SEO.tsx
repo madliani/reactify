@@ -1,17 +1,32 @@
-import OpenGraph from "@app/blocks/SEO/OpenGraph"
 import SEOConfig from "@app/blocks/SEO/SEO.config.json"
-import SEOLinks from "@app/blocks/SEO/SEOLinks"
-import SEOMetadata from "@app/blocks/SEO/SEOMetadata"
-import TwitterCard from "@app/blocks/SEO/TwitterCard"
+import Links from "@app/components/SEO/Links"
+import Metadata from "@app/components/SEO/Metadata"
+import OpenGraph from "@app/components/SEO/OpenGraph"
+import TwitterCard from "@app/components/SEO/TwitterCard"
 import type { FunctionComponent } from "react"
 import { Helmet } from "react-helmet-async"
 
 type CanonicalURLTemplate = (pathname: string, site: string) => string
+
 type DescriptionTemplate = (
     defaultDesc: string,
     desc: string | undefined
 ) => string
 type TitleTemplate = (defaultTitle: string, title: string | undefined) => string
+
+type Keywords = Readonly<string[]>
+type JoinKeywords = (keywords: Keywords) => string
+
+type FormatViewport = (viewportRules: ViewportRules) => string
+type ViewportRules = Readonly<[string, number | string]>
+type ViewportRuleSet = Readonly<{ [attributes: string]: number | string }>
+type ViewportTemplate = (viewport: ViewportRuleSet) => string
+
+type CSPRules = Readonly<[string, Readonly<string[]>]>
+type CSPRuleSet = Readonly<{ [directive: string]: Readonly<string[]> }>
+type FormatSource = (source: string) => string
+type FormatCSP = (cspRules: CSPRules) => string
+type CSPTemplate = (csp: CSPRuleSet) => string
 
 interface Props {
     description?: string
@@ -31,11 +46,53 @@ const titleTemplate: TitleTemplate = (defaultTitle, title) => {
     return title ? `${title} | ${defaultTitle}` : defaultTitle
 }
 
-const metadata = {
+const joinKeywords: JoinKeywords = keywords => {
+    return keywords.join(", ")
+}
+
+const formatViewport: FormatViewport = ([attr, value]) => {
+    const formattedAttr = attr.replace("_", "-")
+    const formattedValue = typeof value === "number" ? value.toFixed(1) : value
+
+    return `${formattedAttr}=${formattedValue}`
+}
+
+const viewportTemplate: ViewportTemplate = viewport => {
+    return Object.entries(viewport).map(formatViewport).join(", ")
+}
+
+const formatSource: FormatSource = source => {
+    const sourceExceptions = ["data:", "https:"]
+
+    return sourceExceptions.includes(source) === true ? source : `'${source}'`
+}
+
+const formatCSP: FormatCSP = ([directive, sourceList]) => {
+    const formattedDirective = directive.replace("_", "-")
+    const formattedSourceList = sourceList.map(formatSource).join(" ")
+
+    return `${formattedDirective} ${formattedSourceList}`
+}
+
+const cspTemplate: CSPTemplate = csp => {
+    return Object.entries(csp).map(formatCSP).join("; ")
+}
+
+const seoMetadata = {
+    author: SEOConfig.author,
     basePath: SEOConfig.base_path,
-    description: SEOConfig.description,
+    charset: SEOConfig.charset,
+    isIndexable: SEOConfig.is_indexable,
+    isSupportedIE: SEOConfig.is_supported_ie,
+    themeColor: SEOConfig.theme_color
+}
+
+const linkMetadata = {
+    faviconAtiPath: SEOConfig.favicon_ati_path,
+    faviconPath: SEOConfig.favicon_path,
+    faviconSVGPath: SEOConfig.favicon_svg_path,
     siteUrl: SEOConfig.site_url,
-    title: SEOConfig.title
+    sitemapPath: SEOConfig.sitemap_path
 }
 
 const openGraphMetadata = {
@@ -51,34 +108,45 @@ const twitterCardMetadata = {
 }
 
 const SEO: FunctionComponent<Readonly<Props>> = props => {
-    const { description, pathname, title } = props
+    const canonicalUrl = canonicalURLTemplate(
+        props.pathname,
+        SEOConfig.site_url
+    )
+    const csp = cspTemplate(SEOConfig.csp)
+    const description = descTemplate(SEOConfig.description, props.description)
+    const keywords = joinKeywords(SEOConfig.keywords)
+    const title = titleTemplate(SEOConfig.title, props.title)
+    const viewport = viewportTemplate(SEOConfig.viewport)
 
     return (
         <Helmet prioritizeSeoTags>
-            <SEOMetadata description={description} title={title} />
+            <Metadata
+                csp={csp}
+                description={description}
+                title={title}
+                keywords={keywords}
+                viewport={viewport}
+                {...seoMetadata}
+            />
 
-            <base href={metadata.basePath} />
+            <base href={SEOConfig.base_path} />
 
-            <SEOLinks pathname={pathname} />
+            <Links canonicalUrl={canonicalUrl} {...linkMetadata} />
 
-            <title>{metadata.title}</title>
+            <title>{SEOConfig.title}</title>
 
             <OpenGraph
-                description={descTemplate(metadata.description, description)}
-                imagePath={openGraphMetadata.imagePath}
-                locale={openGraphMetadata.locale}
-                siteName={openGraphMetadata.siteName}
-                title={titleTemplate(metadata.title, title)}
-                type={openGraphMetadata.type}
-                url={canonicalURLTemplate(pathname, metadata.siteUrl)}
+                description={description}
+                title={title}
+                url={canonicalUrl}
+                {...openGraphMetadata}
             />
 
             <TwitterCard
-                card={twitterCardMetadata.card}
-                description={descTemplate(metadata.description, description)}
-                imagePath={twitterCardMetadata.imagePath}
-                title={titleTemplate(metadata.title, title)}
-                url={canonicalURLTemplate(pathname, metadata.siteUrl)}
+                description={description}
+                title={title}
+                url={canonicalUrl}
+                {...twitterCardMetadata}
             />
         </Helmet>
     )
