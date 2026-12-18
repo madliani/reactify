@@ -10,7 +10,7 @@ interface Props {
     url: string
 }
 
-const OpenGraph: FunctionComponent<Readonly<Props>> = props => {
+const OpenGraphMetadata: FunctionComponent<Readonly<Props>> = props => {
     const { description, imagePath, locale, siteName, title, type, url } = props
 
     return (
@@ -26,4 +26,4 @@ const OpenGraph: FunctionComponent<Readonly<Props>> = props => {
     )
 }
 
-export default OpenGraph
+export default OpenGraphMetadata

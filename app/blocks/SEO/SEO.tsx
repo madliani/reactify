@@ -1,7 +1,7 @@
 import SEOConfig from "@app/blocks/SEO/SEO.config.json"
 import Links from "@app/components/SEO/Links"
 import Metadata from "@app/components/SEO/Metadata"
-import OpenGraph from "@app/components/SEO/OpenGraph"
+import OpenGraphMetadata from "@app/components/SEO/OpenGraphMetadata"
 import TwitterCard from "@app/components/SEO/TwitterCard"
 import type { FunctionComponent } from "react"
 import { Helmet } from "react-helmet-async"
@@ -134,7 +134,7 @@ const SEO: FunctionComponent<Readonly<Props>> = props => {
 
             <Links canonicalUrl={canonicalUrl} {...linkMetadata} />
 
-            <OpenGraph
+            <OpenGraphMetadata
                 description={description}
                 title={title}
                 url={canonicalUrl}
