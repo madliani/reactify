@@ -33,7 +33,7 @@ export default defineConfig({
         "import/no-default-export": "off",
         "import/prefer-default-export": "error",
         "max-classes-per-file": ["error", { max: 1 }],
-        "max-depth": ["error", { max: 1 }],
+        "max-depth": ["error", { max: 2 }],
         "max-lines": "error",
         "max-lines-per-function": "error",
         "max-nested-callbacks": ["error", { max: 3 }],
