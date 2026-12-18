@@ -12,7 +12,7 @@ const canonicalURLTemplate: CanonicalURLTemplate = (pathname, site) => {
 }
 
 const linkMetadata = {
-    atiPath: SEOConfig.ati_path,
+    faviconAtiPath: SEOConfig.favicon_ati_path,
     faviconPath: SEOConfig.favicon_path,
     faviconSVGPath: SEOConfig.favicon_svg_path,
     siteUrl: SEOConfig.site_url,
@@ -31,7 +31,7 @@ const SEOLinks: FunctionComponent<Readonly<Props>> = props => {
             <link href={linkMetadata.sitemapPath} rel="sitemap" />
 
             <link
-                href={linkMetadata.atiPath}
+                href={linkMetadata.faviconAtiPath}
                 rel="apple-touch-icon"
                 type="image/png"
             />

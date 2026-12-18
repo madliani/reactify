@@ -1,5 +1,4 @@
 {
-    "ati_path": "/icons/reactify-ati.png",
     "author": "madliani",
     "base_path": "/",
     "charset": "utf-8",
@@ -17,6 +16,7 @@
         "worker_src": ["self"]
     },
     "description": "A simple starter kit for React.",
+    "favicon_ati_path": "/icons/favicon-ati.png",
     "favicon_path": "/icons/favicon.ico",
     "favicon_svg_path": "/icons/favicon.svg",
     "is_indexable": true,
