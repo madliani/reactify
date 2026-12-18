@@ -18,6 +18,7 @@
             "ES2022"
         ],
         "module": "es2022",
+        "moduleDetection": "auto",
         "moduleResolution": "bundler",
         "noEmit": true,
         "noLib": false,
