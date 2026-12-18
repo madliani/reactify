@@ -44,14 +44,6 @@ interface MetadataConfig {
     themeColor: string
 }
 
-interface LinkConfig {
-    faviconAtiPath: string
-    faviconPath: string
-    faviconSVGPath: string
-    siteUrl: string
-    sitemapPath: string
-}
-
 interface OGMetadataConfig {
     imagePath: string
     locale: string
@@ -62,6 +54,14 @@ interface OGMetadataConfig {
 interface TCMetadataConfig {
     card: string
     imagePath: string
+}
+
+interface LinkConfig {
+    faviconAtiPath: string
+    faviconPath: string
+    faviconSVGPath: string
+    siteUrl: string
+    sitemapPath: string
 }
 
 const canonicalURLTemplate: CanonicalURLTemplate = (pathname, site) => {
@@ -162,8 +162,6 @@ const SEO: FunctionComponent<Readonly<Props>> = props => {
                 {...metadataConfig}
             />
 
-            <Links canonicalUrl={canonicalUrl} {...linkConfig} />
-
             <OpenGraphMetadata
                 description={description}
                 title={title}
@@ -177,6 +175,8 @@ const SEO: FunctionComponent<Readonly<Props>> = props => {
                 url={canonicalUrl}
                 {...tcMetadataConfig}
             />
+
+            <Links canonicalUrl={canonicalUrl} {...linkConfig} />
 
             <base href={SEOConfig.base_path} />
 
