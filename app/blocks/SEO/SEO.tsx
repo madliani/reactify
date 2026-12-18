@@ -34,6 +34,36 @@ interface Props {
     title: string
 }
 
+interface MetadataConfig {
+    author: string
+    basePath: string
+    charset: string
+    description?: string | undefined
+    isIndexable: boolean
+    isSupportedIE: boolean
+    themeColor: string
+}
+
+interface LinkConfig {
+    faviconAtiPath: string
+    faviconPath: string
+    faviconSVGPath: string
+    siteUrl: string
+    sitemapPath: string
+}
+
+interface OpenGraphConfig {
+    imagePath: string
+    locale: string
+    siteName: string
+    type: string
+}
+
+interface TwitterCardConfig {
+    card: string
+    imagePath: string
+}
+
 const canonicalURLTemplate: CanonicalURLTemplate = (pathname, site) => {
     return new URL(pathname, site).toString()
 }
@@ -78,7 +108,7 @@ const cspTemplate: CSPTemplate = csp => {
     return Object.entries(csp).map(formatCSP).join("; ")
 }
 
-const seoMetadata = {
+const seoMetadata: Readonly<MetadataConfig> = {
     author: SEOConfig.author,
     basePath: SEOConfig.base_path,
     charset: SEOConfig.charset,
@@ -87,7 +117,7 @@ const seoMetadata = {
     themeColor: SEOConfig.theme_color
 }
 
-const linkMetadata = {
+const linkMetadata: Readonly<LinkConfig> = {
     faviconAtiPath: SEOConfig.favicon_ati_path,
     faviconPath: SEOConfig.favicon_path,
     faviconSVGPath: SEOConfig.favicon_svg_path,
@@ -95,14 +125,14 @@ const linkMetadata = {
     sitemapPath: SEOConfig.sitemap_path
 }
 
-const openGraphMetadata = {
+const openGraphMetadata: Readonly<OpenGraphConfig> = {
     imagePath: SEOConfig.open_graph.image_path,
     locale: SEOConfig.open_graph.locale,
     siteName: SEOConfig.open_graph.site_name,
     type: SEOConfig.open_graph.type
 }
 
-const twitterCardMetadata = {
+const twitterCardMetadata: Readonly<TwitterCardConfig> = {
     card: SEOConfig.twitter_card.card,
     imagePath: SEOConfig.twitter_card.image_path
 }
