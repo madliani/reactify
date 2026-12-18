@@ -123,8 +123,9 @@ pnpm build
         - `src/logger/logger.ts`: the logger for the entry point
     - `src/utilities`: a directory containing utilities for the entry point
     - `src/index.tsx`: the entry point of the program
-- `tests/`: a directory containing tests for the app
-    - `tests/unit/`: a directory containing unit tests for the app
+- `tests/`: a directory containing tests
+    - `tests/unit/`: a directory containing unit tests
+        - `tests/unit/app/`: a directory containing unit tests for the app
         - `tests/unit/setup.ts`: a setup file for the tests
 - `.browserslistrc`: a `Browserslist` configuration file
 - `.gitattributes`: a `Git` attributes file
