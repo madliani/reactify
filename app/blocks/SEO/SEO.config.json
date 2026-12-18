@@ -15,7 +15,7 @@
         "style_src": ["data:", "https:", "self", "unsafe-inline"],
         "worker_src": ["self"]
     },
-    "description": "A simple starter kit for React.",
+    "description": "A starter kit for React.",
     "favicon_ati_path": "/icons/favicon-ati.png",
     "favicon_path": "/icons/favicon.ico",
     "favicon_svg_path": "/icons/favicon.svg",
