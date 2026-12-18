@@ -1,4 +1,3 @@
-import CSPMetadata from "@app/components/SEO/CSPMetadata"
 import type { FunctionComponent } from "react"
 
 interface Props {
@@ -45,7 +44,7 @@ const Metadata: FunctionComponent<Readonly<Props>> = props => {
                 <meta content="nofollow, noindex" name="robots" />
             )}
 
-            <CSPMetadata csp={csp} />
+            <meta content={csp} httpEquiv="content-security-policy" />
             {isSupportedIE && (
                 <meta content="ie=edge" httpEquiv="X-UA-Compatible" />
             )}
