@@ -188,7 +188,8 @@ The **simplified** `Git` workflow contains the following steps:
 
 ## Notes for developers
 
-1. The `Husky` hooks aren't configured to work with the `Yarn` package manager.
+1. The `Husky` hooks are configured to work only with the `pnpm` package
+   manager.
 2. The project is a `React`-based single-page application (SPA).
 3. The size of the image for `The Open Graph protocol` should be `1200x630`
    pixels.
