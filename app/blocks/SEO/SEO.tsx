@@ -38,7 +38,7 @@ const canonicalURLTemplate: CanonicalURLTemplate = (pathname, site) => {
     return new URL(pathname, site).toString()
 }
 
-const descTemplate: DescriptionTemplate = (defaultDesc, desc) => {
+const descriptionTemplate: DescriptionTemplate = (defaultDesc, desc) => {
     return desc || defaultDesc
 }
 
@@ -113,7 +113,10 @@ const SEO: FunctionComponent<Readonly<Props>> = props => {
         SEOConfig.site_url
     )
     const csp = cspTemplate(SEOConfig.csp)
-    const description = descTemplate(SEOConfig.description, props.description)
+    const description = descriptionTemplate(
+        SEOConfig.description,
+        props.description
+    )
     const keywords = keywordTemplate(SEOConfig.keywords)
     const title = titleTemplate(SEOConfig.title, props.title)
     const viewport = viewportTemplate(SEOConfig.viewport)
