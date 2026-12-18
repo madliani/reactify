@@ -6,7 +6,6 @@
         "erasableSyntaxOnly": true,
         "exactOptionalPropertyTypes": true,
         "forceConsistentCasingInFileNames": true,
-        "incremental": true,
         "noFallthroughCasesInSwitch": true,
         "noImplicitAny": true,
         "noImplicitOverride": true,
@@ -25,8 +24,7 @@
         "strictFunctionTypes": true,
         "strictNullChecks": true,
         "strictPropertyInitialization": true,
-        "useUnknownInCatchVariables": true,
-        "verbatimModuleSyntax": true
+        "useUnknownInCatchVariables": true
     },
     "exclude": [
         "${configDir}/.vitest/",
