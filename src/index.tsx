@@ -18,7 +18,7 @@ const failure: Failure = () => {
     root.render(<App />)
 }
 
-const failureHandler: FailureHandler<Readonly<Error>> = error => {
+const failureHandler: FailureHandler = error => {
     logger.error(error)
 }
 
