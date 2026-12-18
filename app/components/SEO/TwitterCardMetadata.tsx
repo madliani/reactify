@@ -8,7 +8,7 @@ interface Props {
     url: string
 }
 
-const TwitterCard: FunctionComponent<Readonly<Props>> = props => {
+const TwitterCardMetadata: FunctionComponent<Readonly<Props>> = props => {
     const { card, description, imagePath, title, url } = props
 
     return (
@@ -22,4 +22,4 @@ const TwitterCard: FunctionComponent<Readonly<Props>> = props => {
     )
 }
 
-export default TwitterCard
+export default TwitterCardMetadata
