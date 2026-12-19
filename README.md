@@ -140,7 +140,6 @@ pnpm build
 - `index.html`: an `index.html` file
 - `LICENSE.txt`: a license file
 - `lint-staged.config.ts`: a `TypeScript`-based `lint-staged` configuration file
-- `Makefile`: a `Makefile`
 - `oxfmt.config.ts`: a `TypeScript`-based `Oxfmt` configuration file
 - `oxlint.config.ts`: a `TypeScript`-based `Oxlint` configuration file
 - `package.json`: a `package.json` file
