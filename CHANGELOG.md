@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [8.0.0] - 2026-12-19
+
+### Added
+
+- The `ErrorUtilities` to `src/`
+- The `Links` component to `app/components/`
+- The `Logger` to `src/`
+- The `Metadata` component to `app/components/`
+
+### Fixed
+
+- The `README.md` file
+- The configuration files of the project
+- The homepage script
+
+### Changed
+
+- The `Counter` tests were moved to `tests/unit/app/`
+- The icons were updated
+
 ## [7.7.1] - 2026-12-17
 
 ### Fixed
