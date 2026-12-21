@@ -109,6 +109,7 @@ pnpm build
     - `assets/icons/`: a directory containing icons for the website
     - `assets/images`: a directory containing icons for the website
 - `lib/`: a directory containing the internal libraries for the project
+    - `lib/logger.ts`: a logger for the project
     - `lib/utility-types.ts`: an utility types for the project
 - `src/`: a directory containing the `TypeScript` program and `CSS` styles for
   the `index.html` file
@@ -121,8 +122,6 @@ pnpm build
           configuration file
         - `src/styles/vendor.tw.css`: a `Tailwind CSS` file, which contains
           style imports for the `index.tw.css` file
-    - `src/logger`: a directory containing logger for the entry point
-        - `src/logger/logger.ts`: the logger for the entry point
     - `src/utilities`: a directory containing utilities for the entry point
     - `src/index.tsx`: the entry point of the program
 - `tests/`: a directory containing tests
