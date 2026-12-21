@@ -1,4 +1,4 @@
-type LogError = (error: Readonly<Error>) => void
+type LogError = (error: Readonly<Error> | string) => void
 
 interface Logger {
     error: LogError
