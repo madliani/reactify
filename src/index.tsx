@@ -10,7 +10,7 @@ const failure: Failure = () => {
     const rootElement = document.getElementById("root")
 
     if (rootElement === null) {
-        throw new Error('The HTML element with id = "root" is not found in DOM')
+        throw new Error('HTML element with id = "root" is not found in DOM')
     }
 
     const root = createRoot(rootElement)
