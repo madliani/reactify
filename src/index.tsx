@@ -1,29 +1,38 @@
 import App from "@app/App"
-import logger from "@src/logger/logger"
-import type { Failure, FailureHandler } from "@src/utilities/error-utilities"
-import errorUtilities from "@src/utilities/error-utilities"
+import type { ReadonlyObject } from "@lib/utility-types"
+import { Either, Left, Right } from "purify-ts"
 import { createRoot } from "react-dom/client"
+
+type GetRootElement = () => Either<Error, ReadonlyObject<HTMLElement>>
+type RenderApp = (rootElement: ReadonlyObject<HTMLElement>) => void
+type LogError = (error: Readonly<Error>) => void
 
 type Main = () => void
 
-const failure: Failure = () => {
+const getRootElement: GetRootElement = () => {
     const rootElement = document.getElementById("root")
 
     if (rootElement === null) {
-        throw new Error('HTML element with id = "root" is not found in DOM')
+        return Left(
+            new Error('HTMLElement with id = "root" is not found in DOM')
+        )
     }
 
-    const root = createRoot(rootElement)
+    return Right(rootElement as ReadonlyObject<typeof rootElement>)
+}
+
+const renderApp: RenderApp = rootElement => {
+    const root = createRoot(rootElement as HTMLElement)
 
     root.render(<App />)
 }
 
-const failureHandler: FailureHandler = error => {
-    logger.error(error)
+const logError: LogError = error => {
+    console.error(error)
 }
 
 const main: Main = () => {
-    errorUtilities.wrap(failure, failureHandler)
+    getRootElement().map(renderApp).ifLeft(logError)
 }
 
 window.addEventListener("DOMContentLoaded", main)
