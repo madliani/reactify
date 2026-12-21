@@ -122,7 +122,6 @@ pnpm build
           configuration file
         - `src/styles/vendor.tw.css`: a `Tailwind CSS` file, which contains
           style imports for the `index.tw.css` file
-    - `src/utilities`: a directory containing utilities for the entry point
     - `src/index.tsx`: the entry point of the program
 - `tests/`: a directory containing tests
     - `tests/unit/`: a directory containing unit tests
