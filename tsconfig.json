@@ -24,6 +24,7 @@
         "noLib": false,
         "paths": {
             "@app/*": ["${configDir}/app/*"],
+            "@lib/*": ["${configDir}/lib/*"],
             "@src/*": ["${configDir}/src/*"]
         },
         "skipLibCheck": true,

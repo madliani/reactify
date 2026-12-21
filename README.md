@@ -108,6 +108,8 @@ pnpm build
 - `public/`: a directory containing assets for the website
     - `assets/icons/`: a directory containing icons for the website
     - `assets/images`: a directory containing icons for the website
+- `lib/`: a directory containing the internal libraries for the project
+    - `lib/utility-types.ts`: an utility types for the project
 - `src/`: a directory containing the `TypeScript` program and `CSS` styles for
   the `index.html` file
     - `src/styles/`: a directory containing styles for the `index.html` file
