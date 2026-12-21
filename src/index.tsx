@@ -1,4 +1,5 @@
 import App from "@app/App"
+import logger from "@lib/logger"
 import type { ReadonlyObject } from "@lib/utility-types"
 import { Either, Left, Right } from "purify-ts"
 import { createRoot } from "react-dom/client"
@@ -28,7 +29,7 @@ const renderApp: RenderApp = rootElement => {
 }
 
 const logError: LogError = error => {
-    console.error(error)
+    logger.error(error)
 }
 
 const main: Main = () => {
