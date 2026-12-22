@@ -1,24 +1,25 @@
 import app from "@app/app"
 import logger from "@lib/logger"
 import type { ReadonlyObject } from "@lib/utility-types"
-import { Maybe } from "purify-ts"
+import { Either, Maybe } from "purify-ts"
 
-type GetRootElement = () => ReadonlyObject<HTMLElement> | null
-type OnRootElementNotFound = () => Error
+type GetRootElement = () => Either<Error, ReadonlyObject<HTMLElement>>
+type GetFromDOM = () => ReadonlyObject<HTMLElement> | null
+type OnNotFound = () => Error
 
 type Main = () => void
 
-const getRootElement: GetRootElement = () =>
+const getFromDOM: GetFromDOM = () =>
     document.getElementById("root") as ReadonlyObject<HTMLElement> | null
 
-const onRootElementNotFound: OnRootElementNotFound = () =>
+const onNotFound: OnNotFound = () =>
     new Error('HTMLElement with id = "root" is not found in DOM')
 
+const getRootElement: GetRootElement = () =>
+    Maybe.fromNullable(getFromDOM()).toEither(onNotFound())
+
 const main: Main = () => {
-    Maybe.fromNullable(getRootElement())
-        .toEither(onRootElementNotFound())
-        .map(app.render)
-        .ifLeft(logger.error)
+    getRootElement().map(app.render).ifLeft(logger.error)
 }
 
 window.addEventListener("DOMContentLoaded", main)
