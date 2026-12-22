@@ -9,14 +9,15 @@ type OnNotFound = () => Error
 
 type Main = () => void
 
-const getFromDOM: GetFromDOM = () =>
-    document.getElementById("root") as ReadonlyObject<HTMLElement> | null
+const getRootElement: GetRootElement = () => {
+    const getFromDOM: GetFromDOM = () =>
+        document.getElementById("root") as ReadonlyObject<HTMLElement> | null
 
-const onNotFound: OnNotFound = () =>
-    new Error('HTMLElement with id = "root" is not found in DOM')
+    const onNotFound: OnNotFound = () =>
+        new Error('HTMLElement with id = "root" is not found in DOM')
 
-const getRootElement: GetRootElement = () =>
-    Maybe.fromNullable(getFromDOM()).toEither(onNotFound())
+    return Maybe.fromNullable(getFromDOM()).toEither(onNotFound())
+}
 
 const main: Main = () => {
     getRootElement().map(app.render).ifLeft(logger.error)
