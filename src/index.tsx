@@ -4,19 +4,19 @@ import type { ReadonlyObject } from "@lib/utility-types"
 import { Maybe } from "purify-ts"
 
 type GetRootElement = () => ReadonlyObject<HTMLElement> | null
-type OnNotFound = () => string
+type OnRootElementNotFound = () => string
 
 type Main = () => void
 
 const getRootElement: GetRootElement = () =>
     document.getElementById("root") as ReadonlyObject<HTMLElement> | null
 
-const onNotFound: OnNotFound = () =>
+const onRootElementNotFound: OnRootElementNotFound = () =>
     'HTMLElement with id = "root" is not found in DOM'
 
 const main: Main = () => {
     Maybe.fromNullable(getRootElement())
-        .toEither(onNotFound())
+        .toEither(onRootElementNotFound())
         .map(app.render)
         .ifLeft(logger.error)
 }
