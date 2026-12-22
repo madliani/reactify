@@ -1,11 +1,9 @@
-import App from "@app/App"
+import app from "@app/app"
 import logger from "@lib/logger"
 import type { ReadonlyObject } from "@lib/utility-types"
 import { Either, Left, Right } from "purify-ts"
-import { createRoot } from "react-dom/client"
 
 type GetRootElement = () => Either<string, ReadonlyObject<HTMLElement>>
-type RenderApp = (rootElement: ReadonlyObject<HTMLElement>) => void
 type LogError = (error: string) => void
 
 type Main = () => void
@@ -20,18 +18,12 @@ const getRootElement: GetRootElement = () => {
     return Right(rootElement as ReadonlyObject<typeof rootElement>)
 }
 
-const renderApp: RenderApp = rootElement => {
-    const root = createRoot(rootElement as HTMLElement)
-
-    root.render(<App />)
-}
-
 const logError: LogError = error => {
     logger.error(error)
 }
 
 const main: Main = () => {
-    getRootElement().map(renderApp).ifLeft(logError)
+    getRootElement().map(app.render).ifLeft(logError)
 }
 
 window.addEventListener("DOMContentLoaded", main)
