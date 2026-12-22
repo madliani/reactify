@@ -4,7 +4,6 @@ import type { ReadonlyObject } from "@lib/utility-types"
 import { Either, Left, Right } from "purify-ts"
 
 type GetRootElement = () => Either<string, ReadonlyObject<HTMLElement>>
-type LogError = (error: string) => void
 
 type Main = () => void
 
@@ -18,12 +17,8 @@ const getRootElement: GetRootElement = () => {
     return Right(rootElement as ReadonlyObject<typeof rootElement>)
 }
 
-const logError: LogError = error => {
-    logger.error(error)
-}
-
 const main: Main = () => {
-    getRootElement().map(app.render).ifLeft(logError)
+    getRootElement().map(app.render).ifLeft(logger.error)
 }
 
 window.addEventListener("DOMContentLoaded", main)
