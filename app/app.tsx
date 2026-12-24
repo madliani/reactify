@@ -1,12 +1,16 @@
 import Router from "@app/router/Router"
+import logger from "@lib/logger"
 import type { ReadonlyObject } from "@lib/utility-types"
+import { Either, Maybe } from "purify-ts"
 import { createRoot } from "react-dom/client"
 
 type Render = (rootElement: ReadonlyObject<HTMLElement>) => void
 
-interface App {
-    render: Render
-}
+type GetRootElement = () => Either<Error, ReadonlyObject<HTMLElement>>
+type GetFromDOM = () => ReadonlyObject<HTMLElement> | null
+type OnNotFound = () => Error
+
+type Main = () => void
 
 const render: Render = rootElement => {
     const root = createRoot(rootElement as HTMLElement)
@@ -14,6 +18,18 @@ const render: Render = rootElement => {
     root.render(<Router />)
 }
 
-const app: Readonly<App> = { render: render }
+const getRootElement: GetRootElement = () => {
+    const getFromDOM: GetFromDOM = () =>
+        document.getElementById("root") as ReadonlyObject<HTMLElement> | null
 
-export default app
+    const onNotFound: OnNotFound = () =>
+        new Error('HTMLElement with id = "root" is not found in DOM')
+
+    return Maybe.fromNullable(getFromDOM()).toEither(onNotFound())
+}
+
+const main: Main = () => {
+    getRootElement().map(render).ifLeft(logger.error)
+}
+
+window.addEventListener("DOMContentLoaded", main)
