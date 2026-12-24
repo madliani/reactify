@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [8.1.0] - 2026-12-19
+
+### Added
+
+- The `Purify` library
+
+### Fixed
+
+- The application
+- The configuration files of the project
+- The homepage script
+
 ## [8.0.0] - 2026-12-19
 
 ### Added
