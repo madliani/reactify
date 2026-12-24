@@ -2,7 +2,6 @@
     "compilerOptions": {
         "allowUnreachableCode": false,
         "allowUnusedLabels": false,
-        "alwaysStrict": true,
         "erasableSyntaxOnly": true,
         "exactOptionalPropertyTypes": true,
         "forceConsistentCasingInFileNames": true,
