@@ -1,5 +1,5 @@
 import Router from "@app/router/Router"
-import logger from "@lib/logger"
+import logger from "@app/utilities/logger"
 import type { ReadonlyObject } from "@lib/utility-types"
 import { Either, Maybe } from "purify-ts"
 import { createRoot } from "react-dom/client"
