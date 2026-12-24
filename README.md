@@ -3,7 +3,6 @@
 <div align="center">
     <img
         alt="Reactify logo"
-        aria-label="Reactify logo"
         height="96px"
         src="./public/icons/favicon.svg"
         title="Reactify logo"
