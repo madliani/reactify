@@ -1,3 +1,3 @@
-export type ReadonlyObject<O> = {
-    readonly [Property in keyof O]: ReadonlyObject<O[Property]>
+export type DeepReadonly<O> = {
+    readonly [Property in keyof O]: DeepReadonly<O[Property]>
 }

@@ -1,13 +1,13 @@
 import Router from "@app/router/Router"
 import logger from "@app/utilities/logger"
-import type { ReadonlyObject } from "@app/utilities/utility-types"
+import type { DeepReadonly } from "@app/utilities/utility-types"
 import { Either, Maybe } from "purify-ts"
 import { createRoot } from "react-dom/client"
 
-type Render = (rootElement: ReadonlyObject<HTMLElement>) => void
+type Render = (rootElement: DeepReadonly<HTMLElement>) => void
 
-type GetRootElement = () => Either<Error, ReadonlyObject<HTMLElement>>
-type GetFromDOM = () => ReadonlyObject<HTMLElement> | null
+type GetRootElement = () => Either<Error, DeepReadonly<HTMLElement>>
+type GetFromDOM = () => DeepReadonly<HTMLElement> | null
 type OnNotFound = () => Error
 
 type Main = () => void
@@ -20,7 +20,7 @@ const render: Render = rootElement => {
 
 const getRootElement: GetRootElement = () => {
     const getFromDOM: GetFromDOM = () =>
-        document.getElementById("root") as ReadonlyObject<HTMLElement> | null
+        document.getElementById("root") as DeepReadonly<HTMLElement> | null
 
     const onNotFound: OnNotFound = () =>
         new Error('HTMLElement with id = "root" is not found in DOM')
