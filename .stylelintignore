@@ -54,6 +54,7 @@ public/
 # TypeScript-based source files
 app/**/*.ts
 app/**/*.tsx
+lib/**/*.ts
 src/**/*.ts
 src/**/*.tsx
 tests/**/*.ts
