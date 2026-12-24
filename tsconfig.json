@@ -1,5 +1,5 @@
 {
-    "compilerOptions": { "noEmit": true },
+    "compilerOptions": { "incremental": true, "noEmit": true },
     "references": [
         { "path": "./tsconfig.app.json" },
         { "path": "./tsconfig.config.json" },

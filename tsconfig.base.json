@@ -1,6 +1,5 @@
 {
     "compilerOptions": {
-        "incremental": true,
         "lib": [
             "ES2022.array",
             "ES2022.error",
