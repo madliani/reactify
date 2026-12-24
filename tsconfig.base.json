@@ -1,7 +1,5 @@
 {
     "compilerOptions": {
-        "allowJs": false,
-        "checkJs": false,
         "incremental": true,
         "lib": [
             "ES2022.array",
@@ -16,8 +14,7 @@
         "moduleDetection": "auto",
         "moduleResolution": "bundler",
         "noLib": false,
-        "skipLibCheck": true,
-        "verbatimModuleSyntax": true
+        "skipLibCheck": true
     },
     "exclude": [
         "${configDir}/.vitest/",

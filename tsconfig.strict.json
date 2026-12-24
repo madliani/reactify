@@ -1,7 +1,9 @@
 {
     "compilerOptions": {
+        "allowJs": false,
         "allowUnreachableCode": false,
         "allowUnusedLabels": false,
+        "checkJs": false,
         "erasableSyntaxOnly": true,
         "exactOptionalPropertyTypes": true,
         "forceConsistentCasingInFileNames": true,
@@ -23,6 +25,7 @@
         "strictFunctionTypes": true,
         "strictNullChecks": true,
         "strictPropertyInitialization": true,
-        "useUnknownInCatchVariables": true
+        "useUnknownInCatchVariables": true,
+        "verbatimModuleSyntax": true
     }
 }
