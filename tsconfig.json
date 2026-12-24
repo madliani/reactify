@@ -1,42 +1,8 @@
 {
-    "compilerOptions": {
-        "allowJs": false,
-        "checkJs": false,
-        "incremental": true,
-        "jsx": "react-jsx",
-        "jsxImportSource": "react",
-        "lib": [
-            "DOM.AsyncIterable",
-            "DOM.Iterable",
-            "DOM",
-            "ES2022.array",
-            "ES2022.error",
-            "ES2022.intl",
-            "ES2022.object",
-            "ES2022.regExp",
-            "ES2022.string",
-            "ES2022"
-        ],
-        "module": "es2022",
-        "moduleDetection": "auto",
-        "moduleResolution": "bundler",
-        "noEmit": true,
-        "noLib": false,
-        "paths": {
-            "@app/*": ["${configDir}/app/*"],
-            "@lib/*": ["${configDir}/lib/*"],
-            "@src/*": ["${configDir}/src/*"]
-        },
-        "skipLibCheck": true,
-        "types": ["react-dom", "react", "vite/client"],
-        "verbatimModuleSyntax": true
-    },
-    "exclude": [
-        "${configDir}/.vitest/",
-        "${configDir}/coverage/",
-        "${configDir}/dist/",
-        "${configDir}/node_modules/"
-    ],
-    "extends": ["./tsconfig.base.json"],
-    "include": ["${configDir}/**/*.ts", "${configDir}/**/*.tsx"]
+    "compilerOptions": { "noEmit": true },
+    "references": [
+        { "path": "./tsconfig.app.json" },
+        { "path": "./tsconfig.config.json" },
+        { "path": "./tsconfig.test.json" }
+    ]
 }

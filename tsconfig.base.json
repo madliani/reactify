@@ -1,28 +1,29 @@
 {
     "compilerOptions": {
-        "allowUnreachableCode": false,
-        "allowUnusedLabels": false,
-        "erasableSyntaxOnly": true,
-        "exactOptionalPropertyTypes": true,
-        "forceConsistentCasingInFileNames": true,
-        "noFallthroughCasesInSwitch": true,
-        "noImplicitAny": true,
-        "noImplicitOverride": true,
-        "noImplicitReturns": true,
-        "noImplicitThis": true,
-        "noPropertyAccessFromIndexSignature": true,
-        "noUncheckedIndexedAccess": true,
-        "noUncheckedSideEffectImports": true,
-        "noUnusedLocals": true,
-        "noUnusedParameters": true,
-        "pretty": true,
-        "resolveJsonModule": true,
-        "strict": true,
-        "strictBindCallApply": true,
-        "strictBuiltinIteratorReturn": true,
-        "strictFunctionTypes": true,
-        "strictNullChecks": true,
-        "strictPropertyInitialization": true,
-        "useUnknownInCatchVariables": true
-    }
+        "allowJs": false,
+        "checkJs": false,
+        "incremental": true,
+        "lib": [
+            "ES2022.array",
+            "ES2022.error",
+            "ES2022.intl",
+            "ES2022.object",
+            "ES2022.regExp",
+            "ES2022.string",
+            "ES2022"
+        ],
+        "module": "es2022",
+        "moduleDetection": "auto",
+        "moduleResolution": "bundler",
+        "noLib": false,
+        "skipLibCheck": true,
+        "verbatimModuleSyntax": true
+    },
+    "exclude": [
+        "${configDir}/.vitest/",
+        "${configDir}/coverage/",
+        "${configDir}/dist/",
+        "${configDir}/node_modules/"
+    ],
+    "extends": ["./tsconfig.strict.json"]
 }

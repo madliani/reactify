@@ -1,0 +1,5 @@
+{
+    "compilerOptions": { "composite": true, "noEmit": false },
+    "extends": ["./tsconfig.app.json"],
+    "include": ["${configDir}/tests/**/*.ts", "${configDir}/tests/**/*.tsx"]
+}

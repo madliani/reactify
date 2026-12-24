@@ -147,8 +147,14 @@ pnpm build
 - `pnpm-workspace.yaml`: a `pnpm-workspace.yaml` file
 - `README.md`: a `README` file
 - `stylelint.config.ts`: a `TypeScript`-based `Stylelint` configuration file
+- `tsconfig.app.json`: a `TypeScript` configuration file for the app
 - `tsconfig.base.json`: a base `TypeScript` configuration file
+- `tsconfig.config.json`: a `TypeScript` configuration file for
+  `TypeScript`-based configurational files
 - `tsconfig.json`: a main `TypeScript` configuration file
+- `tsconfig.react.json`: a `TypeScript` configuration file for `React` support
+- `tsconfig.strict.json`: a strict `TypeScript` configuration file
+- `tsconfig.test.json`: a `TypeScript` configuration file for the tests
 - `vercel.json`: a `JSON`-based configuration file for `Vercel`
 - `vite.config.ts`: a `TypeScript`-based `Vite` configuration file
 - `vitest.config.ts`: a `TypeScript`-based `Vitest` configuration file
