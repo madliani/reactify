@@ -95,12 +95,13 @@ pnpm build
           the `unstable` branch
 - `.husky/`: a directory containing the `Husky` hooks
 - `app/`: a directory containing the `React` app
-    - `blocks/`: a directory containing blocks of the app
-    - `components/`: a directory containing components of the app
-    - `configurations/`: a directory containing configurations files of the app
-    - `handlers/`: a directory containing handlers for routes of the router
-    - `layouts/`: a directory containing layouts of the app
-    - `router/`: a directory containing the router of the app
+    - `app/blocks/`: a directory containing blocks of the app
+    - `app/components/`: a directory containing components of the app
+    - `app/configurations/`: a directory containing configurations files of the
+      app
+    - `app/handlers/`: a directory containing handlers for routes of the router
+    - `app/layouts/`: a directory containing layouts of the app
+    - `app/router/`: a directory containing the router of the app
         - `router/Router.tsx`: the router of the app
     - `app/styles/`: a directory containing styles for the app
         - `app/styles/global.tw.css`: a `Tailwind CSS` file, which contains
@@ -111,7 +112,7 @@ pnpm build
           configuration file
         - `app/styles/vendor.tw.css`: a`Tailwind CSS` file, which contains style
           imports for the `index.tw.css` file
-    - `templates/`: a directory containing templates of the app
+    - `app/templates/`: a directory containing templates of the app
     - `app/app.tsx`: the entry point of the app
 - `public/`: a directory containing assets for the website
     - `assets/icons/`: a directory containing icons for the website
