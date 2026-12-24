@@ -103,26 +103,23 @@ pnpm build
     - `layouts/`: a directory containing layouts of the app
     - `router/`: a directory containing the router of the app
         - `router/Router.tsx`: the router of the app
+    - `app/styles/`: a directory containing styles for the app
+        - `app/styles/global.tw.css`: a `Tailwind CSS` file, which contains
+          global styles for the app
+        - `app/styles/index.tw.css`: a `Tailwind CSS` file, which contains
+          styles for the app
+        - `app/styles/tailwindcss.config.css`: a `CSS`-based `Tailwind CSS`
+          configuration file
+        - `app/styles/vendor.tw.css`: a`Tailwind CSS` file, which contains style
+          imports for the `index.tw.css` file
     - `templates/`: a directory containing templates of the app
-    - `app/App.tsx`: the app
+    - `app/app.tsx`: the entry point of the app
 - `public/`: a directory containing assets for the website
     - `assets/icons/`: a directory containing icons for the website
     - `assets/images`: a directory containing icons for the website
 - `lib/`: a directory containing the internal libraries for the project
     - `lib/logger.ts`: a logger for the project
     - `lib/utility-types.ts`: an utility types for the project
-- `src/`: a directory containing the `TypeScript` program and `CSS` styles for
-  the `index.html` file
-    - `src/styles/`: a directory containing styles for the `index.html` file
-        - `src/styles/global.tw.css`: a `Tailwind CSS` file, which contains
-          global styles for the `index.html`
-        - `src/styles/index.tw.css`: a `Tailwind CSS` file, which contains
-          styles for the `index.html`
-        - `src/styles/tailwindcss.config.css`: a `CSS`-based `Tailwind CSS`
-          configuration file
-        - `src/styles/vendor.tw.css`: a `Tailwind CSS` file, which contains
-          style imports for the `index.tw.css` file
-    - `src/index.tsx`: the entry point of the program
 - `tests/`: a directory containing tests
     - `tests/unit/`: a directory containing unit tests
         - `tests/unit/app/`: a directory containing unit tests for the app
