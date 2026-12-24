@@ -4,16 +4,13 @@ import type { DeepReadonly } from "@app/utilities/utility-types"
 import { Either, Maybe } from "purify-ts"
 import { createRoot } from "react-dom/client"
 
-type Render = (rootElement: DeepReadonly<HTMLElement>) => void
-type Main = () => void
-
-const render: Render = rootElement => {
+function render(rootElement: DeepReadonly<HTMLElement>): void {
     const root = createRoot(rootElement as HTMLElement)
 
     root.render(<Router />)
 }
 
-const getRootElement = (): Either<Error, DeepReadonly<HTMLElement>> => {
+function getRootElement(): Either<Error, DeepReadonly<HTMLElement>> {
     const getFromDOM = (): DeepReadonly<HTMLElement> | null =>
         document.getElementById("root") as DeepReadonly<HTMLElement> | null
 
@@ -23,7 +20,7 @@ const getRootElement = (): Either<Error, DeepReadonly<HTMLElement>> => {
     return Maybe.fromNullable(getFromDOM()).toEither(onNotFound())
 }
 
-const main: Main = () => {
+function main(): void {
     getRootElement().map(render).ifLeft(logger.error)
 }
 
