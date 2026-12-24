@@ -5,11 +5,6 @@ import { Either, Maybe } from "purify-ts"
 import { createRoot } from "react-dom/client"
 
 type Render = (rootElement: DeepReadonly<HTMLElement>) => void
-
-type GetRootElement = () => Either<Error, DeepReadonly<HTMLElement>>
-type GetFromDOM = () => DeepReadonly<HTMLElement> | null
-type OnNotFound = () => Error
-
 type Main = () => void
 
 const render: Render = rootElement => {
@@ -18,11 +13,11 @@ const render: Render = rootElement => {
     root.render(<Router />)
 }
 
-const getRootElement: GetRootElement = () => {
-    const getFromDOM: GetFromDOM = () =>
+const getRootElement = (): Either<Error, DeepReadonly<HTMLElement>> => {
+    const getFromDOM = (): DeepReadonly<HTMLElement> | null =>
         document.getElementById("root") as DeepReadonly<HTMLElement> | null
 
-    const onNotFound: OnNotFound = () =>
+    const onNotFound = (): Error =>
         new Error('HTMLElement with id = "root" is not found in DOM')
 
     return Maybe.fromNullable(getFromDOM()).toEither(onNotFound())
