@@ -116,7 +116,7 @@ pnpm build
     - `app/app.tsx`: the entry point of the app
 - `public/`: a directory containing assets for the website
     - `assets/icons/`: a directory containing icons for the website
-    - `assets/images`: a directory containing icons for the website
+    - `assets/images/`: a directory containing icons for the website
 - `lib/`: a directory containing the internal libraries for the project
     - `lib/logger.ts`: a logger for the project
     - `lib/utility-types.ts`: an utility types for the project
