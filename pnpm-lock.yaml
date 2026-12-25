@@ -41,9 +41,6 @@ importers:
       es-toolkit:
         specifier: 1.54.0
         version: 1.54.0
-      purify-ts:
-        specifier: 2.1.4
-        version: 2.1.4
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -2540,9 +2537,6 @@ packages:
   punycode@2.3.1:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
     engines: {node: '>=6'}
-
-  purify-ts@2.1.4:
-    resolution: {integrity: sha512-PKSMYPJRoxxHdsI9I2/caXmMDoAFd15lHmOAJsq55cl9o2gHH6NWaPTuwRW6cNkTRhZRkmoTN7U6062mRMcIsA==}
 
   qified@0.13.4:
     resolution: {integrity: sha512-LaDq8WI96p84Ep/TLtUevOKqrf5SNG1F/tGWIqNvWXpJVUoxED4BFYEs0aPxqDGTkHhp8flRhVzIEiO7F9GOPA==}
@@ -5317,10 +5311,6 @@ snapshots:
       react-is: 17.0.2
 
   punycode@2.3.1: {}
-
-  purify-ts@2.1.4:
-    dependencies:
-      '@types/json-schema': 7.0.15
 
   qified@0.13.4:
     dependencies:

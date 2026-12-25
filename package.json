@@ -52,7 +52,6 @@
         "@nanostores/react": "2.0.1",
         "@tailwindcss/vite": "4.3.5",
         "es-toolkit": "1.54.0",
-        "purify-ts": "2.1.4",
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "react-helmet-async": "3.2.0",
