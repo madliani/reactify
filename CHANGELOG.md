@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [8.2.0] - 2026-12-25
+
+### Fixed
+
+- The `README.md` file
+- The configuration files of the project
+
+### Changed
+
+- The `src/` and `lib/` directories were merged into `app/`
+
 ## [8.1.0] - 2026-12-19
 
 ### Added
