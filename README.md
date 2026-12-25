@@ -38,6 +38,8 @@ This is a starter kit for building a `React`-based single-page application
 2. Mobile-first design
 3. Security by default via `Content Security Policy`
 4. SEO-friendly via `react-helmet-async`
+5. High-quality development tools: `pnpm`, `Vite`, `tsrs`, `Oxlint` and
+   `ESLint`, `Oxfmt`, `Vitest`, `Stylelint` and `cSpell`
 
 ## Screenshots
 
