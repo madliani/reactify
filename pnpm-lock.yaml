@@ -59,6 +59,9 @@ importers:
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
+      true-myth:
+        specifier: 9.4.0
+        version: 9.4.0
       tslib:
         specifier: 2.9.1
         version: 2.9.1
@@ -2795,6 +2798,10 @@ packages:
   totalist@3.0.1:
     resolution: {integrity: sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==}
     engines: {node: '>=6'}
+
+  true-myth@9.4.0:
+    resolution: {integrity: sha512-NQP/xMI25jtwk7mDBgA0VS+xdVWUqDaxrTofvx1gfhc5PQwMyA1V39oERLvPrCbI3+6S29fIkivy2ZXdzNY3kQ==}
+    engines: {node: 18.* || >= 20.*}
 
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
@@ -5569,6 +5576,8 @@ snapshots:
   tinyrainbow@3.2.1: {}
 
   totalist@3.0.1: {}
+
+  true-myth@9.4.0: {}
 
   tslib@2.9.1: {}
 
