@@ -1,17 +1,29 @@
 import Router from "@app/router/Router"
 import logger from "@app/utilities/logger"
+import NotFoundError from "@app/utilities/not-found-error"
 import type { DeepReadonly } from "@app/utilities/utility-types"
-import { Either, Maybe } from "purify-ts"
 import { createRoot } from "react-dom/client"
+import { Maybe, Result } from "true-myth"
+import { err, ok } from "true-myth/result"
 
-function getRootElement(): Either<Error, DeepReadonly<HTMLElement>> {
-    const getFromDOM = (): DeepReadonly<HTMLElement> | null =>
-        document.getElementById("root") as DeepReadonly<HTMLElement> | null
+function getRootElement(): Result<DeepReadonly<HTMLElement>, NotFoundError> {
+    const rootElementFromDOM = document.getElementById(
+        "root"
+    ) as DeepReadonly<HTMLElement> | null
+    const notFoundError = new NotFoundError(
+        'HTMLElement with id = "root" is not found in DOM'
+    )
 
-    const onNotFound = (): Error =>
-        new Error('HTMLElement with id = "root" is not found in DOM')
+    const rootElement = Maybe.of(rootElementFromDOM)
 
-    return Maybe.fromNullable(getFromDOM()).toEither(onNotFound())
+    switch (rootElement.variant) {
+        case "Just": {
+            return ok(rootElement.value)
+        }
+        case "Nothing": {
+            return err(notFoundError)
+        }
+    }
 }
 
 function render(rootElement: DeepReadonly<HTMLElement>): void {
@@ -21,7 +33,17 @@ function render(rootElement: DeepReadonly<HTMLElement>): void {
 }
 
 function main(): void {
-    getRootElement().map(render).ifLeft(logger.error)
+    const rootElement = getRootElement()
+
+    switch (rootElement.variant) {
+        case "Ok": {
+            render(rootElement.value)
+            return
+        }
+        case "Err": {
+            logger.error(rootElement.error)
+        }
+    }
 }
 
 window.addEventListener("DOMContentLoaded", main)
