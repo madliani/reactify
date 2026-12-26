@@ -44,6 +44,7 @@ export default defineConfig({
         "no-rest-spread-properties": "off",
         "no-undefined": "off",
         "oxc/no-async-await": "off",
+        "oxc/only-used-in-recursion": "error",
         "prefer-arrow-callback": "error",
         "prefer-const": "error",
         "prefer-destructuring": "error",
