@@ -36,8 +36,8 @@ interface TCMetadataConfig {
     imagePath: string
 }
 
-function canonicalURLTemplate(site: string, pathname: string): string {
-    return new URL(pathname, site).toString()
+function canonicalURLTemplate(siteURL: string, pathname: string): string {
+    return new URL(pathname, siteURL).toString()
 }
 
 function descriptionTemplate(
