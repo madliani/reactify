@@ -1,11 +1,12 @@
-import type { FunctionComponent, ReactElement } from "react"
+import type { DeepReadonly } from "@app/libraries/deep-readonly"
+import type { ReactNode } from "react"
 
 interface Props {
-    children: Readonly<ReactElement>
+    children: DeepReadonly<ReactNode>
 }
 
-const Layout: FunctionComponent<Readonly<Props>> = ({ children }) => {
-    return children
+function Layout({ children }: Readonly<Props>): ReactNode {
+    return children as ReactNode
 }
 
 export default Layout
