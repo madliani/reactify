@@ -1,7 +1,18 @@
 {
     "compilerOptions": {
         "composite": true,
-        "lib": ["DOM.AsyncIterable", "DOM.Iterable", "DOM"],
+        "lib": [
+            "DOM.AsyncIterable",
+            "DOM.Iterable",
+            "DOM",
+            "ES2022.array",
+            "ES2022.error",
+            "ES2022.intl",
+            "ES2022.object",
+            "ES2022.regExp",
+            "ES2022.string",
+            "ES2022"
+        ],
         "noEmit": false,
         "noLib": false,
         "paths": {
