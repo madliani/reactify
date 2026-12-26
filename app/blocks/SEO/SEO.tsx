@@ -44,7 +44,7 @@ function descriptionTemplate(
     siteDescription: string,
     pageDescription: string | undefined
 ): string {
-    return pageDescription || siteDescription
+    return pageDescription ?? siteDescription
 }
 
 function titleTemplate(siteTitle: string, pageTitle: string): string {
