@@ -15,11 +15,7 @@
         ],
         "noEmit": false,
         "noLib": false,
-        "paths": {
-            "@app/*": ["${configDir}/app/*"],
-            "@lib/*": ["${configDir}/lib/*"],
-            "@src/*": ["${configDir}/src/*"]
-        }
+        "paths": { "@app/*": ["${configDir}/app/*"] }
     },
     "extends": ["./tsconfig.base.json", "./tsconfig.react.json"],
     "include": [
