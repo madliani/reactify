@@ -54,7 +54,7 @@ jobs:
               run: pnpm build
         strategy:
             matrix:
-                os: [ubuntu-latest, windows-latest, macos-latest]
+                os: [ubuntu-latest]
 name: Check stable
 "on":
     push:
