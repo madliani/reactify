@@ -86,7 +86,7 @@ const tcMetadataConfig: Readonly<TCMetadataConfig> = {
 }
 
 function SEO(props: Readonly<Props>): JSX.Element {
-    const canonicalUrl = canonicalURLTemplate(
+    const canonicalURL = canonicalURLTemplate(
         SEOConfig.site_url,
         props.pathname
     )
@@ -104,18 +104,18 @@ function SEO(props: Readonly<Props>): JSX.Element {
             <OpenGraphMetadata
                 description={description}
                 title={title}
-                url={canonicalUrl}
+                url={canonicalURL}
                 {...ogMetadataConfig}
             />
 
             <TwitterCardMetadata
                 description={description}
                 title={title}
-                url={canonicalUrl}
+                url={canonicalURL}
                 {...tcMetadataConfig}
             />
 
-            <link href={canonicalUrl} rel="canonical" />
+            <link href={canonicalURL} rel="canonical" />
 
             <title>{SEOConfig.title}</title>
         </Helmet>
