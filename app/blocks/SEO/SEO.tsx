@@ -41,10 +41,10 @@ function canonicalURLTemplate(pathname: string, site: string): string {
 }
 
 function descriptionTemplate(
-    defaultDesc: string,
+    defaultDescription: string,
     desc: string | undefined
 ): string {
-    return desc || defaultDesc
+    return desc || defaultDescription
 }
 
 function titleTemplate(defaultTitle: string, title: string): string {
