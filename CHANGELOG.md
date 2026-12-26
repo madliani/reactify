@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [8.3.0] - 2026-12-26
+
+### Added
+
+- The `NotFoundError` library into `app/utilities/`
+
+### Fixed
+
+- The configuration files of the project
+
+### Changed
+
+- The `Purify` library was replaced by the `True Myth` library
+- The `UtilityTypes` library was renamed to `DeepReadonly`
+
 ## [8.2.0] - 2026-12-25
 
 ### Fixed
