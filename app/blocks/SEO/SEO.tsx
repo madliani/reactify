@@ -42,9 +42,9 @@ function canonicalURLTemplate(siteURL: string, pathname: string): string {
 
 function descriptionTemplate(
     defaultDescription: string,
-    pageDesc: string | undefined
+    pageDescription: string | undefined
 ): string {
-    return pageDesc || defaultDescription
+    return pageDescription || defaultDescription
 }
 
 function titleTemplate(defaultTitle: string, pageTitle: string): string {
