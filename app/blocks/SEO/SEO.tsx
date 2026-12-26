@@ -1,7 +1,4 @@
 import SEOConfig from "@app/blocks/SEO/SEO.config.json"
-import Metadata from "@app/components/Metadata/Metadata"
-import OpenGraphMetadata from "@app/components/Metadata/OpenGraphMetadata"
-import TwitterCardMetadata from "@app/components/Metadata/TwitterCardMetadata"
 import type { DeepReadonly } from "@app/libraries/deep-readonly"
 import type { JSX } from "react"
 import { Helmet } from "react-helmet-async"
@@ -16,12 +13,6 @@ interface Props {
     description?: string | undefined
     pathname: string
     title: string
-}
-
-interface MetadataConfig {
-    description?: string | undefined
-    isIndexable: boolean
-    themeColor: string
 }
 
 interface OGMetadataConfig {
@@ -68,11 +59,6 @@ function cspTemplate(csp: DeepReadonly<CSPRuleSet>): string {
     return Object.entries(csp).map(formatCSP).join("; ")
 }
 
-const metadataConfig: Readonly<MetadataConfig> = {
-    isIndexable: SEOConfig.is_indexable,
-    themeColor: SEOConfig.theme_color
-}
-
 const ogMetadataConfig: Readonly<OGMetadataConfig> = {
     imagePath: SEOConfig.open_graph.image_path,
     locale: SEOConfig.open_graph.locale,
@@ -99,21 +85,32 @@ function SEO(props: Readonly<Props>): JSX.Element {
 
     return (
         <Helmet prioritizeSeoTags>
-            <Metadata csp={csp} description={description} {...metadataConfig} />
+            <meta content={description} name="description" />
+            <meta content={SEOConfig.theme_color} name="theme-color" />
+            {SEOConfig.is_indexable ? (
+                <meta content="follow, index" name="robots" />
+            ) : (
+                <meta content="nofollow, noindex" name="robots" />
+            )}
 
-            <OpenGraphMetadata
-                description={description}
-                title={title}
-                url={canonicalURL}
-                {...ogMetadataConfig}
-            />
+            <meta content={csp} httpEquiv="content-security-policy" />
 
-            <TwitterCardMetadata
-                description={description}
-                title={title}
-                url={canonicalURL}
-                {...tcMetadataConfig}
+            <meta content={description} property="og:description" />
+            <meta content={ogMetadataConfig.imagePath} property="og:image" />
+            <meta content={ogMetadataConfig.locale} property="og:locale" />
+            <meta content={ogMetadataConfig.siteName} property="og:site_name" />
+            <meta content={title} property="og:title" />
+            <meta content={ogMetadataConfig.type} property="og:type" />
+            <meta content={canonicalURL} property="og:url" />
+
+            <meta content={tcMetadataConfig.card} property="twitter:card" />
+            <meta content={description} property="twitter:description" />
+            <meta
+                content={tcMetadataConfig.imagePath}
+                property="twitter:image"
             />
+            <meta content={title} property="twitter:title" />
+            <meta content={canonicalURL} property="twitter:url" />
 
             <link href={canonicalURL} rel="canonical" />
 
