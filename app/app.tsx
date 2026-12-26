@@ -6,10 +6,13 @@ import { createRoot } from "react-dom/client"
 import { Maybe, Result } from "true-myth"
 import { err, ok } from "true-myth/result"
 
-function getRootElement(): Result<DeepReadonly<HTMLElement>, NotFoundError> {
+type ReadonlyHTMLElement = DeepReadonly<HTMLElement>
+type RootElementResult = Result<ReadonlyHTMLElement, NotFoundError>
+
+function getRootElement(): RootElementResult {
     const rootElementFromDOM = document.getElementById(
         "root"
-    ) as DeepReadonly<HTMLElement> | null
+    ) as ReadonlyHTMLElement | null
     const notFoundError = new NotFoundError(
         'HTMLElement with id = "root" is not found in DOM'
     )
@@ -26,7 +29,7 @@ function getRootElement(): Result<DeepReadonly<HTMLElement>, NotFoundError> {
     }
 }
 
-function render(rootElement: DeepReadonly<HTMLElement>): void {
+function render(rootElement: ReadonlyHTMLElement): void {
     const root = createRoot(rootElement as HTMLElement)
 
     root.render(<Router />)
