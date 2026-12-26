@@ -3,7 +3,7 @@ import Metadata from "@app/components/Metadata/Metadata"
 import OpenGraphMetadata from "@app/components/Metadata/OpenGraphMetadata"
 import TwitterCardMetadata from "@app/components/Metadata/TwitterCardMetadata"
 import type { DeepReadonly } from "@app/libraries/deep-readonly"
-import type { FunctionComponent } from "react"
+import type { JSX } from "react"
 import { Helmet } from "react-helmet-async"
 
 type CSPRules = [string, string[]]
@@ -85,7 +85,7 @@ const tcMetadataConfig: Readonly<TCMetadataConfig> = {
     imagePath: SEOConfig.twitter_card.image_path
 }
 
-const SEO: FunctionComponent<Readonly<Props>> = props => {
+function SEO(props: Readonly<Props>): JSX.Element {
     const canonicalUrl = canonicalURLTemplate(
         props.pathname,
         SEOConfig.site_url
