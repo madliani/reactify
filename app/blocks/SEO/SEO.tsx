@@ -41,14 +41,14 @@ function canonicalURLTemplate(siteURL: string, pathname: string): string {
 }
 
 function descriptionTemplate(
-    defaultDescription: string,
+    siteDescription: string,
     pageDescription: string | undefined
 ): string {
-    return pageDescription || defaultDescription
+    return pageDescription || siteDescription
 }
 
-function titleTemplate(defaultTitle: string, pageTitle: string): string {
-    return pageTitle ? `${pageTitle} | ${defaultTitle}` : defaultTitle
+function titleTemplate(siteTitle: string, pageTitle: string): string {
+    return pageTitle ? `${pageTitle} | ${siteTitle}` : siteTitle
 }
 
 function formatCSPSource(source: string): string {
