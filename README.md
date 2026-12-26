@@ -36,7 +36,7 @@ This is a starter kit for building a `React`-based single-page application
 
 1. Beautiful UI via `HeroUI`, `Tailwind CSS`, `Font Awesome` and `Fontsource`
 2. Mobile-first design
-3. SEO-friendly via `react-helmet-async`
+3. SEO-friendly
 4. Security by default via `Content Security Policy`
 5. High-quality development tools: `pnpm`, `Vite`, `tsrs`, `Oxlint` and
    `ESLint`, `Oxfmt`, `Vitest`, `Stylelint` and `cSpell`
