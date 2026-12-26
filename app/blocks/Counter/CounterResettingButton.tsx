@@ -1,13 +1,11 @@
 import { Button } from "@heroui/react"
-import type { FunctionComponent } from "react"
+import type { JSX } from "react"
 
 interface Props {
     resetCount: () => void
 }
 
-const CounterResetButton: FunctionComponent<Readonly<Props>> = ({
-    resetCount
-}) => {
+function CounterResetButton({ resetCount }: Readonly<Props>): JSX.Element {
     return (
         <Button
             className="counter__btn"

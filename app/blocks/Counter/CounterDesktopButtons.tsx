@@ -1,7 +1,7 @@
 import { faMinus, faPlus } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { Button, ButtonGroup } from "@heroui/react"
-import type { FunctionComponent } from "react"
+import type { JSX } from "react"
 
 interface Props {
     decrementCount: () => void
@@ -9,11 +9,11 @@ interface Props {
     isCountZero: boolean
 }
 
-const CardDesktopButtons: FunctionComponent<Readonly<Props>> = ({
+function CardDesktopButtons({
     decrementCount,
     incrementCount,
     isCountZero
-}) => {
+}: Readonly<Props>): JSX.Element {
     return (
         <ButtonGroup
             className="counter__btn-group--desk"

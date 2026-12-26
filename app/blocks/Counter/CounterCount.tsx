@@ -1,11 +1,11 @@
 import { Typography } from "@heroui/react"
-import type { FunctionComponent } from "react"
+import type { JSX } from "react"
 
 interface Props {
     count: number
 }
 
-const CardCount: FunctionComponent<Readonly<Props>> = ({ count }) => {
+function CardCount({ count }: Readonly<Props>): JSX.Element {
     return (
         <Typography
             className="counter__count"

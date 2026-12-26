@@ -8,9 +8,9 @@ import CounterMobileButtons from "@app/blocks/Counter/CounterMobileButtons"
 import CounterResettingButton from "@app/blocks/Counter/CounterResettingButton"
 import CounterTitle from "@app/blocks/Counter/CounterTitle"
 import { Card } from "@heroui/react"
-import type { FunctionComponent } from "react"
+import type { JSX } from "react"
 
-const Counter: FunctionComponent = () => {
+function Counter(): JSX.Element {
     const { count, decrementCount, incrementCount, isCountZero, resetCount } =
         counterHooks.useCount()
 
