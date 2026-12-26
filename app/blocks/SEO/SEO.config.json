@@ -15,7 +15,6 @@
     },
     "description": "A starter kit for React.",
     "is_indexable": true,
-    "is_supported_ie": false,
     "language": "en",
     "open_graph": {
         "image_path": "/images/reactify-homepage.png",
