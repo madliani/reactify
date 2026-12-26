@@ -1,7 +1,5 @@
 {
-    "author": "madliani",
     "base_path": "/",
-    "charset": "utf-8",
     "csp": {
         "base_uri": ["self"],
         "connect_src": ["self"],
@@ -18,7 +16,6 @@
     "description": "A starter kit for React.",
     "is_indexable": true,
     "is_supported_ie": false,
-    "keywords": ["reactify"],
     "language": "en",
     "open_graph": {
         "image_path": "/images/reactify-homepage.png",
@@ -32,6 +29,5 @@
     "twitter_card": {
         "card": "summary_large_image",
         "image_path": "/images/reactify-homepage.png"
-    },
-    "viewport": { "initial_scale": 1.0, "width": "device-width" }
+    }
 }
