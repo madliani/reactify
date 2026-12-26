@@ -13,7 +13,7 @@ interface CSPRuleSet {
 }
 
 interface Props {
-    description?: string
+    description?: string | undefined
     pathname: string
     title: string
 }
