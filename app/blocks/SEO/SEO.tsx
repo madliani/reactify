@@ -36,7 +36,7 @@ interface TCMetadataConfig {
     imagePath: string
 }
 
-function canonicalURLTemplate(pathname: string, site: string): string {
+function canonicalURLTemplate(site: string, pathname: string): string {
     return new URL(pathname, site).toString()
 }
 
@@ -87,8 +87,8 @@ const tcMetadataConfig: Readonly<TCMetadataConfig> = {
 
 function SEO(props: Readonly<Props>): JSX.Element {
     const canonicalUrl = canonicalURLTemplate(
-        props.pathname,
-        SEOConfig.site_url
+        SEOConfig.site_url,
+        props.pathname
     )
     const csp = cspTemplate(SEOConfig.csp)
     const description = descriptionTemplate(
