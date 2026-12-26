@@ -1,7 +1,7 @@
 import Router from "@app/router/Router"
+import type { DeepReadonly } from "@app/utilities/deep-readonly"
 import logger from "@app/utilities/logger"
 import NotFoundError from "@app/utilities/not-found-error"
-import type { DeepReadonly } from "@app/utilities/utility-types"
 import { createRoot } from "react-dom/client"
 import { Maybe, Result } from "true-myth"
 import { err, ok } from "true-myth/result"
