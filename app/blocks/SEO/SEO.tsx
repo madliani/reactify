@@ -1,5 +1,4 @@
 import SEOConfig from "@app/blocks/SEO/SEO.config.json"
-import Links from "@app/components/Links/Links"
 import Metadata from "@app/components/Metadata/Metadata"
 import OpenGraphMetadata from "@app/components/Metadata/OpenGraphMetadata"
 import TwitterCardMetadata from "@app/components/Metadata/TwitterCardMetadata"
@@ -56,14 +55,6 @@ interface TCMetadataConfig {
     imagePath: string
 }
 
-interface LinkConfig {
-    faviconAtiPath: string
-    faviconPath: string
-    faviconSVGPath: string
-    siteUrl: string
-    sitemapPath: string
-}
-
 const canonicalURLTemplate: CanonicalURLTemplate = (pathname, site) => {
     return new URL(pathname, site).toString()
 }
@@ -117,14 +108,6 @@ const metadataConfig: Readonly<MetadataConfig> = {
     themeColor: SEOConfig.theme_color
 }
 
-const linkConfig: Readonly<LinkConfig> = {
-    faviconAtiPath: SEOConfig.favicon_ati_path,
-    faviconPath: SEOConfig.favicon_path,
-    faviconSVGPath: SEOConfig.favicon_svg_path,
-    siteUrl: SEOConfig.site_url,
-    sitemapPath: SEOConfig.sitemap_path
-}
-
 const ogMetadataConfig: Readonly<OGMetadataConfig> = {
     imagePath: SEOConfig.open_graph.image_path,
     locale: SEOConfig.open_graph.locale,
@@ -176,7 +159,7 @@ const SEO: FunctionComponent<Readonly<Props>> = props => {
                 {...tcMetadataConfig}
             />
 
-            <Links canonicalUrl={canonicalUrl} {...linkConfig} />
+            <link href={canonicalUrl} rel="canonical" />
 
             <base href={SEOConfig.base_path} />
 
