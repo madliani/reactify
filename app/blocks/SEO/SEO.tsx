@@ -26,7 +26,6 @@ interface Props {
 }
 
 interface MetadataConfig {
-    basePath: string
     description?: string | undefined
     isIndexable: boolean
     themeColor: string
@@ -74,7 +73,6 @@ const cspTemplate: CSPTemplate = csp => {
 }
 
 const metadataConfig: Readonly<MetadataConfig> = {
-    basePath: SEOConfig.base_path,
     isIndexable: SEOConfig.is_indexable,
     themeColor: SEOConfig.theme_color
 }
@@ -122,8 +120,6 @@ const SEO: FunctionComponent<Readonly<Props>> = props => {
             />
 
             <link href={canonicalUrl} rel="canonical" />
-
-            <base href={SEOConfig.base_path} />
 
             <title>{SEOConfig.title}</title>
         </Helmet>
