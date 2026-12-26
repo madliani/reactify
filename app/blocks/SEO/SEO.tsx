@@ -5,19 +5,8 @@ import TwitterCardMetadata from "@app/components/Metadata/TwitterCardMetadata"
 import type { FunctionComponent } from "react"
 import { Helmet } from "react-helmet-async"
 
-type CanonicalURLTemplate = (pathname: string, site: string) => string
-
-type DescriptionTemplate = (
-    defaultDesc: string,
-    desc: string | undefined
-) => string
-type TitleTemplate = (defaultTitle: string, title: string | undefined) => string
-
 type CSPRules = Readonly<[string, Readonly<string[]>]>
 type CSPRuleSet = Readonly<{ [directive: string]: Readonly<string[]> }>
-type FormatCSPSource = (source: string) => string
-type FormatCSP = (cspRules: CSPRules) => string
-type CSPTemplate = (csp: CSPRuleSet) => string
 
 interface Props {
     description?: string
@@ -43,32 +32,35 @@ interface TCMetadataConfig {
     imagePath: string
 }
 
-const canonicalURLTemplate: CanonicalURLTemplate = (pathname, site) => {
+function canonicalURLTemplate(pathname: string, site: string): string {
     return new URL(pathname, site).toString()
 }
 
-const descriptionTemplate: DescriptionTemplate = (defaultDesc, desc) => {
+function descriptionTemplate(
+    defaultDesc: string,
+    desc: string | undefined
+): string {
     return desc || defaultDesc
 }
 
-const titleTemplate: TitleTemplate = (defaultTitle, title) => {
+function titleTemplate(defaultTitle: string, title: string): string {
     return title ? `${title} | ${defaultTitle}` : defaultTitle
 }
 
-const formatCSPSource: FormatCSPSource = source => {
+function formatCSPSource(source: string): string {
     const sourceExceptions = ["data:", "https:"]
 
     return sourceExceptions.includes(source) === true ? source : `'${source}'`
 }
 
-const formatCSP: FormatCSP = ([directive, sourceList]) => {
+function formatCSP([directive, sourceList]: CSPRules): string {
     const formattedDirective = directive.replace("_", "-")
     const formattedSourceList = sourceList.map(formatCSPSource).join(" ")
 
     return `${formattedDirective} ${formattedSourceList}`
 }
 
-const cspTemplate: CSPTemplate = csp => {
+function cspTemplate(csp: CSPRuleSet): string {
     return Object.entries(csp).map(formatCSP).join("; ")
 }
 
