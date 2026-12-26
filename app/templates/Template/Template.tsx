@@ -1,11 +1,12 @@
 import Layout from "@app/layouts/Layout/Layout"
-import type { FunctionComponent, ReactElement } from "react"
+import type { DeepReadonly } from "@app/libraries/deep-readonly"
+import type { JSX, ReactNode } from "react"
 
 interface Props {
-    children: Readonly<ReactElement>
+    children: DeepReadonly<ReactNode>
 }
 
-const Template: FunctionComponent<Readonly<Props>> = ({ children }) => {
+function Template({ children }: Readonly<Props>): JSX.Element {
     return <Layout>{children}</Layout>
 }
 
