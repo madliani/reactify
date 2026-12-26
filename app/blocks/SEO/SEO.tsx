@@ -42,13 +42,13 @@ function canonicalURLTemplate(siteURL: string, pathname: string): string {
 
 function descriptionTemplate(
     defaultDescription: string,
-    desc: string | undefined
+    pageDesc: string | undefined
 ): string {
-    return desc || defaultDescription
+    return pageDesc || defaultDescription
 }
 
-function titleTemplate(defaultTitle: string, title: string): string {
-    return title ? `${title} | ${defaultTitle}` : defaultTitle
+function titleTemplate(defaultTitle: string, pageTitle: string): string {
+    return pageTitle ? `${pageTitle} | ${defaultTitle}` : defaultTitle
 }
 
 function formatCSPSource(source: string): string {
