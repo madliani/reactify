@@ -2,11 +2,15 @@ import SEOConfig from "@app/blocks/SEO/SEO.config.json"
 import Metadata from "@app/components/Metadata/Metadata"
 import OpenGraphMetadata from "@app/components/Metadata/OpenGraphMetadata"
 import TwitterCardMetadata from "@app/components/Metadata/TwitterCardMetadata"
+import type { DeepReadonly } from "@app/libraries/deep-readonly"
 import type { FunctionComponent } from "react"
 import { Helmet } from "react-helmet-async"
 
-type CSPRules = Readonly<[string, Readonly<string[]>]>
-type CSPRuleSet = Readonly<{ [directive: string]: Readonly<string[]> }>
+type CSPRules = [string, string[]]
+
+interface CSPRuleSet {
+    [directive: string]: string[]
+}
 
 interface Props {
     description?: string
@@ -53,14 +57,14 @@ function formatCSPSource(source: string): string {
     return sourceExceptions.includes(source) === true ? source : `'${source}'`
 }
 
-function formatCSP([directive, sourceList]: CSPRules): string {
+function formatCSP([directive, sourceList]: DeepReadonly<CSPRules>): string {
     const formattedDirective = directive.replace("_", "-")
     const formattedSourceList = sourceList.map(formatCSPSource).join(" ")
 
     return `${formattedDirective} ${formattedSourceList}`
 }
 
-function cspTemplate(csp: CSPRuleSet): string {
+function cspTemplate(csp: DeepReadonly<CSPRuleSet>): string {
     return Object.entries(csp).map(formatCSP).join("; ")
 }
 
