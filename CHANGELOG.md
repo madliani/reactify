@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [8.4.0] - 2026-12-26
+
+### Fixed
+
+- The `Layout`
+- The `README.md`
+- The `SEO` block
+- The `Template`
+- The configuration files of the project
+- The homepage
+
+### Changed
+
+- The `app/utilities` directory was renamed to `app/libraries/`
+
+### Removed
+
+- The `Links` component
+- The `Metadata` component
+
 ## [8.3.0] - 2026-12-26
 
 ### Added
