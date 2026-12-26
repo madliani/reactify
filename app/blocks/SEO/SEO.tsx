@@ -13,14 +13,6 @@ type DescriptionTemplate = (
 ) => string
 type TitleTemplate = (defaultTitle: string, title: string | undefined) => string
 
-type Keywords = Readonly<string[]>
-type KeywordTemplate = (keywords: Keywords) => string
-
-type FormatViewport = (viewportRules: ViewportRules) => string
-type ViewportRules = Readonly<[string, number | string]>
-type ViewportRuleSet = Readonly<{ [attributes: string]: number | string }>
-type ViewportTemplate = (viewport: ViewportRuleSet) => string
-
 type CSPRules = Readonly<[string, Readonly<string[]>]>
 type CSPRuleSet = Readonly<{ [directive: string]: Readonly<string[]> }>
 type FormatCSPSource = (source: string) => string
@@ -34,9 +26,7 @@ interface Props {
 }
 
 interface MetadataConfig {
-    author: string
     basePath: string
-    charset: string
     description?: string | undefined
     isIndexable: boolean
     isSupportedIE: boolean
@@ -67,21 +57,6 @@ const titleTemplate: TitleTemplate = (defaultTitle, title) => {
     return title ? `${title} | ${defaultTitle}` : defaultTitle
 }
 
-const keywordTemplate: KeywordTemplate = keywords => {
-    return keywords.join(", ")
-}
-
-const formatViewport: FormatViewport = ([attr, value]) => {
-    const formattedAttr = attr.replace("_", "-")
-    const formattedValue = typeof value === "number" ? value.toFixed(1) : value
-
-    return `${formattedAttr}=${formattedValue}`
-}
-
-const viewportTemplate: ViewportTemplate = viewport => {
-    return Object.entries(viewport).map(formatViewport).join(", ")
-}
-
 const formatCSPSource: FormatCSPSource = source => {
     const sourceExceptions = ["data:", "https:"]
 
@@ -100,9 +75,7 @@ const cspTemplate: CSPTemplate = csp => {
 }
 
 const metadataConfig: Readonly<MetadataConfig> = {
-    author: SEOConfig.author,
     basePath: SEOConfig.base_path,
-    charset: SEOConfig.charset,
     isIndexable: SEOConfig.is_indexable,
     isSupportedIE: SEOConfig.is_supported_ie,
     themeColor: SEOConfig.theme_color
@@ -130,20 +103,11 @@ const SEO: FunctionComponent<Readonly<Props>> = props => {
         SEOConfig.description,
         props.description
     )
-    const keywords = keywordTemplate(SEOConfig.keywords)
     const title = titleTemplate(SEOConfig.title, props.title)
-    const viewport = viewportTemplate(SEOConfig.viewport)
 
     return (
         <Helmet prioritizeSeoTags>
-            <Metadata
-                csp={csp}
-                description={description}
-                title={title}
-                keywords={keywords}
-                viewport={viewport}
-                {...metadataConfig}
-            />
+            <Metadata csp={csp} description={description} {...metadataConfig} />
 
             <OpenGraphMetadata
                 description={description}
