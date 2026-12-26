@@ -29,7 +29,6 @@ interface MetadataConfig {
     basePath: string
     description?: string | undefined
     isIndexable: boolean
-    isSupportedIE: boolean
     themeColor: string
 }
 
@@ -77,7 +76,6 @@ const cspTemplate: CSPTemplate = csp => {
 const metadataConfig: Readonly<MetadataConfig> = {
     basePath: SEOConfig.base_path,
     isIndexable: SEOConfig.is_indexable,
-    isSupportedIE: SEOConfig.is_supported_ie,
     themeColor: SEOConfig.theme_color
 }
 

@@ -4,12 +4,11 @@ interface Props {
     csp: string
     description?: string | undefined
     isIndexable: boolean
-    isSupportedIE: boolean
     themeColor: string
 }
 
 const Metadata: FunctionComponent<Readonly<Props>> = props => {
-    const { description, themeColor, isIndexable, isSupportedIE, csp } = props
+    const { description, themeColor, isIndexable, csp } = props
 
     return (
         <>
@@ -22,9 +21,6 @@ const Metadata: FunctionComponent<Readonly<Props>> = props => {
             )}
 
             <meta content={csp} httpEquiv="content-security-policy" />
-            {isSupportedIE && (
-                <meta content="ie=edge" httpEquiv="X-UA-Compatible" />
-            )}
         </>
     )
 }
