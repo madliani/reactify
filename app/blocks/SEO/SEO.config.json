@@ -16,9 +16,6 @@
         "worker_src": ["self"]
     },
     "description": "A starter kit for React.",
-    "favicon_ati_path": "/icons/favicon-ati.png",
-    "favicon_path": "/icons/favicon.ico",
-    "favicon_svg_path": "/icons/favicon.svg",
     "is_indexable": true,
     "is_supported_ie": false,
     "keywords": ["reactify"],
@@ -30,7 +27,6 @@
         "type": "website"
     },
     "site_url": "https://madliani-reactify.vercel.app",
-    "sitemap_path": "/sitemap-index.xml",
     "theme_color": "#FFFFFF",
     "title": "Reactify",
     "twitter_card": {
