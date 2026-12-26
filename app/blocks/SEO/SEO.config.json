@@ -1,5 +1,4 @@
 {
-    "base_path": "/",
     "csp": {
         "base_uri": ["self"],
         "connect_src": ["self"],
@@ -15,7 +14,6 @@
     },
     "description": "A starter kit for React.",
     "is_indexable": true,
-    "language": "en",
     "open_graph": {
         "image_path": "/images/reactify-homepage.png",
         "locale": "en_US",
