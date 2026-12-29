@@ -1,10 +1,8 @@
-type LogError = (error: Readonly<Error>) => void
-
 interface Logger {
-    error: LogError
+    error: (error: Readonly<Error>) => void
 }
 
-const logError: LogError = error => {
+function logError(error: Readonly<Error>): void {
     console.error(error)
 }
 
