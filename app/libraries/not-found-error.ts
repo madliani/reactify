@@ -1,22 +1,16 @@
-interface ExternalErrorInformation {
-    message: string
-}
+import type {
+    AEExternalInformation,
+    AEInternalInformation
+} from "@app/libraries/app-error"
+import AppError from "@app/libraries/app-error"
 
-export default class NotFoundError extends Error {
-    public readonly code: 404
-    public readonly scope: "app"
-    public readonly external: ExternalErrorInformation
-
+export default class NotFoundError extends AppError {
     public constructor(
-        message: string,
-        scope: "app",
-        external: Readonly<ExternalErrorInformation>
+        internal: Readonly<AEInternalInformation>,
+        external: Readonly<AEExternalInformation>
     ) {
-        super(message)
+        super(internal, external)
 
         this.name = "NotFound Error"
-        this.code = 404
-        this.scope = scope
-        this.external = external
     }
 }
