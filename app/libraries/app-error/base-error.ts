@@ -1,20 +1,20 @@
-interface InternalErrorInformation {
+interface BEInternalInformation {
     message: string
     code: string
     scope: "app"
 }
 
-interface ExternalErrorInformation {
+interface BEExternalInformation {
     message: string
 }
 
 export default class BaseError extends Error {
-    public readonly internal: InternalErrorInformation
-    public readonly external: ExternalErrorInformation
+    public readonly internal: BEInternalInformation
+    public readonly external: BEExternalInformation
 
     public constructor(
-        internal: Readonly<InternalErrorInformation>,
-        external: Readonly<ExternalErrorInformation>
+        internal: Readonly<BEInternalInformation>,
+        external: Readonly<BEExternalInformation>
     ) {
         const { message } = internal
 
