@@ -1,10 +1,10 @@
-interface BEInternalInformation {
+export interface BEInternalInformation {
     message: string
     code: string
     scope: "app"
 }
 
-interface BEExternalInformation {
+export interface BEExternalInformation {
     message: string
 }
 
