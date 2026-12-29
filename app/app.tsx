@@ -10,23 +10,23 @@ type ReadonlyHTMLElement = DeepReadonly<HTMLElement>
 type RootElementResult = Result<ReadonlyHTMLElement, NotFoundError>
 
 function getRootElement(): RootElementResult {
-    const rootElementFromDOM = document.getElementById(
+    const rootElementOrNull = document.getElementById(
         "root"
     ) as ReadonlyHTMLElement | null
-    const notFoundError = new NotFoundError(
+    const notFoundRootElement = new NotFoundError(
         'HTMLElement with id = "root" is not found in DOM',
         "app",
         { message: "Client-Side Error #CS001" }
     )
 
-    const rootElement = Maybe.of(rootElementFromDOM)
+    const rootElement = Maybe.of(rootElementOrNull)
 
     switch (rootElement.variant) {
         case "Just": {
             return ok(rootElement.value)
         }
         case "Nothing": {
-            return err(notFoundError)
+            return err(notFoundRootElement)
         }
     }
 }
