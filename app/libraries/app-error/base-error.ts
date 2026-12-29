@@ -20,7 +20,6 @@ export default class BaseError extends Error {
 
         super(message)
 
-        this.name = "NotFound Error"
         this.internal = internal
         this.external = external
     }
