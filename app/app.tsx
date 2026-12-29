@@ -14,7 +14,9 @@ function getRootElement(): RootElementResult {
         "root"
     ) as ReadonlyHTMLElement | null
     const notFoundError = new NotFoundError(
-        'HTMLElement with id = "root" is not found in DOM'
+        'HTMLElement with id = "root" is not found in DOM',
+        "app",
+        { message: "Client-Side Error #CS001" }
     )
 
     const rootElement = Maybe.of(rootElementFromDOM)
