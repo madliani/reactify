@@ -1,6 +1,6 @@
 interface InternalErrorInformation {
     message: string
-    code: 404
+    code: string
     scope: "app"
 }
 
