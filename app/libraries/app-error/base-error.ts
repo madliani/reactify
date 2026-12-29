@@ -1,7 +1,7 @@
-export interface BEInternalInformation {
+export interface BEInternalInformation<Code = string, Scope = string> {
     message: string
-    code: string
-    scope: "app"
+    code: Code
+    scope: Scope
 }
 
 export interface BEExternalInformation {
