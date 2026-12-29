@@ -13,7 +13,7 @@ function getRootElement(): RootElementResult {
     const rootElementOrNull = document.getElementById(
         "root"
     ) as ReadonlyHTMLElement | null
-    const notFoundRootElement = new NotFoundError(
+    const notFoundError = new NotFoundError(
         'HTMLElement with id = "root" is not found in DOM',
         "app",
         { message: "Client-Side Error #CS001" }
@@ -26,7 +26,7 @@ function getRootElement(): RootElementResult {
             return ok(rootElement.value)
         }
         case "Nothing": {
-            return err(notFoundRootElement)
+            return err(notFoundError)
         }
     }
 }
