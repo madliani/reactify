@@ -24,6 +24,7 @@ export default class BaseError extends Error {
 
         super(message)
 
+        this.name = "Base Error"
         this.internal = internal
     }
 }
