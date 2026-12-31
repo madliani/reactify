@@ -6,10 +6,10 @@ import BaseError from "@app/libraries/app-error/base-error"
 
 export default class NotFoundError extends BaseError {
     public constructor(
-        internal: Readonly<BEInternalInformation>,
-        external: Readonly<BEExternalInformation>
+        external: Readonly<BEExternalInformation>,
+        internal: Readonly<BEInternalInformation>
     ) {
-        super(internal, external)
+        super(external, internal)
 
         this.name = "NotFound Error"
     }
