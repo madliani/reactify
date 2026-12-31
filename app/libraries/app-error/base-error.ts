@@ -1,5 +1,3 @@
-import { capitalize } from "es-toolkit"
-
 interface BEInternalInformation {
     code: string
     message: string
@@ -15,9 +13,7 @@ export default class BaseError extends Error {
     private static makeMessage(
         internal: Readonly<BEInternalInformation>
     ): string {
-        const { code, scope } = internal
-
-        return `${capitalize(scope)} Error with code = "${code}"`
+        return `Error with code = "${internal.code}"`
     }
 
     public constructor(internal: Readonly<BEInternalInformation>) {
