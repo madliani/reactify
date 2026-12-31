@@ -6,6 +6,7 @@ import { fromMaybe } from "true-myth/toolbelt"
 type SetCountToLS = (count: number) => void
 type ParseCount = (count: string) => number
 type ValidateCount = (count: string) => Result<string, ParsingError>
+type SafeParseCount = (count: string) => Result<number, ParsingError>
 type FindCountFromLS = () => Result<string, NotFoundError>
 type GetCountFromLS = () => Result<number, NotFoundError | ParsingError>
 
@@ -37,6 +38,10 @@ const validateCount: ValidateCount = count => {
     return fromMaybe<string, ParsingError>(error)(validatedCount)
 }
 
+const safeParseCount: SafeParseCount = count => {
+    return validateCount(count).map(parseCount)
+}
+
 const findCountInLS: FindCountFromLS = () => {
     const countOrNull = localStorage.getItem("count")
     const count = Maybe.of(countOrNull)
@@ -55,7 +60,7 @@ const getCountFromLS: GetCountFromLS = () => {
 
     switch (count.variant) {
         case "Ok":
-            return validateCount(count.value).map(parseCount)
+            return safeParseCount(count.value)
         case "Err":
             return err(count.error)
     }
