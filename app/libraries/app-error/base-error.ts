@@ -10,14 +10,12 @@ export type { BEInternalInformation }
 export default class BaseError extends Error {
     public readonly internal: BEInternalInformation
 
-    private static makeMessage(
-        internal: Readonly<BEInternalInformation>
-    ): string {
-        return `Error with code = "${internal.code}"`
+    private static makeMessage(code: string): string {
+        return `Error with code = "${code}"`
     }
 
     public constructor(internal: Readonly<BEInternalInformation>) {
-        const message = BaseError.makeMessage(internal)
+        const message = BaseError.makeMessage(internal.code)
 
         super(message)
 
