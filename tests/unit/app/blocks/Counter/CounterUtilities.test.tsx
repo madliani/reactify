@@ -16,6 +16,6 @@ suite("counter: utilities for localStorage", { concurrent: false }, () => {
     test("should restore from localStorage", () => {
         const countFromLS = CounterUtilities.getCountFromLS()
 
-        expect(countFromLS).toBe(1)
+        expect(countFromLS.unwrapOr(0)).toBe(1)
     })
 })

@@ -1,5 +1,11 @@
+import { ParsingError } from "@app/libraries/app-error"
+import { Maybe, Result } from "true-myth"
+import { err, ok } from "true-myth/result"
+
 type SetCountToLS = (count: number) => void
-type GetCountFromLS = () => number | null
+type ParseCount = (count: string) => number
+type ValidateCount = (count: string) => Maybe<string>
+type GetCountFromLS = () => Result<number, ParsingError>
 
 interface CounterUtilities {
     setCountToLS: SetCountToLS
@@ -10,17 +16,34 @@ const setCountToLS: SetCountToLS = (count: number) => {
     localStorage.setItem("count", count.toString())
 }
 
-const getCountFromLS: GetCountFromLS = () => {
-    const countItem = localStorage.getItem("count")
-
+const parseCount: ParseCount = count => {
     const RADIX = 10
-    const countFromLS = countItem ? parseInt(countItem, RADIX) : null
 
-    if (countFromLS === null || Number.isNaN(countFromLS)) {
-        return null
+    return parseInt(count, RADIX)
+}
+
+const validateCount: ValidateCount = count => {
+    const validatedCount = Number.isNaN(count) ? null : count
+
+    return Maybe.of(validatedCount)
+}
+
+const getCountFromLS: GetCountFromLS = () => {
+    const countFromLS = localStorage.getItem("count")
+    const count = Maybe.of(countFromLS).andThen(validateCount).map(parseCount)
+    const error = new ParsingError({
+        code: "CS002",
+        message: "Count isn't found in localStorage or isn't number",
+        scope: "counter",
+        type: "parsing"
+    })
+
+    switch (count.variant) {
+        case "Just":
+            return ok(count.value)
+        case "Nothing":
+            return err(error)
     }
-
-    return countFromLS
 }
 
 const counterUtilities: Readonly<CounterUtilities> = {
