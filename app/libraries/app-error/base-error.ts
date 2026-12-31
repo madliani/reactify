@@ -1,11 +1,11 @@
+interface BEExternalInformation {
+    message: string
+}
+
 interface BEInternalInformation<Code = string, Scope = string> {
     message: string
     code: Code
     scope: Scope
-}
-
-interface BEExternalInformation {
-    message: string
 }
 
 export type { BEExternalInformation, BEInternalInformation }
