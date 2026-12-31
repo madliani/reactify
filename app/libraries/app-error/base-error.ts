@@ -1,9 +1,9 @@
 import { capitalize } from "es-toolkit"
 
-interface BEInternalInformation<Code = string, Scope = string> {
+interface BEInternalInformation {
     message: string
-    code: Code
-    scope: Scope
+    code: string
+    scope: string
 }
 
 export type { BEInternalInformation }
