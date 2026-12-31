@@ -13,14 +13,11 @@ function getRootElement(): RootElementResult {
     const rootElementOrNull = document.getElementById(
         "root"
     ) as ReadonlyHTMLElement | null
-    const notFoundError = new NotFoundError(
-        { message: "Client-Side Error #CS001" },
-        {
-            code: "CS001",
-            message: 'HTMLElement with id = "root" is not found in DOM',
-            scope: "app"
-        }
-    )
+    const notFoundError = new NotFoundError({
+        code: "CS001",
+        message: 'HTMLElement with id = "root" is not found in DOM',
+        scope: "app"
+    })
 
     const rootElement = Maybe.of(rootElementOrNull)
 

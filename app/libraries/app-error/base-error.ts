@@ -1,6 +1,4 @@
-interface BEExternalInformation {
-    message: string
-}
+import { capitalize } from "es-toolkit"
 
 interface BEInternalInformation<Code = string, Scope = string> {
     message: string
@@ -8,21 +6,24 @@ interface BEInternalInformation<Code = string, Scope = string> {
     scope: Scope
 }
 
-export type { BEExternalInformation, BEInternalInformation }
+export type { BEInternalInformation }
 
 export default class BaseError extends Error {
-    public readonly external: BEExternalInformation
     public readonly internal: BEInternalInformation
 
-    public constructor(
-        external: Readonly<BEExternalInformation>,
+    private static makeMessage(
         internal: Readonly<BEInternalInformation>
-    ) {
-        const { message } = internal
+    ): string {
+        const { code, scope } = internal
+
+        return `${capitalize(scope)} Error with code = "${code}"`
+    }
+
+    public constructor(internal: Readonly<BEInternalInformation>) {
+        const message = BaseError.makeMessage(internal)
 
         super(message)
 
-        this.external = external
         this.internal = internal
     }
 }
