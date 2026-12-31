@@ -1,8 +1,8 @@
 import { capitalize } from "es-toolkit"
 
 interface BEInternalInformation {
-    message: string
     code: string
+    message: string
     scope: string
 }
 
