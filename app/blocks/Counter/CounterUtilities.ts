@@ -4,7 +4,7 @@ import { err, ok } from "true-myth/result"
 import { fromMaybe } from "true-myth/toolbelt"
 
 type SetCountToLS = (count: number) => void
-type ParseCount = (count: string) => number
+type ParseCount = (count: string) => Result<number, ParsingError>
 type ValidateCount = (count: number) => Result<number, ParsingError>
 type SafeParseCount = (count: string) => Result<number, ParsingError>
 type FindCountFromLS = () => Result<string, NotFoundError>
@@ -21,8 +21,9 @@ const setCountToLS: SetCountToLS = (count: number) => {
 
 const parseCount: ParseCount = count => {
     const RADIX = 10
+    const parsedCount = parseInt(count, RADIX)
 
-    return parseInt(count, RADIX)
+    return ok<number, ParsingError>(parsedCount)
 }
 
 const validateCount: ValidateCount = count => {
@@ -39,9 +40,7 @@ const validateCount: ValidateCount = count => {
 }
 
 const safeParseCount: SafeParseCount = count => {
-    const parsedCount = parseCount(count)
-
-    return ok<number, ParsingError>(parsedCount).andThen(validateCount)
+    return parseCount(count).andThen(validateCount)
 }
 
 const findCountInLS: FindCountFromLS = () => {
