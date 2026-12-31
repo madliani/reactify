@@ -1,3 +1,5 @@
+import { clone } from "es-toolkit"
+
 interface BEInternalInformation {
     code: string
     message: string
@@ -15,7 +17,7 @@ export default class BaseError extends Error {
     }
 
     public constructor(internal: Readonly<BEInternalInformation>) {
-        const message = BaseError.makeMessage(internal.code)
+        const message = BaseError.makeMessage(clone(internal.code))
 
         super(message)
 
