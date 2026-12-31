@@ -4,6 +4,7 @@ interface BEInternalInformation {
     code: string
     message: string
     scope: string
+    type: string
 }
 
 export type { BEInternalInformation }

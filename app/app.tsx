@@ -16,7 +16,8 @@ function getRootElement(): RootElementResult {
     const notFoundError = new NotFoundError({
         code: "CS001",
         message: 'HTMLElement with id = "root" is not found in DOM',
-        scope: "app"
+        scope: "app",
+        type: "dom"
     })
 
     const rootElement = Maybe.of(rootElementOrNull)
