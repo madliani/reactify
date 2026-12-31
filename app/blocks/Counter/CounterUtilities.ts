@@ -1,6 +1,7 @@
 import { NotFoundError, ParsingError } from "@app/libraries/app-error"
 import { Maybe, Result } from "true-myth"
-import { err, ok } from "true-myth/result"
+import { err } from "true-myth/result"
+import { fromMaybe } from "true-myth/toolbelt"
 
 type SetCountToLS = (count: number) => void
 type ParseCount = (count: string) => number
@@ -33,12 +34,7 @@ const validateCount: ValidateCount = count => {
         type: "parsing"
     })
 
-    switch (validatedCount.variant) {
-        case "Just":
-            return ok(validatedCount.value)
-        case "Nothing":
-            return err(error)
-    }
+    return fromMaybe<string, ParsingError>(error)(validatedCount)
 }
 
 const findCountInLS: FindCountFromLS = () => {
@@ -51,12 +47,7 @@ const findCountInLS: FindCountFromLS = () => {
         type: "parsing"
     })
 
-    switch (count.variant) {
-        case "Just":
-            return ok(count.value)
-        case "Nothing":
-            return err(error)
-    }
+    return fromMaybe<string, NotFoundError>(error)(count)
 }
 
 const getCountFromLS: GetCountFromLS = () => {
