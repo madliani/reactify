@@ -7,11 +7,10 @@ function setCountToLS(count: number): void {
     localStorage.setItem("count", count.toString())
 }
 
-function parseCount(count: string): Result<number, ParsingError> {
+function parseCount(count: string): number {
     const RADIX = 10
-    const parsedCount = parseInt(count, RADIX)
 
-    return ok<number, ParsingError>(parsedCount)
+    return parseInt(count, RADIX)
 }
 
 function validateCount(count: number): Result<number, ParsingError> {
@@ -44,8 +43,11 @@ function getCountFromLS(): Result<number, NotFoundError | ParsingError> {
     const count = findCountInLS()
 
     switch (count.variant) {
-        case "Ok":
-            return parseCount(count.value).andThen(validateCount)
+        case "Ok": {
+            const parsedCount = parseCount(count.value)
+
+            return ok(parsedCount).andThen(validateCount)
+        }
         case "Err":
             return err(count.error)
     }
