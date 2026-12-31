@@ -1,5 +1,5 @@
 import { NotFoundError } from "@app/libraries/app-error"
-import type { DeepReadonly } from "@app/libraries/deep-readonly"
+import type DeepReadonly from "@app/libraries/deep-readonly"
 import logger from "@app/libraries/logger"
 import Router from "@app/router/Router"
 import { createRoot } from "react-dom/client"
