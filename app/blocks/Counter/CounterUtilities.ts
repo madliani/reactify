@@ -1,11 +1,12 @@
-import { ParsingError } from "@app/libraries/app-error"
+import { NotFoundError, ParsingError } from "@app/libraries/app-error"
 import { Maybe, Result } from "true-myth"
 import { err, ok } from "true-myth/result"
 
 type SetCountToLS = (count: number) => void
 type ParseCount = (count: string) => number
-type ValidateCount = (count: string) => Maybe<string>
-type GetCountFromLS = () => Result<number, ParsingError>
+type ValidateCount = (count: string) => Result<string, ParsingError>
+type FindCountFromLS = () => Result<string, NotFoundError>
+type GetCountFromLS = () => Result<number, NotFoundError | ParsingError>
 
 interface CounterUtilities {
     setCountToLS: SetCountToLS
@@ -23,17 +24,29 @@ const parseCount: ParseCount = count => {
 }
 
 const validateCount: ValidateCount = count => {
-    const validatedCount = Number.isNaN(count) ? null : count
+    const validatedCountOrNull = Number.isNaN(count) ? null : count
+    const validatedCount = Maybe.of(validatedCountOrNull)
+    const error = new ParsingError({
+        code: "CS003",
+        message: "Count isn't number",
+        scope: "counter",
+        type: "parsing"
+    })
 
-    return Maybe.of(validatedCount)
+    switch (validatedCount.variant) {
+        case "Just":
+            return ok(validatedCount.value)
+        case "Nothing":
+            return err(error)
+    }
 }
 
-const getCountFromLS: GetCountFromLS = () => {
-    const countFromLS = localStorage.getItem("count")
-    const count = Maybe.of(countFromLS).andThen(validateCount).map(parseCount)
-    const error = new ParsingError({
+const findCountInLS: FindCountFromLS = () => {
+    const countOrNull = localStorage.getItem("count")
+    const count = Maybe.of(countOrNull)
+    const error = new NotFoundError({
         code: "CS002",
-        message: "Count isn't found in localStorage or isn't number",
+        message: "Count isn't found in localStorage",
         scope: "counter",
         type: "parsing"
     })
@@ -43,6 +56,17 @@ const getCountFromLS: GetCountFromLS = () => {
             return ok(count.value)
         case "Nothing":
             return err(error)
+    }
+}
+
+const getCountFromLS: GetCountFromLS = () => {
+    const count = findCountInLS()
+
+    switch (count.variant) {
+        case "Ok":
+            return validateCount(count.value).map(parseCount)
+        case "Err":
+            return err(count.error)
     }
 }
 
