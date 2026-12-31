@@ -1,12 +1,14 @@
-export interface BEInternalInformation<Code = string, Scope = string> {
+interface BEInternalInformation<Code = string, Scope = string> {
     message: string
     code: Code
     scope: Scope
 }
 
-export interface BEExternalInformation {
+interface BEExternalInformation {
     message: string
 }
+
+export type { BEExternalInformation, BEInternalInformation }
 
 export default class BaseError extends Error {
     public readonly internal: BEInternalInformation
