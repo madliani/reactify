@@ -3,29 +3,18 @@ import { Maybe, Result } from "true-myth"
 import { err, ok } from "true-myth/result"
 import { fromMaybe } from "true-myth/toolbelt"
 
-type SetCountToLS = (count: number) => void
-type ParseCount = (count: string) => Result<number, ParsingError>
-type ValidateCount = (count: number) => Result<number, ParsingError>
-type FindCountFromLS = () => Result<string, NotFoundError>
-type GetCountFromLS = () => Result<number, NotFoundError | ParsingError>
-
-interface CounterUtilities {
-    setCountToLS: SetCountToLS
-    getCountFromLS: GetCountFromLS
-}
-
-const setCountToLS: SetCountToLS = (count: number) => {
+function setCountToLS(count: number): void {
     localStorage.setItem("count", count.toString())
 }
 
-const parseCount: ParseCount = count => {
+function parseCount(count: string): Result<number, ParsingError> {
     const RADIX = 10
     const parsedCount = parseInt(count, RADIX)
 
     return ok<number, ParsingError>(parsedCount)
 }
 
-const validateCount: ValidateCount = count => {
+function validateCount(count: number): Result<number, ParsingError> {
     const validatedCountOrNull = Number.isNaN(count) ? null : count
     const validatedCount = Maybe.of(validatedCountOrNull)
     const error = new ParsingError({
@@ -38,7 +27,7 @@ const validateCount: ValidateCount = count => {
     return fromMaybe<number, ParsingError>(error)(validatedCount)
 }
 
-const findCountInLS: FindCountFromLS = () => {
+function findCountInLS(): Result<string, NotFoundError> {
     const countOrNull = localStorage.getItem("count")
     const count = Maybe.of(countOrNull)
     const error = new NotFoundError({
@@ -51,7 +40,7 @@ const findCountInLS: FindCountFromLS = () => {
     return fromMaybe<string, NotFoundError>(error)(count)
 }
 
-const getCountFromLS: GetCountFromLS = () => {
+function getCountFromLS(): Result<number, NotFoundError | ParsingError> {
     const count = findCountInLS()
 
     switch (count.variant) {
@@ -62,9 +51,6 @@ const getCountFromLS: GetCountFromLS = () => {
     }
 }
 
-const counterUtilities: Readonly<CounterUtilities> = {
-    getCountFromLS,
-    setCountToLS
-}
+const counterUtilities = { getCountFromLS, setCountToLS } as const
 
 export default counterUtilities
