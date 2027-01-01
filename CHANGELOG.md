@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [8.5.2] - 2027-01-01
+
+### Fixed
+
+- The `Counter` block
+- The `Home` handler
+- The `Router`
+- The app`
+
 ## [8.5.1] - 2027-01-01
 
 ### Fixed
