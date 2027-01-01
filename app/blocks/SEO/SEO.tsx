@@ -12,15 +12,15 @@ interface Props {
 
 function SEO(props: Readonly<Props>): JSX.Element {
     const { description, pathname, title } = props
-    const { seoConfig, ogMetadataConfig, tcMetadataConfig } =
+    const { seoConfig, seoMetadataConfig, ogMetadataConfig, tcMetadataConfig } =
         makeConfigurations(pathname, title, description)
     const csp = cspTemplate(seoConfigurationJSON.csp)
 
     return (
         <Helmet prioritizeSeoTags>
-            <meta content={seoConfig.description} name="description" />
-            <meta content={seoConfig.themeColor} name="theme-color" />
-            {seoConfig.isIndexable ? (
+            <meta content={seoMetadataConfig.description} name="description" />
+            <meta content={seoMetadataConfig.themeColor} name="theme-color" />
+            {seoMetadataConfig.isIndexable ? (
                 <meta content="follow, index" name="robots" />
             ) : (
                 <meta content="nofollow, noindex" name="robots" />

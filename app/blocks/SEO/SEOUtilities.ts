@@ -3,12 +3,15 @@ import type { CSPRuleSet } from "@app/libraries/csp"
 
 interface SEOConfig {
     canonicalURL: string
+    title: string
+}
+
+interface SEOMetadataConfig {
     csp: CSPRuleSet
     description: string
     isIndexable: boolean
     siteURL: string
     themeColor: string
-    title: string
 }
 
 interface OGMetadataConfig {
@@ -31,6 +34,7 @@ interface TCMetadataConfig {
 
 interface MetadataConfigurations {
     seoConfig: SEOConfig
+    seoMetadataConfig: SEOMetadataConfig
     ogMetadataConfig: OGMetadataConfig
     tcMetadataConfig: TCMetadataConfig
 }
@@ -52,14 +56,21 @@ function titleTemplate(siteTitle: string, pageTitle: string): string {
 
 function makeSEOConfiguration(
     pathname: string,
-    title: string,
-    description: string | undefined
+    title: string
 ): Readonly<SEOConfig> {
     return {
         canonicalURL: canonicalURLTemplate(
             seoConfigurationJSON.site_url,
             pathname
         ),
+        title: titleTemplate(seoConfigurationJSON.title, title)
+    }
+}
+
+function makeSMConfiguration(
+    description: string | undefined
+): Readonly<SEOMetadataConfig> {
+    return {
         csp: seoConfigurationJSON.csp,
         description: descriptionTemplate(
             seoConfigurationJSON.description,
@@ -67,8 +78,7 @@ function makeSEOConfiguration(
         ),
         isIndexable: seoConfigurationJSON.is_indexable,
         siteURL: seoConfigurationJSON.site_url,
-        themeColor: seoConfigurationJSON.theme_color,
-        title: titleTemplate(seoConfigurationJSON.title, title)
+        themeColor: seoConfigurationJSON.theme_color
     }
 }
 
@@ -119,7 +129,8 @@ function makeConfigurations(
     title: string,
     description: string | undefined
 ): Readonly<MetadataConfigurations> {
-    const seoConfig = makeSEOConfiguration(pathname, title, description)
+    const seoConfig = makeSEOConfiguration(pathname, title)
+    const seoMetadataConfig = makeSMConfiguration(description)
     const ogMetadataConfig = makeOGMetadataConfiguration(
         pathname,
         title,
@@ -131,7 +142,7 @@ function makeConfigurations(
         description
     )
 
-    return { ogMetadataConfig, seoConfig, tcMetadataConfig }
+    return { ogMetadataConfig, seoConfig, seoMetadataConfig, tcMetadataConfig }
 }
 
 export {
