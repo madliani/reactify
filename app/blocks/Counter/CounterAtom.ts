@@ -15,7 +15,7 @@ type Store = PreinitializedWritableAtom<number>
 
 const DEFAULT_COUNT = 0
 
-const store = atom<number>(DEFAULT_COUNT) as Store
+const store: Store = atom<number>(DEFAULT_COUNT)
 
 function decrement(): void {
     store.set(store.get() - 1)
