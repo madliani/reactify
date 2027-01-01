@@ -1,4 +1,4 @@
-import SEOConfig from "@app/blocks/SEO/SEO.config.json"
+import seoConfigurationJSON from "@app/blocks/SEO/SEO.config.json"
 import type DeepReadonly from "@app/libraries/deep-readonly"
 import type { JSX } from "react"
 import { Helmet } from "react-helmet-async"
@@ -12,6 +12,15 @@ interface CSPRuleSet {
 interface Props {
     description?: string | undefined
     pathname: string
+    title: string
+}
+
+interface SEOConfig {
+    csp: CSPRuleSet
+    description: string
+    isIndexable: boolean
+    siteURL: string
+    themeColor: string
     title: string
 }
 
@@ -59,35 +68,41 @@ function cspTemplate(csp: DeepReadonly<CSPRuleSet>): string {
     return Object.entries(csp).map(formatCSP).join("; ")
 }
 
+const seoConfig: Readonly<SEOConfig> = {
+    csp: seoConfigurationJSON.csp,
+    description: seoConfigurationJSON.description,
+    isIndexable: seoConfigurationJSON.is_indexable,
+    siteURL: seoConfigurationJSON.site_url,
+    themeColor: seoConfigurationJSON.theme_color,
+    title: seoConfigurationJSON.title
+}
+
 const ogMetadataConfig: Readonly<OGMetadataConfig> = {
-    imagePath: SEOConfig.open_graph.image_path,
-    locale: SEOConfig.open_graph.locale,
-    siteName: SEOConfig.open_graph.site_name,
-    type: SEOConfig.open_graph.type
+    imagePath: seoConfigurationJSON.open_graph.image_path,
+    locale: seoConfigurationJSON.open_graph.locale,
+    siteName: seoConfigurationJSON.open_graph.site_name,
+    type: seoConfigurationJSON.open_graph.type
 }
 
 const tcMetadataConfig: Readonly<TCMetadataConfig> = {
-    card: SEOConfig.twitter_card.card,
-    imagePath: SEOConfig.twitter_card.image_path
+    card: seoConfigurationJSON.twitter_card.card,
+    imagePath: seoConfigurationJSON.twitter_card.image_path
 }
 
 function SEO(props: Readonly<Props>): JSX.Element {
-    const canonicalURL = canonicalURLTemplate(
-        SEOConfig.site_url,
-        props.pathname
-    )
-    const csp = cspTemplate(SEOConfig.csp)
+    const canonicalURL = canonicalURLTemplate(seoConfig.siteURL, props.pathname)
+    const csp = cspTemplate(seoConfigurationJSON.csp)
     const description = descriptionTemplate(
-        SEOConfig.description,
+        seoConfig.description,
         props.description
     )
-    const title = titleTemplate(SEOConfig.title, props.title)
+    const title = titleTemplate(seoConfig.title, props.title)
 
     return (
         <Helmet prioritizeSeoTags>
             <meta content={description} name="description" />
-            <meta content={SEOConfig.theme_color} name="theme-color" />
-            {SEOConfig.is_indexable ? (
+            <meta content={seoConfig.themeColor} name="theme-color" />
+            {seoConfig.isIndexable ? (
                 <meta content="follow, index" name="robots" />
             ) : (
                 <meta content="nofollow, noindex" name="robots" />
@@ -114,7 +129,7 @@ function SEO(props: Readonly<Props>): JSX.Element {
 
             <link href={canonicalURL} rel="canonical" />
 
-            <title>{SEOConfig.title}</title>
+            <title>{seoConfigurationJSON.title}</title>
         </Helmet>
     )
 }
