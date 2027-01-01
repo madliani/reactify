@@ -3,18 +3,13 @@ import CounterUtilities from "@app/blocks/Counter/CounterUtilities"
 import { useStore } from "@nanostores/react"
 import { useEffect } from "react"
 
-type DecrementCount = () => void
-type IncrementCount = () => void
-type ResetCount = () => void
-type UpdateCount = (count: number) => void
-
 interface UseResult {
     count: number
-    decrementCount: DecrementCount
-    incrementCount: IncrementCount
+    decrementCount: typeof decrementCount
+    incrementCount: typeof incrementCount
     isCountZero: boolean
-    resetCount: ResetCount
-    updateCount: UpdateCount
+    resetCount: typeof resetCount
+    updateCount: typeof updateCount
 }
 
 function decrementCount(): void {
