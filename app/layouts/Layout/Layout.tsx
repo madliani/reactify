@@ -1,4 +1,4 @@
-import type { DeepReadonly } from "@app/libraries/deep-readonly"
+import type DeepReadonly from "@app/libraries/deep-readonly"
 import type { ReactNode } from "react"
 
 interface Props {
