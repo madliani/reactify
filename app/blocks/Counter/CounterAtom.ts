@@ -1,6 +1,6 @@
 import { atom, type PreinitializedWritableAtom } from "nanostores"
 
-export interface CounterAtom {
+interface CounterAtom {
     decrement: Decrement
     increment: Increment
     reset: Reset
@@ -35,5 +35,7 @@ const counterAtom: Readonly<CounterAtom> = {
     reset,
     store
 }
+
+export type { CounterAtom }
 
 export default counterAtom
