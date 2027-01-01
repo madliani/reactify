@@ -1,7 +1,6 @@
 import { atom } from "nanostores"
 
 const DEFAULT_COUNT = 0
-
 const store = atom<number>(DEFAULT_COUNT)
 
 function decrement(): void {
