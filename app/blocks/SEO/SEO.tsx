@@ -56,7 +56,7 @@ function SEO(props: Readonly<Props>): JSX.Element {
 
             <link href={seoConfig.canonicalURL} rel="canonical" />
 
-            <title>{seoConfigurationJSON.title}</title>
+            <title>{seoConfig.title}</title>
         </Helmet>
     )
 }
