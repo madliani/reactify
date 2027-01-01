@@ -1,7 +1,7 @@
 import { atom } from "nanostores"
 
-const DEFAULT_COUNT = 0
-const store = atom<number>(DEFAULT_COUNT)
+const INITIAL_COUNT = 0
+const store = atom<number>(INITIAL_COUNT)
 
 function decrement(): void {
     store.set(store.get() - 1)
@@ -12,7 +12,7 @@ function increment(): void {
 }
 
 function reset(): void {
-    store.set(DEFAULT_COUNT)
+    store.set(INITIAL_COUNT)
 }
 
 const counterAtom = { decrement, increment, reset, store } as const
