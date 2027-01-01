@@ -17,15 +17,15 @@ const DEFAULT_COUNT = 0
 
 const store = atom<number>(DEFAULT_COUNT) as Store
 
-const decrement: Decrement = () => {
+function decrement(): void {
     store.set(store.get() - 1)
 }
 
-const increment: Increment = () => {
+function increment(): void {
     store.set(store.get() + 1)
 }
 
-const reset: Reset = () => {
+function reset(): void {
     store.set(DEFAULT_COUNT)
 }
 
