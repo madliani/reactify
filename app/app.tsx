@@ -4,7 +4,7 @@ import logger from "@app/libraries/logger"
 import Router from "@app/router/Router"
 import { createRoot } from "react-dom/client"
 import { Maybe, Result } from "true-myth"
-import { err, ok } from "true-myth/result"
+import { fromMaybe } from "true-myth/toolbelt"
 
 type ReadonlyHTMLElement = DeepReadonly<HTMLElement>
 type RootElementResult = Result<ReadonlyHTMLElement, NotFoundError>
@@ -22,14 +22,9 @@ function getRootElement(): RootElementResult {
 
     const rootElement = Maybe.of(rootElementOrNull)
 
-    switch (rootElement.variant) {
-        case "Just": {
-            return ok(rootElement.value)
-        }
-        case "Nothing": {
-            return err(notFoundError)
-        }
-    }
+    return fromMaybe<ReadonlyHTMLElement, NotFoundError>(notFoundError)(
+        rootElement
+    )
 }
 
 function render(rootElement: ReadonlyHTMLElement): void {
