@@ -1,13 +1,13 @@
 import seoConfigurationJSON from "@app/blocks/SEO/SEO.config.json"
 import {
     canonicalURLTemplate,
-    cspTemplate,
     descriptionTemplate,
     ogMetadataConfig,
     seoConfig,
     tcMetadataConfig,
     titleTemplate
 } from "@app/blocks/SEO/SEOUtilities"
+import { cspTemplate } from "@app/libraries/csp"
 import type { JSX } from "react"
 import { Helmet } from "react-helmet-async"
 
