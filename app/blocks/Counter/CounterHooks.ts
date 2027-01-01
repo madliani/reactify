@@ -8,9 +8,6 @@ type IncrementCount = () => void
 type ResetCount = () => void
 type UpdateCount = (count: number) => void
 
-type UseCount = () => UseResult
-type UseOnMount = () => void
-
 interface UseResult {
     count: number
     decrementCount: DecrementCount
@@ -18,11 +15,6 @@ interface UseResult {
     isCountZero: boolean
     resetCount: ResetCount
     updateCount: UpdateCount
-}
-
-interface CounterHooks {
-    useCount: UseCount
-    useOnMount: UseOnMount
 }
 
 function decrementCount(): void {
@@ -71,7 +63,7 @@ function useOnMount(): void {
     useEffect(onMountEffect, [])
 }
 
-const counterHooks: Readonly<CounterHooks> = { useCount, useOnMount }
+const counterHooks = { useCount, useOnMount } as const
 
 export type { UseResult }
 
