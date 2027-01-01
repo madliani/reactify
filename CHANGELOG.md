@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [8.5.0] - 2027-01-01
+
+### Added
+
+- The `AppError` library to `app/libraries/`
+
+### Fixed
+
+- The `Counter` block
+- The `DeepReadonly` library
+- The `Logger` library
+- The `SEO` block
+- The app
+- The configuration files of the project
+- The tests for `Counter`
+
+### Changed
+
+- The `NotFoundError` library was merged into the `AppError` directory
+
 ## [8.4.0] - 2026-12-26
 
 ### Fixed
