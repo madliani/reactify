@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [8.5.1] - 2027-01-01
+
+### Fixed
+
+- The `Layout`
+- The `Logger` library
+- The `Template`
+- The app`
+
 ## [8.5.0] - 2027-01-01
 
 ### Added
