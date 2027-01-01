@@ -16,7 +16,7 @@ function validateCount(count: number): Result<number, ParsingError> {
     const validatedCountOrNull = Number.isNaN(count) ? null : count
     const validatedCount = Maybe.of(validatedCountOrNull)
     const error = new ParsingError({
-        code: "CS003",
+        code: "RE003",
         message: "Count isn't number",
         scope: "counter",
         type: "parsing"
@@ -29,7 +29,7 @@ function findCountInLS(): Result<string, NotFoundError> {
     const countOrNull = localStorage.getItem("count")
     const count = Maybe.of(countOrNull)
     const error = new NotFoundError({
-        code: "CS002",
+        code: "RE002",
         message: "Count isn't found in localStorage",
         scope: "counter",
         type: "parsing"
