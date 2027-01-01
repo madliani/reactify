@@ -1,12 +1,5 @@
 import seoConfigurationJSON from "@app/blocks/SEO/SEO.config.json"
-import {
-    canonicalURLTemplate,
-    descriptionTemplate,
-    ogMetadataConfig,
-    seoConfig,
-    tcMetadataConfig,
-    titleTemplate
-} from "@app/blocks/SEO/SEOUtilities"
+import { makeConfigurations } from "@app/blocks/SEO/SEOUtilities"
 import { cspTemplate } from "@app/libraries/csp"
 import type { JSX } from "react"
 import { Helmet } from "react-helmet-async"
@@ -18,17 +11,14 @@ interface Props {
 }
 
 function SEO(props: Readonly<Props>): JSX.Element {
-    const canonicalURL = canonicalURLTemplate(seoConfig.siteURL, props.pathname)
+    const { description, pathname, title } = props
+    const { seoConfig, ogMetadataConfig, tcMetadataConfig } =
+        makeConfigurations(pathname, title, description)
     const csp = cspTemplate(seoConfigurationJSON.csp)
-    const description = descriptionTemplate(
-        seoConfig.description,
-        props.description
-    )
-    const title = titleTemplate(seoConfig.title, props.title)
 
     return (
         <Helmet prioritizeSeoTags>
-            <meta content={description} name="description" />
+            <meta content={seoConfig.description} name="description" />
             <meta content={seoConfig.themeColor} name="theme-color" />
             {seoConfig.isIndexable ? (
                 <meta content="follow, index" name="robots" />
@@ -38,24 +28,33 @@ function SEO(props: Readonly<Props>): JSX.Element {
 
             <meta content={csp} httpEquiv="content-security-policy" />
 
-            <meta content={description} property="og:description" />
+            <meta
+                content={ogMetadataConfig.description}
+                property="og:description"
+            />
             <meta content={ogMetadataConfig.imagePath} property="og:image" />
             <meta content={ogMetadataConfig.locale} property="og:locale" />
             <meta content={ogMetadataConfig.siteName} property="og:site_name" />
-            <meta content={title} property="og:title" />
+            <meta content={ogMetadataConfig.title} property="og:title" />
             <meta content={ogMetadataConfig.type} property="og:type" />
-            <meta content={canonicalURL} property="og:url" />
+            <meta content={ogMetadataConfig.canonicalURL} property="og:url" />
 
             <meta content={tcMetadataConfig.card} property="twitter:card" />
-            <meta content={description} property="twitter:description" />
+            <meta
+                content={tcMetadataConfig.description}
+                property="twitter:description"
+            />
             <meta
                 content={tcMetadataConfig.imagePath}
                 property="twitter:image"
             />
-            <meta content={title} property="twitter:title" />
-            <meta content={canonicalURL} property="twitter:url" />
+            <meta content={tcMetadataConfig.title} property="twitter:title" />
+            <meta
+                content={tcMetadataConfig.canonicalURL}
+                property="twitter:url"
+            />
 
-            <link href={canonicalURL} rel="canonical" />
+            <link href={seoConfig.canonicalURL} rel="canonical" />
 
             <title>{seoConfigurationJSON.title}</title>
         </Helmet>

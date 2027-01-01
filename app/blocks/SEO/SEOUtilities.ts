@@ -2,6 +2,7 @@ import seoConfigurationJSON from "@app/blocks/SEO/SEO.config.json"
 import type { CSPRuleSet } from "@app/libraries/csp"
 
 interface SEOConfig {
+    canonicalURL: string
     csp: CSPRuleSet
     description: string
     isIndexable: boolean
@@ -11,36 +12,27 @@ interface SEOConfig {
 }
 
 interface OGMetadataConfig {
+    canonicalURL: string
+    description: string
     imagePath: string
     locale: string
     siteName: string
+    title: string
     type: string
 }
 
 interface TCMetadataConfig {
+    canonicalURL: string
     card: string
+    description: string
     imagePath: string
+    title: string
 }
 
-const seoConfig: Readonly<SEOConfig> = {
-    csp: seoConfigurationJSON.csp,
-    description: seoConfigurationJSON.description,
-    isIndexable: seoConfigurationJSON.is_indexable,
-    siteURL: seoConfigurationJSON.site_url,
-    themeColor: seoConfigurationJSON.theme_color,
-    title: seoConfigurationJSON.title
-}
-
-const ogMetadataConfig: Readonly<OGMetadataConfig> = {
-    imagePath: seoConfigurationJSON.open_graph.image_path,
-    locale: seoConfigurationJSON.open_graph.locale,
-    siteName: seoConfigurationJSON.open_graph.site_name,
-    type: seoConfigurationJSON.open_graph.type
-}
-
-const tcMetadataConfig: Readonly<TCMetadataConfig> = {
-    card: seoConfigurationJSON.twitter_card.card,
-    imagePath: seoConfigurationJSON.twitter_card.image_path
+interface MetadataConfigurations {
+    seoConfig: SEOConfig
+    ogMetadataConfig: OGMetadataConfig
+    tcMetadataConfig: TCMetadataConfig
 }
 
 function canonicalURLTemplate(siteURL: string, pathname: string): string {
@@ -58,11 +50,96 @@ function titleTemplate(siteTitle: string, pageTitle: string): string {
     return pageTitle ? `${pageTitle} | ${siteTitle}` : siteTitle
 }
 
+function makeSEOConfiguration(
+    pathname: string,
+    title: string,
+    description: string | undefined
+): Readonly<SEOConfig> {
+    return {
+        canonicalURL: canonicalURLTemplate(
+            seoConfigurationJSON.site_url,
+            pathname
+        ),
+        csp: seoConfigurationJSON.csp,
+        description: descriptionTemplate(
+            seoConfigurationJSON.description,
+            description
+        ),
+        isIndexable: seoConfigurationJSON.is_indexable,
+        siteURL: seoConfigurationJSON.site_url,
+        themeColor: seoConfigurationJSON.theme_color,
+        title: titleTemplate(seoConfigurationJSON.title, title)
+    }
+}
+
+function makeOGMetadataConfiguration(
+    pathname: string,
+    title: string,
+    description: string | undefined
+): Readonly<OGMetadataConfig> {
+    return {
+        canonicalURL: canonicalURLTemplate(
+            seoConfigurationJSON.site_url,
+            pathname
+        ),
+        description: descriptionTemplate(
+            seoConfigurationJSON.description,
+            description
+        ),
+        imagePath: seoConfigurationJSON.open_graph.image_path,
+        locale: seoConfigurationJSON.open_graph.locale,
+        siteName: seoConfigurationJSON.open_graph.site_name,
+        title: titleTemplate(seoConfigurationJSON.title, title),
+        type: seoConfigurationJSON.open_graph.type
+    }
+}
+
+function makeTCMetadataConfiguration(
+    pathname: string,
+    title: string,
+    description: string | undefined
+): Readonly<TCMetadataConfig> {
+    return {
+        canonicalURL: canonicalURLTemplate(
+            seoConfigurationJSON.site_url,
+            pathname
+        ),
+        card: seoConfigurationJSON.twitter_card.card,
+        description: descriptionTemplate(
+            seoConfigurationJSON.description,
+            description
+        ),
+        imagePath: seoConfigurationJSON.twitter_card.image_path,
+        title: titleTemplate(seoConfigurationJSON.title, title)
+    }
+}
+
+function makeConfigurations(
+    pathname: string,
+    title: string,
+    description: string | undefined
+): Readonly<MetadataConfigurations> {
+    const seoConfig = makeSEOConfiguration(pathname, title, description)
+    const ogMetadataConfig = makeOGMetadataConfiguration(
+        pathname,
+        title,
+        description
+    )
+    const tcMetadataConfig = makeTCMetadataConfiguration(
+        pathname,
+        title,
+        description
+    )
+
+    return { ogMetadataConfig, seoConfig, tcMetadataConfig }
+}
+
 export {
     canonicalURLTemplate,
     descriptionTemplate,
-    ogMetadataConfig,
-    seoConfig,
-    tcMetadataConfig,
+    makeConfigurations,
+    makeOGMetadataConfiguration,
+    makeSEOConfiguration,
+    makeTCMetadataConfiguration,
     titleTemplate
 }
