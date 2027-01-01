@@ -11,7 +11,7 @@ type UpdateCount = (count: number) => void
 type UseCount = () => UseResult
 type UseOnMount = () => void
 
-export interface UseResult {
+interface UseResult {
     count: number
     decrementCount: DecrementCount
     incrementCount: IncrementCount
@@ -72,5 +72,7 @@ const useOnMount: UseOnMount = () => {
 }
 
 const counterHooks: Readonly<CounterHooks> = { useCount, useOnMount }
+
+export type { UseResult }
 
 export default counterHooks
