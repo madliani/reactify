@@ -14,7 +14,7 @@ function getRootElement(): RootElementResult {
         "root"
     ) as ReadonlyHTMLElement | null
     const notFoundError = new NotFoundError({
-        code: "CS001",
+        code: "RE001",
         message: 'HTMLElement with id = "root" is not found in DOM',
         scope: "app",
         type: "dom"
