@@ -1,7 +1,5 @@
 import { defineConfig } from "oxlint"
 
-const ignorePatterns = [".vitest/", "coverage/", "dist/", "node_modules/"]
-
 export default defineConfig({
     categories: {
         correctness: "error",
@@ -10,7 +8,7 @@ export default defineConfig({
         restriction: "error"
     },
     env: { browser: true, builtin: true },
-    ignorePatterns,
+    ignorePatterns: [".vitest/", "coverage/", "dist/", "node_modules/"],
     options: { typeAware: true },
     plugins: [
         "eslint",
