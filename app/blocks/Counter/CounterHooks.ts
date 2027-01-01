@@ -1,7 +1,7 @@
 import CounterAtom from "@app/blocks/Counter/CounterAtom"
 import CounterUtilities from "@app/blocks/Counter/CounterUtilities"
 import { useStore } from "@nanostores/react"
-import { type EffectCallback, useEffect } from "react"
+import { useEffect } from "react"
 
 type DecrementCount = () => void
 type IncrementCount = () => void
@@ -25,27 +25,27 @@ interface CounterHooks {
     useOnMount: UseOnMount
 }
 
-const decrementCount: DecrementCount = () => {
+function decrementCount(): void {
     CounterAtom.decrement()
     CounterUtilities.setCountToLS(CounterAtom.store.get())
 }
 
-const incrementCount: IncrementCount = () => {
+function incrementCount(): void {
     CounterAtom.increment()
     CounterUtilities.setCountToLS(CounterAtom.store.get())
 }
 
-const resetCount: ResetCount = () => {
+function resetCount(): void {
     CounterAtom.reset()
     CounterUtilities.setCountToLS(CounterAtom.store.get())
 }
 
-const updateCount: UpdateCount = (count: number) => {
+function updateCount(count: number): void {
     CounterAtom.store.set(count)
     CounterUtilities.setCountToLS(CounterAtom.store.get())
 }
 
-const onMountEffect: EffectCallback = () => {
+function onMountEffect(): void {
     const count = CounterUtilities.getCountFromLS()
 
     if (count.isOk) {
@@ -53,7 +53,7 @@ const onMountEffect: EffectCallback = () => {
     }
 }
 
-const useCount: UseCount = () => {
+function useCount(): UseResult {
     const count = useStore(CounterAtom.store)
     const isCountZero = count === 0
 
@@ -67,7 +67,7 @@ const useCount: UseCount = () => {
     }
 }
 
-const useOnMount: UseOnMount = () => {
+function useOnMount(): void {
     useEffect(onMountEffect, [])
 }
 
