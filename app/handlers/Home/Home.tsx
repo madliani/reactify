@@ -1,7 +1,7 @@
 import Counter from "@app/blocks/Counter/Counter"
 
 import "@app/handlers/Home/Home.tw.css"
-import Template from "@app/templates/Template/Template"
+import Template from "@app/templates/Template"
 import type { JSX } from "react/jsx-runtime"
 
 function Home(): JSX.Element {
