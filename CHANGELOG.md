@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [8.5.4] - 2027-01-01
+
+### Added
+
+- The `CSP` library to `app/libraries/`
+
+### Fixed
+
+- The `SEO` block
+
 ## [8.5.3] - 2027-01-01
 
 ### Changed
