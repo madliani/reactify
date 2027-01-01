@@ -1,13 +1,15 @@
 import Home from "@app/handlers/Home/Home"
-import type { FunctionComponent } from "react"
+import type { JSX } from "react"
 import { BrowserRouter, Route, Routes } from "react-router"
 
-const Router: FunctionComponent = () => (
-    <BrowserRouter>
-        <Routes>
-            <Route index element={<Home />} />
-        </Routes>
-    </BrowserRouter>
-)
+function Router(): JSX.Element {
+    return (
+        <BrowserRouter>
+            <Routes>
+                <Route index element={<Home />} />
+            </Routes>
+        </BrowserRouter>
+    )
+}
 
 export default Router
