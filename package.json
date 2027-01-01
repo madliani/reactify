@@ -41,7 +41,7 @@
         "test:ui": "vitest watch --ui"
     },
     "dependencies": {
-        "@fontsource-variable/playfair-display": "5.3.1",
+        "@fontsource-variable/playfair-display": "6.0.2",
         "@fortawesome/fontawesome-free": "7.3.1",
         "@fortawesome/free-brands-svg-icons": "7.3.1",
         "@fortawesome/free-regular-svg-icons": "7.3.1",
