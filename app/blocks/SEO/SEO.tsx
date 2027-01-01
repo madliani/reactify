@@ -1,5 +1,5 @@
 import SEOConfig from "@app/blocks/SEO/SEO.config.json"
-import type { DeepReadonly } from "@app/libraries/deep-readonly"
+import type DeepReadonly from "@app/libraries/deep-readonly"
 import type { JSX } from "react"
 import { Helmet } from "react-helmet-async"
 
