@@ -1,5 +1,5 @@
 import Layout from "@app/layouts/Layout/Layout"
-import type { DeepReadonly } from "@app/libraries/deep-readonly"
+import type DeepReadonly from "@app/libraries/deep-readonly"
 import type { JSX, ReactNode } from "react"
 
 interface Props {
