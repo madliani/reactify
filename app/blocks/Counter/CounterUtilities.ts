@@ -1,6 +1,5 @@
 import { NotFoundError, ParsingError } from "@app/libraries/app-error"
 import { Maybe, Result } from "true-myth"
-import { err, ok } from "true-myth/result"
 import { fromMaybe } from "true-myth/toolbelt"
 
 function setCountToLS(count: number): void {
@@ -40,17 +39,7 @@ function findCountInLS(): Result<string, NotFoundError> {
 }
 
 function getCountFromLS(): Result<number, NotFoundError | ParsingError> {
-    const count = findCountInLS()
-
-    switch (count.variant) {
-        case "Ok": {
-            const parsedCount = parseCount(count.value)
-
-            return ok(parsedCount).andThen(validateCount)
-        }
-        case "Err":
-            return err(count.error)
-    }
+    return findCountInLS().map(parseCount).andThen(validateCount)
 }
 
 const counterUtilities = { getCountFromLS, setCountToLS } as const
