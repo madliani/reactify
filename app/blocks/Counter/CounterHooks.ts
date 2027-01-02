@@ -14,18 +14,24 @@ interface UseResult {
 }
 
 function decrementCount(): void {
+    const { count } = CounterAtom.store.get()
+
     CounterAtom.decrement()
-    counterLocalStorage.set(CounterAtom.store.get().count)
+    counterLocalStorage.set(count)
 }
 
 function incrementCount(): void {
+    const { count } = CounterAtom.store.get()
+
     CounterAtom.increment()
-    counterLocalStorage.set(CounterAtom.store.get().count)
+    counterLocalStorage.set(count)
 }
 
 function resetCount(): void {
+    const { count } = CounterAtom.store.get()
+
     CounterAtom.reset()
-    counterLocalStorage.set(CounterAtom.store.get().count)
+    counterLocalStorage.set(count)
 }
 
 function onMountEffect(): void {
