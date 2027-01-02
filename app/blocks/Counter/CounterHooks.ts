@@ -1,9 +1,9 @@
 import CounterAtom from "@app/blocks/Counter/CounterAtom"
-import CounterLS from "@app/blocks/Counter/CounterLS"
+import CounterLocalStorage from "@app/blocks/Counter/CounterLocalStorage"
 import { useStore } from "@nanostores/react"
 import { useEffect } from "react"
 
-const counterLS = new CounterLS()
+const counterLocalStorage = new CounterLocalStorage()
 
 interface UseResult {
     count: number
@@ -16,26 +16,26 @@ interface UseResult {
 
 function decrementCount(): void {
     CounterAtom.decrement()
-    counterLS.set(CounterAtom.store.get().count)
+    counterLocalStorage.set(CounterAtom.store.get().count)
 }
 
 function incrementCount(): void {
     CounterAtom.increment()
-    counterLS.set(CounterAtom.store.get().count)
+    counterLocalStorage.set(CounterAtom.store.get().count)
 }
 
 function resetCount(): void {
     CounterAtom.reset()
-    counterLS.set(CounterAtom.store.get().count)
+    counterLocalStorage.set(CounterAtom.store.get().count)
 }
 
 function updateCount(count: number): void {
     CounterAtom.store.set({ count })
-    counterLS.set(CounterAtom.store.get().count)
+    counterLocalStorage.set(CounterAtom.store.get().count)
 }
 
 function onMountEffect(): void {
-    const count = counterLS.get()
+    const count = counterLocalStorage.get()
 
     if (count.isOk) {
         CounterAtom.store.set({ count: count.value })
