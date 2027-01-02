@@ -22,7 +22,7 @@ function validate(count: number): Result<number, ParsingError> {
     return fromMaybe<number, ParsingError>(error)(validatedCount)
 }
 
-export default class countLS {
+export default class CountLS {
     public readonly safeLS = new SafeLS("count")
 
     public set(count: number): void {
