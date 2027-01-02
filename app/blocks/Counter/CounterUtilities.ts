@@ -1,9 +1,12 @@
 import { NotFoundError, ParsingError } from "@app/libraries/app-error"
+import SafeLS from "@app/libraries/safe-csp"
 import { Maybe, Result } from "true-myth"
 import { fromMaybe } from "true-myth/toolbelt"
 
+const safeLS = new SafeLS("count")
+
 function setCountToLS(count: number): void {
-    localStorage.setItem("count", count.toString())
+    safeLS.set(count)
 }
 
 function parseCount(count: string): number {
@@ -26,8 +29,7 @@ function validateCount(count: number): Result<number, ParsingError> {
 }
 
 function findCountInLS(): Result<string, NotFoundError> {
-    const countOrNull = localStorage.getItem("count")
-    const count = Maybe.of(countOrNull)
+    const count = safeLS.get()
     const error = new NotFoundError({
         code: "RE002",
         message: "Count isn't found in localStorage",
