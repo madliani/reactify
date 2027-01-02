@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [8.5.6] - 2027-01-02
+
+### Fixed
+
+- The `Counter` block
+- The `Layout`
+
 ## [8.5.5] - 2027-01-02
 
 ### Added
