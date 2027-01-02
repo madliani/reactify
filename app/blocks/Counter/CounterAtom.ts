@@ -9,11 +9,15 @@ const INITIAL_COUNTER: Readonly<CounterAtom> = { count: 0 }
 const store = atom<CounterAtom>(INITIAL_COUNTER)
 
 function decrement(): void {
-    store.set({ count: store.get().count - 1 })
+    const { count } = store.get()
+
+    store.set({ count: count - 1 })
 }
 
 function increment(): void {
-    store.set({ count: store.get().count + 1 })
+    const { count } = store.get()
+
+    store.set({ count: count + 1 })
 }
 
 function reset(): void {
