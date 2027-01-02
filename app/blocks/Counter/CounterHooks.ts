@@ -1,7 +1,9 @@
 import CounterAtom from "@app/blocks/Counter/CounterAtom"
-import CounterUtilities from "@app/blocks/Counter/CounterUtilities"
+import CountLS from "@app/blocks/Counter/CountLS"
 import { useStore } from "@nanostores/react"
 import { useEffect } from "react"
+
+const countLS = new CountLS()
 
 interface UseResult {
     count: number
@@ -14,26 +16,26 @@ interface UseResult {
 
 function decrementCount(): void {
     CounterAtom.decrement()
-    CounterUtilities.setCountToLS(CounterAtom.store.get())
+    countLS.set(CounterAtom.store.get())
 }
 
 function incrementCount(): void {
     CounterAtom.increment()
-    CounterUtilities.setCountToLS(CounterAtom.store.get())
+    countLS.set(CounterAtom.store.get())
 }
 
 function resetCount(): void {
     CounterAtom.reset()
-    CounterUtilities.setCountToLS(CounterAtom.store.get())
+    countLS.set(CounterAtom.store.get())
 }
 
 function updateCount(count: number): void {
     CounterAtom.store.set(count)
-    CounterUtilities.setCountToLS(CounterAtom.store.get())
+    countLS.set(CounterAtom.store.get())
 }
 
 function onMountEffect(): void {
-    const count = CounterUtilities.getCountFromLS()
+    const count = countLS.get()
 
     if (count.isOk) {
         CounterAtom.store.set(count.value)
