@@ -1,18 +1,23 @@
 import { atom } from "nanostores"
 
-const INITIAL_COUNT = 0
-const store = atom<number>(INITIAL_COUNT)
+interface CounterAtom {
+    count: number
+}
+
+const INITIAL_COUNTER: Readonly<CounterAtom> = { count: 0 }
+
+const store = atom<CounterAtom>(INITIAL_COUNTER)
 
 function decrement(): void {
-    store.set(store.get() - 1)
+    store.set({ count: store.get().count - 1 })
 }
 
 function increment(): void {
-    store.set(store.get() + 1)
+    store.set({ count: store.get().count + 1 })
 }
 
 function reset(): void {
-    store.set(INITIAL_COUNT)
+    store.set(INITIAL_COUNTER)
 }
 
 const counterAtom = { decrement, increment, reset, store } as const

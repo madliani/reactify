@@ -16,38 +16,38 @@ interface UseResult {
 
 function decrementCount(): void {
     CounterAtom.decrement()
-    counterLS.set(CounterAtom.store.get())
+    counterLS.set(CounterAtom.store.get().count)
 }
 
 function incrementCount(): void {
     CounterAtom.increment()
-    counterLS.set(CounterAtom.store.get())
+    counterLS.set(CounterAtom.store.get().count)
 }
 
 function resetCount(): void {
     CounterAtom.reset()
-    counterLS.set(CounterAtom.store.get())
+    counterLS.set(CounterAtom.store.get().count)
 }
 
 function updateCount(count: number): void {
-    CounterAtom.store.set(count)
-    counterLS.set(CounterAtom.store.get())
+    CounterAtom.store.set({ count })
+    counterLS.set(CounterAtom.store.get().count)
 }
 
 function onMountEffect(): void {
     const count = counterLS.get()
 
     if (count.isOk) {
-        CounterAtom.store.set(count.value)
+        CounterAtom.store.set({ count: count.value })
     }
 }
 
 function useCount(): UseResult {
-    const count = useStore(CounterAtom.store)
-    const isCountZero = count === 0
+    const counter = useStore(CounterAtom.store)
+    const isCountZero = counter.count === 0
 
     return {
-        count,
+        count: counter.count,
         decrementCount,
         incrementCount,
         isCountZero,
