@@ -3,8 +3,6 @@ import CounterLocalStorage from "@app/blocks/Counter/CounterLocalStorage"
 import { useStore } from "@nanostores/react"
 import { useEffect } from "react"
 
-const counterLocalStorage = new CounterLocalStorage()
-
 interface UseResult {
     count: number
     decrementCount: typeof decrementCount
@@ -17,25 +15,25 @@ function decrementCount(): void {
     const { count } = CounterAtom.store.get()
 
     CounterAtom.decrement()
-    counterLocalStorage.set(count)
+    CounterLocalStorage.set(count)
 }
 
 function incrementCount(): void {
     const { count } = CounterAtom.store.get()
 
     CounterAtom.increment()
-    counterLocalStorage.set(count)
+    CounterLocalStorage.set(count)
 }
 
 function resetCount(): void {
     const { count } = CounterAtom.store.get()
 
     CounterAtom.reset()
-    counterLocalStorage.set(count)
+    CounterLocalStorage.set(count)
 }
 
 function onMountEffect(): void {
-    const count = counterLocalStorage.get()
+    const count = CounterLocalStorage.get()
 
     if (count.isOk) {
         CounterAtom.store.set({ count: count.value })

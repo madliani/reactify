@@ -22,7 +22,7 @@ function validate(count: number): Result<number, ParsingError> {
     return fromMaybe<number, ParsingError>(error)(validatedCount)
 }
 
-export default class CounterLocalStorage {
+class CounterLocalStorage {
     public readonly safeLS = new SafeLS("counter")
 
     public set(count: number): void {
@@ -45,3 +45,7 @@ export default class CounterLocalStorage {
         return this.find().map(parse).andThen(validate)
     }
 }
+
+const counterLocalStorage = new CounterLocalStorage()
+
+export default counterLocalStorage
