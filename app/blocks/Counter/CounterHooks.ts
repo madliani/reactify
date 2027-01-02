@@ -11,7 +11,6 @@ interface UseResult {
     incrementCount: typeof incrementCount
     isCountZero: boolean
     resetCount: typeof resetCount
-    updateCount: typeof updateCount
 }
 
 function decrementCount(): void {
@@ -26,11 +25,6 @@ function incrementCount(): void {
 
 function resetCount(): void {
     CounterAtom.reset()
-    counterLocalStorage.set(CounterAtom.store.get().count)
-}
-
-function updateCount(count: number): void {
-    CounterAtom.store.set({ count })
     counterLocalStorage.set(CounterAtom.store.get().count)
 }
 
@@ -51,8 +45,7 @@ function useCount(): UseResult {
         decrementCount,
         incrementCount,
         isCountZero,
-        resetCount,
-        updateCount
+        resetCount
     }
 }
 
