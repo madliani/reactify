@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [8.5.5] - 2027-01-02
+
+### Added
+
+- The `SafeLS` library to `app/libraries/`
+
+### Fixed
+
+- The `Counter` block
+- The `Template`
+- The configuration files of the project
+- The tests for `Counter`
+
 ## [8.5.4] - 2027-01-01
 
 ### Added
